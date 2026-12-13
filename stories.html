@@ -304,7 +304,7 @@ function boot(S){
 {
 const uniq=(get,order)=>{const all=[...new Set(S.flatMap(get))].filter(Boolean);return order?order.filter(x=>all.includes(x)).concat(all.filter(x=>!order.includes(x)).sort()):all.sort()};
 const LEN=["Under 10 min","10 to 20 min","Over 20 min"];
-const OCCO=["Shabbos","Kabbalas Shabbos","Tehillim","Yerushalayim","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
+const OCCO=["Shabbos","Kabbalas Shabbos","Tehillim","Yerushalayim / Eretz Yisrael","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
 const lenB=m=>!m?"":m<10?LEN[0]:m<=20?LEN[1]:LEN[2];
 const PAGE=25;
 const st={q:"",thm:new Set(),len:new Set(),occ:new Set(),typ:new Set(),lng:new Set(),sort:"en",open:null,shown:PAGE};
@@ -332,7 +332,7 @@ const match=s=>{const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false;re
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),short:(a,b)=>(a.min||999)-(b.min||999),long:(a,b)=>(b.min||0)-(a.min||0),year:(a,b)=>(a.yr||9999)-(b.yr||9999)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more");
 const tag=t=>`<span class="tag" data-g="th">${esc(t)}</span>`;
-const TG={"Yerushalayim":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
+const TG={"Yerushalayim / Eretz Yisrael":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
 const otag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt);
 const icon=s=>s.typ==="Teaching"?"teach":s.typ==="Story + song"?"song":"";

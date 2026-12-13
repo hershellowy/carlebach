@@ -60,6 +60,23 @@ rep('<title>Shlomo Chai</title>',
 h = re.sub(r'<div class="sample">.*?</div>\n', '', h, count=1)
 rep('<details><summary>Recordings</summary><div id="rel"></div></details>\n', '')
 h = re.sub(r'<p class="note">.*?</p>\n', '', h, count=1)
+
+# --- Contact page + floating button (2026-12-13) ---
+NAVC = '<a href="contact.html">Contact</a>'
+h = h.replace('<a class="soon">Contact<small>soon</small></a>', NAVC)
+h = h.replace('<a class="fb-btn" href="#contact">', '<a class="fb-btn" href="contact.html">')
+cs = h.index('<section id="contactPage">'); ce = h.index('</script>\n', cs) + len('</script>\n')
+contact_block = h[cs:ce]
+h = h[:cs] + h[ce:]
+sec = contact_block[:contact_block.index('</section>') + len('</section>')]
+fs = h.index('<footer>'); fe = h.index('</footer>') + len('</footer>')
+c = h[:h.index('<section class="hero">')]
+c = c.replace('<body class="modern sep">', '<body class="modern sep contact">')
+c = c.replace('<a class="on" href="#">Songs</a>', '<a href="./">Songs</a>').replace(NAVC, '<a class="on" href="contact.html">Contact</a>')
+c = c.replace('<a class="logo" href="#">', '<a class="logo" href="./">')
+c += sec + '\n' + h[fs:fe] + '\n<script>(function(){const f=document.getElementById("cf");f.onsubmit=e=>{if(!f.email.value.trim()&&!f.phone.value.trim()){e.preventDefault();document.getElementById("cfErr").style.display="block"}}})();</script>\n</body>\n</html>\n'
+c = re.sub(r'<title>[^<]*', '<title>Contact · Shlomo Chai', c, count=1)
+open(out + 'contact.html', 'w', encoding='utf-8').write(c)
 # data
 h = re.sub(r'const S=\[\n.*?\n\];', 'const S=window.SONGS;', h, count=1, flags=re.S)
 rep('<script>', '<script src="songs.js"></script>\n<script>')
@@ -113,5 +130,6 @@ fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).th
 setTimeout(()=>go(window.SONGS),5000);
 """ % SHEET_CSV
 h = h[:i] + '<script>\nfunction boot(){\n' + body + '\n}\n' + LOADER + h[j+1:]
+
 open(out + 'index.html', 'w', encoding='utf-8').write(h)
 print(len(songs), 'songs;', sum(1 for s in songs if 'yt' in s), 'with official video')

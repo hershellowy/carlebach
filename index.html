@@ -354,7 +354,7 @@ const CSV="https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OM
 function parseCSV(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);R.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||"").trim();if(!g(1))continue;
  const s={en:g(1),he:g(2),txt:g(3),occ:g(4).split(",").map(x=>x.trim()).filter(Boolean),sty:g(5),his:g(6)=="Not his"?0:1};
- const m=g(7).match(/watch\?v=([\w-]{11})/);if(m&&g(8)=="Verified")s.yt=m[1];else s.ytq="https://www.youtube.com/results?search_query="+encodeURIComponent("Shlomo Carlebach "+g(1)).replace(/%20/g,"+");
+ const m=g(7).match(/watch\?v=([\w-]{11})/);if(m&&g(8)=="Verified")s.yt=m[1];else continue;
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}

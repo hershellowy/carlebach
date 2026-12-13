@@ -264,7 +264,7 @@ function boot(){
 {
 const W='https://en.wikipedia.org/wiki/Shlomo_Carlebach';
 const S=window.__S;
-const OCC=["Shabbos","Kabbalas Shabbos","Motzaei Shabbos","Tehillim","Yerushalayim","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos","Tisha B'Av / Nachamu"];
+const OCC=["Shabbos","Kabbalas Shabbos","Motzaei Shabbos","Tehillim","Yerushalayim","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
 const STY=["Waltz","Ballad","Disco","Hora","Upbeat","Niggun"];
 const CMP=["His","Not his"];
 const ALB=[...new Set(S.map(s=>s.alb).filter(Boolean))].sort((a,b)=>a.slice(-5).localeCompare(b.slice(-5)));
@@ -297,7 +297,7 @@ const match=s=>{const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
  if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
-const TG={"Yerushalayim":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
+const TG={"Yerushalayim":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
 const tag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>s.yt?"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt):s.ytq;
 const facts=s=>[["Composer",s.his?"Shlomo Carlebach":"Not his"],["Style",s.sty],["Text",s.txt],["Composed",s.year],["First recorded",s.first],["Studio album",s.alb],["Live concert",s.con],["Story",s.story],["Notes",s.notes]].filter(x=>x[1]);

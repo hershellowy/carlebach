@@ -64,7 +64,7 @@ h = re.sub(r'<p class="note">.*?</p>\n', '', h, count=1)
 # --- Contact page + floating button (2026-12-13) ---
 NAVC = '<a href="contact.html">Contact</a>'
 h = h.replace('<a class="soon">Contact<small>soon</small></a>', NAVC)
-h = h.replace('<a class="fb-btn" href="#contact">', '<a class="fb-btn" href="contact.html">')
+h = h.replace('<a href="#contact">Contact us', '<a href="contact.html">Contact us')
 cs = h.index('<section id="contactPage">'); ce = h.index('</script>\n', cs) + len('</script>\n')
 contact_block = h[cs:ce]
 h = h[:cs] + h[ce:]

@@ -217,10 +217,15 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hero{position:relative;overflow:hidden}.memo{position:absolute;top:20px;right:22px;z-index:2;background:#fff3c4;color:#4a3a10;border-radius:0;padding:12px;font-size:12px;line-height:1.35;transform:rotate(6deg);box-shadow:0 3px 8px rgba(0,0,0,.35);width:118px;min-height:118px;box-sizing:border-box}.memo b{display:block;font-size:12px}@media(max-width:820px){.hero>.wrap{padding-right:84px}.memo{top:10px;right:6px;font-size:8.5px;padding:6px;width:72px;min-height:72px;transform:rotate(5deg)}.memo b{font-size:10px}}
 .memo::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8 0 18%,#c8932e 45%,#7a5212 100%);box-shadow:1px 3px 3px rgba(0,0,0,.45)}.memo{overflow:visible}@media(max-width:820px){.memo::before{width:10px;height:10px;margin-left:-5px;top:-4px}}
-.fb-btn{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border-radius:999px;background:var(--deep);color:#f3d58a;font:600 15px Assistant,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.35)}
-.fb-btn svg{width:20px;height:20px;flex:none}
+.fb-btn{position:fixed;right:18px;bottom:72px;z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:#f3d58a;box-shadow:0 3px 10px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;padding:0}
+.fb-btn svg{width:20px;height:20px}
 .fb-btn:hover{background:#3a2410}
-@media(max-width:820px){.fb-btn{right:12px;bottom:12px;font-size:13px;padding:9px 14px 9px 11px}}
+.fb-pop{position:fixed;right:18px;bottom:124px;z-index:20;width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:12px 14px;font-size:14px;line-height:1.4;display:none}
+.fb-pop.open{display:block}
+.fb-pop b{display:block;color:var(--accent);margin-bottom:2px}
+.fb-pop a{display:inline-block;margin-top:8px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600;border-radius:7px;padding:6px 12px}
+.fb-pop::after{content:"";position:absolute;right:15px;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+@media(max-width:820px){.fb-btn{right:12px;bottom:64px;width:40px;height:40px}.fb-pop{right:12px;bottom:112px}}
 </style>
 <style>
 .st-sub:empty{display:none}.len:empty{visibility:hidden}aside details.none{display:none}
@@ -300,7 +305,9 @@ body.has-q #start,body.has-f #start{display:none}
 </main>
 </div>
 
-<a class="fb-btn" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>See a mistake? Tell us</a>
+<button class="fb-btn" id="fbBtn" type="button" aria-label="See a mistake?" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+<div class="fb-pop" id="fbPop"><b>See a mistake?</b>A wrong link, a missing song, or a question? Let us know.<br><a href="contact.html">Contact us →</a></div>
+<script data-fb>(function(){const b=document.getElementById("fbBtn"),p=document.getElementById("fbPop");b.onclick=e=>{e.stopPropagation();const o=p.classList.toggle("open");b.setAttribute("aria-expanded",o)};document.addEventListener("click",e=>{if(!p.contains(e.target))p.classList.remove("open")})})();</script>
 <footer><div class="wrap">
 <p>An unofficial, non-commercial fan library. Not affiliated with the Carlebach family, the estate or the Shlomo Carlebach Foundation. Videos link to existing uploads; nothing is hosted here.</p>
 <p>Support the legacy at the <a href="https://shlomocarlebachfoundation.org/foundation-projects/">Shlomo Carlebach Foundation</a>.</p>

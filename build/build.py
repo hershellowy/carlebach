@@ -5,7 +5,7 @@ hdr, data = rows[0], rows[1:]
 
 songs = []
 for r in data:
-    r = r + [''] * (18 - len(r))
+    r = r + [''] * (19 - len(r))
     num, en, he, txt, occ, sty, comp, yt, status = r[:9]
     year, first, story, notes, fsrc = r[12:17]
     if not en.strip():
@@ -34,6 +34,7 @@ for r in data:
             lab = part.split('|', 1)[1].strip() if '|' in part else ''
             more.append([mm.group(1), lab])
     if more: s["more"] = more
+    if len(hdr) > 18: s["pp"] = 1 if r[18].strip().upper() in ("Y","YES") else 0
     songs.append(s)
 
 out = '/home/user/site/'
@@ -104,7 +105,7 @@ function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||""
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}
- const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;
+ const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;
  out.push(s)}return out}
 let booted=false;function go(d){if(booted)return;booted=true;window.__S=d;boot()}
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));go(d.length>=10?d:window.SONGS)}).catch(()=>go(window.SONGS));

@@ -147,7 +147,7 @@ body.modern .song.open>button,body.modern .song.open>button:hover{background:#ff
 @media(max-width:600px){
 aside{padding:2px 10px 6px}aside .fh{font-size:16px;margin:4px 0 0}
 aside details{padding:1px 0}aside summary{padding:4px 0;font-size:13.5px}
-#occ,#sty,#cmp{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+#occ,#sty,#cmp,#pop{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
 .opt{font-size:13.5px;padding:1px 0}
 
 .sample{font-size:12px;padding:4px 10px}
@@ -212,6 +212,7 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 @keyframes fdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 }
 .recs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.recs span{font:700 10.5px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-inline-end:2px}.rb{font:600 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:32px}.rb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.star{color:#b8860b;font-size:.8em;margin-inline-start:5px;vertical-align:1px}
 .player.vid{position:relative;background:#000 center/cover no-repeat;padding:0;overflow:hidden;cursor:pointer}
 .player.vid button{all:unset;position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(transparent,rgba(0,0,0,.25))}
 .player.vid button i{display:grid;place-items:center;width:62px;height:44px;border-radius:12px;background:#d4382f;box-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -236,6 +237,7 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 <div class="fhd"><h2 class="fh">Filter</h2><button id="fclose" type="button" aria-label="Close filters">✕</button></div>
 <details open><summary>Occasion</summary><div id="occ"></div></details>
 <details open><summary>Style</summary><div id="sty"></div></details>
+<details open><summary>Popularity</summary><div id="pop"></div></details>
 <details><summary>Composer</summary><div id="cmp"></div></details>
 <div class="fbtns"><button id="clear" type="button">Clear filters</button><button id="fdone" type="button">Show songs</button></div>
 </aside></div>
@@ -267,17 +269,19 @@ const S=window.__S;
 const OCC=["Shabbos","Kabbalas Shabbos","Motzaei Shabbos","Tehillim","Yerushalayim / Eretz Yisrael","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
 const STY=["Waltz","Ballad","Disco","Hora","Upbeat","Niggun"];
 const CMP=["His","Not his"];
+const POP=["Popular","Lesser known"];
+const POPN=new Set(["Esa Einai","Pischu Li","Lema'an Achai","Mimkomcha","Od Yishama","Am Yisrael Chai","Ki Va Moed","Barchi Nafshi","Vehaer Eineinu","Nachamu","Asher Bara","David Melech Yisrael","Lechu Neranena","Shalom Aleichem","Haneshama Lach","Uvau Haovdim","Hashem Oz","Mizmor LeDavid","Hinei Ma Tov","Return Again (Vehasheiv)","Return Again","Niggun Neshama","Lecha Dodi","Ki Mitzion","Hashiveinu","Moshe Ve'Aharon","Im Eshkachech","Shomer Yisrael","Yibaneh Hamikdash","Yibaneh Hamikdash (1)","Yehi Shalom","Gam Ki Elech","Krakow Niggun","Happiness Niggun","Yismechu","Ad Heina","Ve'eineinu Sirena","Ve'eineinu Sirena (1)","Uvnei Yerushalayim","Vetaher Libenu","Shema Koleinu","Va'ani Sefilasi","Ani Maamin"]);
 const ALB=[...new Set(S.map(s=>s.alb).filter(Boolean))].sort((a,b)=>a.slice(-5).localeCompare(b.slice(-5)));
 const REC=["Studio","Live"];
 const CON=["At The Village Gate (1963)","Live, Let There Be Peace (1973)","New York live single (1974)","Live in Tel Aviv (1976)","Live in England (1988)","Concert for the Jews of Russia (1988)","Festival Arad (1992)"];
 const PAGE=25;
-const st={q:"",occ:new Set(),sty:new Set(),cmp:new Set(),rel:new Set(),sort:"en",open:null,shown:PAGE};
+const st={q:"",occ:new Set(),sty:new Set(),cmp:new Set(),pop:new Set(),rel:new Set(),sort:"en",open:null,shown:PAGE};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,]/g,"")
  .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
-S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"His":"Not his";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
-const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],};
+S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"His":"Not his";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
+const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],pop:[POP,s=>[s.pop]],};
 for(const [g,[arr,get]] of Object.entries(groups)){const el=document.getElementById(g);
  el.innerHTML=arr.map((v,i)=>{const n=S.filter(s=>get(s).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}" ${n?"":"disabled"}>${esc(v)}<span>${n}</span></label>`}).join("");
  el.addEventListener("change",e=>{const v=e.target.value;e.target.checked?st[g].add(v):st[g].delete(v);st.shown=PAGE;draw()})}
@@ -294,7 +298,7 @@ const rankW=(tw,w,m)=>{if(!tw.length)return 9;if(w.every((x,i)=>tw[i]&&m(tw[i],x
 const rankT=(tw,w)=>{const a=rankW(tw,w,ex);return a<9?a:rankW(tw,w,pw)+3};
 const rank=s=>{const w=qw();if(!w.length)return 0;const r=Math.min(rankT(s.enw,w),rankT(s.hew,w));if(r<9)return r;return (s.en+" "+s.he).toLowerCase().includes(w.join(" "))?6:7};
 const match=s=>{const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
- if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
+ if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
 const TG={"Yerushalayim / Eretz Yisrael":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
@@ -306,10 +310,10 @@ const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"]
 document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
 function row(s){const open=st.open===s.i;
- return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Not his</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
+ return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Not his</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
  <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a></div></div></li>`}
 function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
- const act=["occ","sty","cmp","rel"].flatMap(g=>[...st[g]]);
+ const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
  list.innerHTML=vis.length?vis.map(row).join(""):`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`;
@@ -328,12 +332,12 @@ function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songvie
 function route(){const m=location.hash.match(/^#song-(\d+)$/);m?songPage(+m[1]):document.body.classList.remove("songview")}
 window.addEventListener("hashchange",route);
 more.addEventListener("click",e=>{if(e.target.id==="mbtn"){st.shown+=PAGE;draw()}});
-const uncheck=v=>{for(const g of ["occ","sty","cmp","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
+const uncheck=v=>{for(const g of ["occ","sty","cmp","pop","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
 meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;uncheck(b.dataset.v);draw()});
 list.addEventListener("click",e=>{const b=e.target.closest(".song>button");if(!b)return;const i=+b.parentElement.dataset.i;st.open=st.open===i?null:i;draw()});
 document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;st.shown=PAGE;draw()});
 document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
-document.getElementById("clear").addEventListener("click",()=>{["occ","sty","cmp","rel"].forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);st.shown=PAGE;draw()});
+document.getElementById("clear").addEventListener("click",()=>{["occ","sty","cmp","pop","rel"].forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);st.shown=PAGE;draw()});
 const side=document.getElementById("side"),ft=document.getElementById("ftog");
 const setF=o=>{side.classList.toggle("show",o);document.querySelector(".top").classList.toggle("fopen",o);ft.setAttribute("aria-expanded",o);if(o){const r=ft.getBoundingClientRect(),m=document.querySelector("main").getBoundingClientRect();side.style.setProperty("--fx",(m.right-r.right+r.width/2-7)+"px")}else ft.focus()};
 ft.addEventListener("click",()=>setF(!side.classList.contains("show")));
@@ -354,7 +358,7 @@ function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||""
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}
- const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;
+ const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;
  out.push(s)}return out}
 let booted=false;function go(d){if(booted)return;booted=true;window.__S=d;boot()}
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));go(d.length>=10?d:window.SONGS)}).catch(()=>go(window.SONGS));

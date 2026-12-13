@@ -45,8 +45,8 @@ def rep(a, b, n=1):
     assert h.count(a) == n, (a[:80], h.count(a))
     h = h.replace(a, b)
 
-rep('<title>Carlebach songs sample</title>',
-    '<title>Carlebach Songs · The songs of Reb Shlomo Carlebach</title>\n'
+rep('<title>Shlomo Chai</title>',
+    '<title>Shlomo Chai · The songs of Reb Shlomo Carlebach</title>\n'
     '<meta name="description" content="Search the songs of Rabbi Shlomo Carlebach in Hebrew or English, with official videos. Filter by occasion and style.">')
 h = re.sub(r'<div class="sample">.*?</div>\n', '', h, count=1)
 rep('<details><summary>Recordings</summary><div id="rel"></div></details>\n', '')

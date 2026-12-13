@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carlebach songs sample</title>
+<title>Shlomo Chai</title>
 <meta name="claude:search" content="A sample of a searchable song library page for Rabbi Shlomo Carlebach's melodies. Visitors search in Hebrew or English, filter by occasion, style and composer in a side column, and tap a compact song row to see details and a video link. Warm parchment look with gold accents, like an elegant songbook index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
@@ -150,12 +150,12 @@ aside details{padding:1px 0}aside summary{padding:4px 0;font-size:13.5px}
 .opt{font-size:13.5px;padding:1px 0}
 
 .sample{font-size:12px;padding:4px 10px}
-header .wrap{flex-wrap:nowrap;gap:8px;padding-block:6px}
-.logo{font-size:16px;margin-inline-end:0;flex:none}.logo svg{width:24px;height:24px}
+header .wrap{flex-wrap:nowrap;gap:6px;padding-block:6px;padding-inline:10px}
+.logo{font-size:15px;margin-inline-end:0;flex:none}.logo svg{width:24px;height:24px}
 nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}nav::-webkit-scrollbar{display:none}
-nav a{flex:none;padding:6px 9px;font-size:13px;white-space:nowrap}nav a.soon small{display:none}
-.hero .wrap{gap:14px;padding-block:14px}
-.portrait{width:84px;border-width:2px;box-shadow:0 0 0 3px var(--goldbg)}
+nav a{flex:none;padding:5px 5px;font-size:12px;white-space:nowrap}nav a.soon small{display:none}nav{gap:0;margin-inline-end:-5px;flex:1;justify-content:space-between;margin-inline-start:8px}@media(max-width:375px){nav a{padding:4px 3px;font-size:11.5px}.logo{font-size:14px}}
+.hero .wrap{gap:12px;padding-block:10px}
+.portrait{width:72px;border-width:2px;box-shadow:0 0 0 3px var(--goldbg)}
 h1{font-size:22px}
 h1+.he{font-size:16px;margin:3px 0 4px}
 .lede{font-size:14px;line-height:1.35}.lede br,.lede .lmore{display:none}
@@ -195,15 +195,27 @@ body.songview .layout{display:none}body.songview #page{display:block}body.songvi
 .rel a span{color:var(--accent);font-family:"Frank Ruhl Libre",serif}
 .later{color:var(--dim);font-size:15px;margin:0}
 @media(max-width:820px){.lhead{display:none}.spg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){header .wrap{gap:6px;padding-inline:8px}.logo{gap:0}.logo .lt{display:none}.logo svg{width:26px;height:26px}nav{flex:1;justify-content:space-between;overflow:visible;gap:0}nav a{padding:5px 5px;font-size:12.5px;letter-spacing:-.01em}nav a.on{padding-inline:7px}}
-@media(max-width:340px){nav a{font-size:11.5px;padding-inline:3px}}
-@media(max-width:600px){.hero .wrap{padding-block:10px;gap:12px}.portrait{width:66px}h1{font-size:20px}h1+.he{font-size:15px;margin:2px 0 3px}.lede{font-size:13.5px}.wrap{padding-inline:10px}.layout{padding-block:6px 32px}}
+
+@media(max-width:820px){.logo svg{display:none}}
+#q,#ftog,#sort{background-color:#fff!important}
+.fhd{display:flex;justify-content:space-between;align-items:center}#fclose,#fdone{display:none}
+.fbtns{display:flex;gap:8px;margin-top:10px;align-items:stretch}.fbtns>button{flex:1;margin:0!important}
+@media(max-width:820px){
+main>aside#side.show{display:block;position:relative;top:auto!important;margin:0 0 12px;background:#fff;border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 10px 24px rgba(36,24,16,.14);animation:fdrop .18s ease-out}
+#fclose{display:block;background:none;border:0;font-size:20px;line-height:1;color:var(--ink);padding:8px 4px;cursor:pointer;min-width:40px;min-height:40px}
+#fdone{display:block;background:var(--gold);color:#fff;border:1px solid var(--gold);border-radius:12px;font:700 14px Assistant,sans-serif;min-height:40px;cursor:pointer}
+.top.fopen{padding-bottom:0!important;margin-bottom:0!important;box-shadow:none!important}
+#ftog[aria-expanded="true"]{position:relative;background:#fff!important;border:1.5px solid var(--gold);border-bottom:0;border-radius:12px 12px 0 0;color:var(--gold);font-weight:700;padding-bottom:12px;margin-bottom:-1px;align-self:stretch}
+#ftog[aria-expanded="true"]::before{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:#fff}
+#ftog::after{content:" ▾"}#ftog[aria-expanded="true"]::after{content:" ▴"}
+@keyframes fdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
 </style>
 </head>
 <body class="modern sep">
 <div class="sample"><b>SAMPLE</b> · 16 of 100 songs, to show the look. Not the final build.</div>
 <header><div class="wrap">
-<a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3e2bd"/><path d="M15 27V12l12-3v15" stroke="#a8741f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="27" r="3.5" fill="#a8741f"/><circle cx="24.5" cy="24" r="3.5" fill="#a8741f"/></svg><span class="lt">Carlebach Songs</span></a>
+<a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3e2bd"/><path d="M15 27V12l12-3v15" stroke="#a8741f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="27" r="3.5" fill="#a8741f"/><circle cx="24.5" cy="24" r="3.5" fill="#a8741f"/></svg>Shlomo Chai</a>
 <nav aria-label="Main"><a class="on" href="#">Songs</a><a href="stories.html">Stories</a><a class="soon">Bio<small>soon</small></a><a class="soon">Books<small>soon</small></a><a class="soon">Minyanim<small>soon</small></a><a class="soon">Contact<small>soon</small></a></nav>
 </div></header>
 
@@ -215,12 +227,12 @@ body.songview .layout{display:none}body.songview #page{display:block}body.songvi
 
 <div class="wrap layout">
 <div class="lcol"><div id="sbox"></div><aside id="side" aria-label="Filters">
-<h2 class="fh">Filter</h2>
+<div class="fhd"><h2 class="fh">Filter</h2><button id="fclose" type="button" aria-label="Close filters">✕</button></div>
 <details open><summary>Occasion</summary><div id="occ"></div></details>
 <details open><summary>Style</summary><div id="sty"></div></details>
 <details><summary>Composer</summary><div id="cmp"></div></details>
 <details><summary>Recordings</summary><div id="rel"></div></details>
-<button id="clear" type="button">Clear filters</button>
+<div class="fbtns"><button id="clear" type="button">Clear filters</button><button id="fdone" type="button">Show songs</button></div>
 </aside></div>
 <main>
 <div class="top">
@@ -300,7 +312,7 @@ const player=s=>`<a class="player" href="${yurl(s)}"><div><i></i>Video plays her
 function row(s){const open=st.open===s.i;
  return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Not his</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
  <div class="det">${dl(s)}<div>${player(s)}<a class="yt" href="${yurl(s)}">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a></div></div></li>`}
-function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length)r.sort((a,b)=>inTitle(b)-inTitle(a));
+function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length)r.sort((a,b)=>inTitle(b)-inTitle(a));{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
  const act=["occ","sty","cmp","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
@@ -327,7 +339,11 @@ document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;st
 document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
 document.getElementById("clear").addEventListener("click",()=>{["occ","sty","cmp","rel"].forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);st.shown=PAGE;draw()});
 const side=document.getElementById("side"),ft=document.getElementById("ftog");
-ft.addEventListener("click",()=>{const o=side.classList.toggle("show");ft.setAttribute("aria-expanded",o)});
+const setF=o=>{side.classList.toggle("show",o);document.querySelector(".top").classList.toggle("fopen",o);ft.setAttribute("aria-expanded",o);if(o){const r=ft.getBoundingClientRect(),m=document.querySelector("main").getBoundingClientRect();side.style.setProperty("--fx",(m.right-r.right+r.width/2-7)+"px")}else ft.focus()};
+ft.addEventListener("click",()=>setF(!side.classList.contains("show")));
+document.getElementById("fclose").addEventListener("click",()=>setF(false));
+document.getElementById("fdone").addEventListener("click",()=>{setF(false);document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"})});
+const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelector(".lcol");if(innerWidth<=820){if(side.previousElementSibling!==t)t.after(side)}else if(side.parentElement!==lc){lc.append(side);setF(false)}};placeF();addEventListener("resize",placeF);
 draw();route();
 document.querySelectorAll("[data-look]").forEach(x=>x.onclick=()=>{document.body.classList.toggle("modern",x.dataset.look=="modern");document.querySelectorAll("[data-look]").forEach(y=>y.setAttribute("aria-pressed",y===x))});
 document.querySelectorAll("[data-rows]").forEach(x=>x.onclick=()=>{document.body.classList.toggle("sep",x.dataset.rows=="sep");document.querySelectorAll("[data-rows]").forEach(y=>y.setAttribute("aria-pressed",y===x))});

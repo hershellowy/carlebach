@@ -211,6 +211,7 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 #ftog::after{content:" ▾"}#ftog[aria-expanded="true"]::after{content:" ▴"}
 @keyframes fdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 }
+.recs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.recs span{font:700 10.5px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-inline-end:2px}.rb{font:600 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:32px}.rb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .player.vid{position:relative;background:#000 center/cover no-repeat;padding:0;overflow:hidden;cursor:pointer}
 .player.vid button{all:unset;position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(transparent,rgba(0,0,0,.25))}
 .player.vid button i{display:grid;place-items:center;width:62px;height:44px;border-radius:12px;background:#d4382f;box-shadow:0 2px 10px rgba(0,0,0,.35)}
@@ -263,7 +264,7 @@ function boot(){
 {
 const W='https://en.wikipedia.org/wiki/Shlomo_Carlebach';
 const S=window.__S;
-const OCC=["Shabbos","Kabbalas Shabbos","Tehillim","Yerushalayim","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos","Tisha B'Av / Nachamu"];
+const OCC=["Shabbos","Kabbalas Shabbos","Motzaei Shabbos","Tehillim","Yerushalayim","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Sukkos","Chanukah","Pesach","Shavuos","Tisha B'Av / Nachamu"];
 const STY=["Waltz","Ballad","Disco","Hora","Upbeat","Niggun"];
 const CMP=["His","Not his"];
 const ALB=[...new Set(S.map(s=>s.alb).filter(Boolean))].sort((a,b)=>a.slice(-5).localeCompare(b.slice(-5)));
@@ -275,7 +276,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,]/g,"")
  .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
-S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"His":"Not his";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
+S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"His":"Not his";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
 const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],};
 for(const [g,[arr,get]] of Object.entries(groups)){const el=document.getElementById(g);
  el.innerHTML=arr.map((v,i)=>{const n=S.filter(s=>get(s).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}" ${n?"":"disabled"}>${esc(v)}<span>${n}</span></label>`}).join("");
@@ -284,23 +285,30 @@ if(document.getElementById("rel")){const el=document.getElementById("rel");const
  el.innerHTML=`<div class="sub">Studio albums</div>`+ALB.map((v,i)=>opt(v,i)).join("")+`<div class="sub">Live concerts</div>`+CON.map((v,i)=>opt(v,"c"+i)).join("");
  el.addEventListener("change",e=>{const v=e.target.value;e.target.checked?st.rel.add(v):st.rel.delete(v);st.shown=PAGE;draw()})}
 const has=(set,v)=>!set.size||set.has(v);
-const qw=()=>st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-const hitW=(s,w)=>{const k=sk(w);return s.raw.includes(w)||(k.length>1&&(s.tk.some(t=>t.startsWith(k))||s.mk.some(t=>t.startsWith(k))))};
-const inTitle=s=>{const w=qw();return w.length&&w.every(x=>{const k=sk(x);return (s.en+" "+s.he).toLowerCase().includes(x)||(k&&s.tk.some(t=>t.startsWith(k)))})};
+const qw=()=>{const raw=st.q.toLowerCase(),t=raw.trim().split(/\s+/).filter(Boolean);return t.map((x,i)=>qn(x,i<t.length-1||/\s$/.test(raw))).filter(Boolean)};
+const hitW=(s,w)=>{const k=sk(w);return (w.length>2?s.raw.includes(w):s.rw.some(t=>t.startsWith(w)))||(k.length>1&&(s.tk.some(t=>t.startsWith(k))||s.mk.some(t=>t.startsWith(k))))};
+const qn=(x,done)=>{x=x.toLowerCase();if(done&&/^(השם|ה׳|ה'|ה’)$/.test(x))return "hashem";return x.replace(/[\u0591-\u05C7'’׳״"]/g,"")};
+const pw=(t,x)=>{if(t.startsWith(x))return true;const V=/[aeiouy]/;if(V.test(t[0])!==V.test(x[0]))return false;const k=sk(x);return k.length>1&&sk(t).startsWith(k)};
+const ex=(t,x)=>t.startsWith(x);
+const rankW=(tw,w,m)=>{if(!tw.length)return 9;if(w.every((x,i)=>tw[i]&&m(tw[i],x)))return 0;if(m(tw[0],w[0])&&w.every(x=>tw.some(t=>m(t,x))))return 1;if(w.every(x=>tw.some(t=>m(t,x))))return 2;return 9};
+const rankT=(tw,w)=>{const a=rankW(tw,w,ex);return a<9?a:rankW(tw,w,pw)+3};
+const rank=s=>{const w=qw();if(!w.length)return 0;const r=Math.min(rankT(s.enw,w),rankT(s.hew,w));if(r<9)return r;return (s.en+" "+s.he).toLowerCase().includes(w.join(" "))?6:7};
 const match=s=>{const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
  if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
-const TG={"Yerushalayim":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
+const TG={"Yerushalayim":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
 const tag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>s.yt?"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt):s.ytq;
 const facts=s=>[["Composer",s.his?"Shlomo Carlebach":"Not his"],["Style",s.sty],["Text",s.txt],["Composed",s.year],["First recorded",s.first],["Studio album",s.alb],["Live concert",s.con],["Story",s.story],["Notes",s.notes]].filter(x=>x[1]);
 const dl=s=>`<dl>${facts(s).map(([k,v])=>`<div class="f${/Story|Notes/.test(k)?" wide":""}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${s.src?`<div class="f"><dt>Source</dt><dd><a href="${esc(s.src)}">Wikipedia</a></dd></div>`:""}</dl>`;
+const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"],...m];return `<div class="recs" role="group" aria-label="Recordings"><span>Recordings</span>${all.map(([id,l],k)=>`<button type="button" class="rb${k?"":" on"}" data-yt="${esc(id)}" data-i="${s.i}">${k+1}${l?` · ${esc(l)}`:""}</button>`).join("")}</div>`};
+document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
 function row(s){const open=st.open===s.i;
  return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Not his</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
- <div class="det">${dl(s)}<div>${player(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a></div></div></li>`}
-function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length)r.sort((a,b)=>inTitle(b)-inTitle(a));{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
+ <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a></div></div></li>`}
+function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
  const act=["occ","sty","cmp","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
@@ -310,7 +318,7 @@ function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songvie
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
  page.innerHTML=`<div class="crumb"><a href="#songs">← All songs</a></div>
  <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div></div>
- <div class="spg"><div>${player(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
+ <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
  <div class="box" style="margin-top:16px"><h2>Other versions</h2><p class="later">Coming soon.</p></div>
  <div class="box"><h2>Words</h2><p class="later">Coming soon. Source: ${esc(s.txt)}.</p></div></div>
  <div><div class="box"><h2>About this song</h2>${dl(s)}</div>
@@ -346,6 +354,7 @@ function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||""
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}
+ const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;
  out.push(s)}return out}
 let booted=false;function go(d){if(booted)return;booted=true;window.__S=d;boot()}
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));go(d.length>=10?d:window.SONGS)}).catch(()=>go(window.SONGS));

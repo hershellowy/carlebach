@@ -32,6 +32,7 @@ function doGet() {
 
 function handle(req) {
   if (req.action === 'login') return login(req.credential);
+  if (req.action === 'love') return withLock(function () { return love(req.ids || [req.id], req.d); });
   checkSession(req.session);
   if (req.action === 'replaceAll') return withLock(function () { return replaceAll(req.tab, req.rows || []); });
   if (TABS.indexOf(req.tab) < 0) throw new Error('Unknown tab');
@@ -175,4 +176,32 @@ function addRow(sh, values) {
   sh.getRange(r, 1).setValue(id);
   writeValues(sh, r, H, values);
   return { ok: true, headers: H, row: sh.getRange(r, 1, 1, H.length).getDisplayValues()[0] };
+}
+
+/* ---------- love counts (public, no sign-in) ----------
+   Loves tab: Song # | Count. The site reads it as CSV; this adds or removes one love per song. */
+function love(ids, d) {
+  d = d === -1 ? -1 : 1;
+  ids = (ids || []).map(String).filter(function (x) { return /^\d{1,5}$/.test(x); }).slice(0, 500);
+  if (!ids.length) throw new Error('No song');
+  const ss = SpreadsheetApp.getActive();
+  const songs = ss.getSheetByName('Songs');
+  const known = {};
+  songs.getRange(2, 1, Math.max(songs.getLastRow() - 1, 1), 1).getDisplayValues().forEach(function (r) { known[String(r[0]).trim()] = 1; });
+  const sh = ss.getSheetByName('Loves') || ss.insertSheet('Loves');
+  sh.getRange(1, 1, 1, 2).setValues([['Song #', 'Count']]);
+  const n = Math.max(sh.getLastRow() - 1, 0);
+  const rows = n ? sh.getRange(2, 1, n, 2).getValues() : [];
+  const at = {};
+  rows.forEach(function (r, i) { at[String(r[0]).trim()] = i; });
+  const out = {};
+  ids.forEach(function (id) {
+    if (!known[id]) return;
+    if (at[id] === undefined) { if (d < 0) return; at[id] = rows.length; rows.push([id, 0]); }
+    const r = rows[at[id]];
+    r[1] = Math.max(0, (parseInt(r[1], 10) || 0) + d);
+    out[id] = r[1];
+  });
+  if (rows.length) sh.getRange(2, 1, rows.length, 2).setValues(rows);
+  return { ok: true, counts: out };
 }

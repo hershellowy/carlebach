@@ -226,14 +226,22 @@ body.contact #contactPage{display:block}
 .fnote{font-size:12.5px;color:var(--dim);margin:-2px 0 8px}
 .fnote[hidden]{display:none}
 
-.lhead{padding-inline-end:50px!important}@media(max-width:600px){.lhead{padding-inline-end:40px!important}}
+.lhead{padding-inline-end:76px!important}@media(max-width:600px){.lhead{padding-inline-end:60px!important}}
 .song{position:relative}
-.song>button:not(.heart){padding-inline-end:50px!important}.lbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:6px 14px;border-radius:999px;font:700 13.5px Assistant,sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer;vertical-align:middle}.lbtn svg{width:14px;height:14px;fill:none;stroke:#5e3d17;stroke-width:2}.lbtn.on{background:#f3e8d2;border-color:#c9a86a}.lbtn.on svg{fill:#8a5d26}.vt.lr svg{fill:#8a5d26;stroke:#5e3d17;stroke-width:1.5}.hbig.bm.on svg{fill:#8a5d26}
+.song>button:not(.heart){padding-inline-end:76px!important}.lbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:6px 14px;border-radius:999px;font:700 13.5px Assistant,sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer;vertical-align:middle}.lbtn svg{width:14px;height:14px;fill:none;stroke:#5e3d17;stroke-width:2}.lbtn.on{background:#f3e8d2;border-color:#c9a86a}.lbtn.on svg{fill:#8a5d26}.vt.lr svg{fill:#8a5d26;stroke:#5e3d17;stroke-width:1.5}.hbig.bm.on svg{fill:#8a5d26}
 .song>button.heart{all:unset;box-sizing:border-box;position:absolute;right:8px;top:4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#b09366;z-index:2}
 .heart svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
 .heart:hover{color:var(--gold);background:#f6efe1}
 .heart.on{color:#b3741a}.heart.on svg{fill:#d39a2c;stroke:#9a6212}
 .heart.pop svg{transform:scale(1.3)}
+.pall{display:flex;align-items:center;gap:10px;margin:2px 0 6px}.pall[hidden]{display:none}
+#playAll{display:inline-flex;align-items:center;gap:7px;padding:5px 14px 5px 6px;border-radius:999px;background:#241810;color:#f6e7c4;font:700 13.5px Assistant,sans-serif;text-decoration:none}
+#playAll:hover{background:#5e3d17}#playAll:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#playAll .pi{width:22px;height:22px;border-radius:50%;background:#e8c77a;position:relative}#playAll .pi::after{content:"";position:absolute;left:8px;top:6px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #241810}
+.pall .pn{font:600 12.5px Assistant,sans-serif;color:#7a6446}
+.song>button.heart{width:62px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-start;gap:4px}
+.heart .lc{font:700 13px Assistant,sans-serif;color:#8a6a3a}.heart.on .lc{color:#9a6212}.heart .lc:empty{display:none}
+.hbig .lc{font-weight:800;margin-inline-start:2px}
 .heart:focus-visible{outline:2px solid var(--gold)}
 .views{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
 .vt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;min-height:36px;border-radius:999px;font:700 14px Assistant,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line)}
@@ -270,7 +278,7 @@ body.contact #contactPage{display:block}
 .sph .hbig svg{width:16px;height:16px;fill:none;stroke:#9a6212;stroke-width:2}.sph .hbig.on svg{fill:#d39a2c}
 .sbar2 button{all:unset;cursor:pointer;margin-inline-start:10px;padding:1px 10px;border:1px solid #f0c96a;border-radius:999px;color:#f0c96a;font-size:12px}
 @media(min-width:601px){.song>button.heart{top:3px}}
-@media(max-width:600px){.tip{left:-30px;width:250px}.tip::before{left:80px}.song>button:not(.heart){padding-inline-end:40px!important}.lbtn{font-size:13px;padding:5px 12px}.song>button.heart{right:4px;top:0;width:32px;height:30px}.heart svg{width:17px;height:17px}
+@media(max-width:600px){.tip{left:-30px;width:250px}.tip::before{left:80px}.song>button:not(.heart){padding-inline-end:60px!important}.lbtn{font-size:13px;padding:5px 12px}.song>button.heart{right:4px;top:0;width:52px;height:30px;padding:0 6px}.heart svg{width:17px;height:17px}.heart .lc{font-size:12px}
 .views{gap:4px;margin-bottom:6px}.vt,.share{min-height:32px;padding:4px 8px;font-size:12.5px;gap:4px}.vt svg{width:13px;height:13px}#nAll{display:none}.vt .n{font-size:11.5px}.fbar{padding:8px 10px;gap:6px}.fbar b{font-size:15px}.fbar .sp{margin-inline-start:0;width:100%}.fbar .sp button{flex:1}}
 
 /* fixes 2026-12-14 */
@@ -279,7 +287,7 @@ body.contact #contactPage{display:block}
 @media(max-width:600px){
 .top{padding-block:5px!important;margin-bottom:0!important}
 .views{margin:4px 0 4px!important}.lhead{padding-block:2px!important}.fnote{margin:0 0 4px}
-.song>button:not(.heart){grid-template-columns:24px minmax(0,1fr) auto!important;padding-inline-end:38px!important}
+.song>button:not(.heart){grid-template-columns:24px minmax(0,1fr) auto!important;padding-inline-end:60px!important}
 .song>button.heart{right:2px!important}
 .lhead{padding-inline-end:32px!important}
 }
@@ -351,14 +359,14 @@ body.admin .vt.sd{opacity:1;cursor:pointer}body.admin .vt.sd small{display:none}
 <div class="top">
 <input id="q" type="search" placeholder="Search: Shabbos, הנשמה, Tehillim…" aria-label="Search songs" autocomplete="off">
 <button id="ftog" type="button" aria-expanded="false" aria-controls="side">Filters</button>
-<select id="sort" aria-label="Sort"><option value="en">A to Z</option><option value="he">א–ת</option><option value="year">Earliest</option></select>
+<select id="sort" aria-label="Sort"><option value="en">A to Z</option><option value="he">א–ת</option><option value="loved">Most loved</option><option value="year">Earliest</option></select>
 </div>
 <div class="meta" id="meta" aria-live="polite"></div>
 <div class="views"><button type="button" class="vt" id="vAll" aria-pressed="true">All<span class="x"> songs</span> <span class="n" id="nAll"></span></button><button type="button" class="vt sd" id="vSid" disabled aria-disabled="true" title="Coming soon: songs in siddur order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5c2.5-.8 5.5-.6 8 1.2 2.5-1.8 5.5-2 8-1.2V19c-2.5-.8-5.5-.6-8 1.2-2.5-1.8-5.5-2-8-1.2z"/><path d="M12 5.7v14.5"/></svg>Siddur<small>soon</small></button><button type="button" class="vt pk" id="vPick" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>Our picks <span class="n" id="nPick"></span></button><span class="vsep" aria-hidden="true"></span><button type="button" class="share" id="shareBtn" hidden><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span class="st">Share</span></button><span class="mylab">My lists</span><span class="tipw"><button type="button" class="vt" id="vFav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="x">Favorites</span><span class="y">Favorites</span> <span class="n" id="nFav">0</span></button><button type="button" class="ib" id="fInfo" aria-label="About Favorites" aria-expanded="false">i</button><span class="tip" id="fTip" role="tooltip"><b>Saved in this browser only</b>Your favorites stay on this device and this browser. Clearing your browser data (cache, cookies) erases them. To keep them, tap <i>Share list</i> and save the link.</span></span><span class="tipw"><button type="button" class="vt lr" id="vLrn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Learn <span class="n" id="nLrn">0</span></button><button type="button" class="ib" aria-label="About Learn" aria-expanded="false">i</button><span class="tip" role="tooltip"><b>Saved in this browser only</b>Songs you want to learn stay on this device and this browser. Clearing your browser data (cache, cookies) erases them. To keep them, tap <i>Share list</i> and save the link.</span></span></div>
 <div class="fnote" id="fnote" hidden>Saved in this browser only. Clearing browser data erases it. Use <b>Share list</b> to keep a copy.</div>
 <div id="sidbar" hidden></div><div class="fnote" id="pnote" hidden>Songs we love most. Tap ♡ on any of them to add it to your own favorites.</div>
 <div class="fbar" id="fbar" hidden></div>
-<div class="lhead" aria-hidden="true"><span></span><span>Song</span><span class="h2">שם השיר</span><span class="h3">Occasion</span><span></span></div>
+<div class="pall" id="pall" hidden><a id="playAll" target="_blank" rel="noopener"><span class="pi" aria-hidden="true"></span><span id="paT">Play all</span></a><span class="pn" id="paN"></span></div><div class="lhead" aria-hidden="true"><span></span><span>Song</span><span class="h2">שם השיר</span><span class="h3">Occasion</span><span></span></div>
 <ul id="list"></ul>
 <div class="more" id="more"></div>
 </main>
@@ -399,7 +407,21 @@ const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.
 const BM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
 const FK="shlomochai.fav";let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FK)||"null")}catch(e){}
 if(!Array.isArray(FAV))FAV=[];FAV=FAV.map(String);
-const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}};
+const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}syncLoves()};
+/* Love counts: a favorite = one love. Totals live in the sheet's Loves tab (Song # | Count), read as CSV; changes go to the Apps Script (admin/Code.gs, action "love").
+   shlomochai.loved = songs this browser has already counted, so each browser counts once per song. */
+const LOVEURL="https://script.google.com/macros/s/AKfycbwInoCu32VLRgzSiK2Dm2Ff9tq1ev-Q2N_dDpdKcp4j3Eyyovz9QlDGWkXXQW1sIbDnzw/exec";
+const LVK="shlomochai.loved";let LOVES={},LV=null,lvTouched=new Set();try{LV=JSON.parse(localStorage.getItem(LVK)||"null")}catch(e){}
+const saveLV=()=>{try{localStorage.setItem(LVK,JSON.stringify(LV))}catch(e){}};
+const LC=i=>LOVES[sid(i)]||0;const LCH=i=>`<span class="lc">${LC(i)||""}</span>`;
+function postLove(ids,d){if(!ids.length)return;ids.forEach(x=>lvTouched.add(x));
+ fetch(LOVEURL,{method:"POST",body:JSON.stringify({action:"love",ids,d})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;Object.assign(LOVES,j.counts||{});redrawLoves()})
+ .catch(()=>{/* not counted: forget so it is tried again next visit */LV=d>0?LV.filter(x=>!ids.includes(x)):LV.concat(ids);saveLV()})}
+function syncLoves(){if(!Array.isArray(LV))LV=[];const add=FAV.filter(x=>!LV.includes(x)),rem=LV.filter(x=>!FAV.includes(x));if(!add.length&&!rem.length)return;
+ for(const x of add)LOVES[x]=(LOVES[x]||0)+1;for(const x of rem)LOVES[x]=Math.max(0,(LOVES[x]||0)-1);LV=FAV.slice();saveLV();postLove(add,1);postLove(rem,-1)}
+function redrawLoves(){if(!document.body.classList.contains("songview"))draw()}
+if(LV===null)setTimeout(syncLoves,0)/* first visit: count favorites saved before love counts existed */;
+fetch("https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OMCXD2GguUkK6xUc/gviz/tq?tqx=out:csv&sheet=Loves",{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{for(const r of parseCSV(t).slice(1)){const id=(r[0]||"").trim(),n=parseInt(r[1],10)||0;if(id&&!lvTouched.has(id))LOVES[id]=n}redrawLoves()}).catch(()=>{});
 const sid=i=>String(S[i]&&S[i].id||"");const isF=i=>FAV.includes(sid(i));
 const LK="shlomochai.learn";let LRN=[];try{LRN=JSON.parse(localStorage.getItem(LK)||"null")}catch(e){}
 if(!Array.isArray(LRN))LRN=[];LRN=LRN.map(String);
@@ -431,7 +453,7 @@ const rankT=(tw,w)=>{const a=rankW(tw,w,ex);return a<9?a:rankW(tw,w,pw)+3};
 const rank=s=>{const w=qw();if(!w.length)return 0;const r=Math.min(rankT(s.enw,w),rankT(s.hew,w));if(r<9)return r;return (s.en+" "+s.he).toLowerCase().includes(w.join(" "))?6:7};
 const match=s=>{if(st.view==='fav'&&!isF(s.i))return false;if(st.view==='shared'&&!st.shared.ids.includes(s.i))return false;if(st.view==='learn'&&!isL(s.i))return false;if(st.view==='pick'&&!s.pk)return false;const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
  if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
-const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
+const sorters={loved:(a,b)=>LC(b.i)-LC(a.i)||a.en.localeCompare(b.en),en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
 const TG={"Yerushalayim / Eretz Yisrael":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
 const tag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
@@ -442,9 +464,10 @@ const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"]
 document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
 function row(s){const open=st.open===s.i;
- return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
+ return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}${LCH(s.i)}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
  <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
-function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.view==="siddur"){ui();drawSid();return}$("sidbar").hidden=true;const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
+function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.view==="siddur"){$("pall").hidden=true;ui();drawSid();return}$("sidbar").hidden=true;const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
+ {/* Play all: YouTube plays up to 50 videos as one list, in the order shown */const y=r.map(s=>s.yt).filter(Boolean);$("pall").hidden=!y.length;$("playAll").href="https://www.youtube.com/watch_videos?video_ids="+y.slice(0,50).join(",");$("paT").textContent=y.length>50?"Play first 50":"Play all "+y.length;$("paN").textContent=y.length>50?"of "+y.length+" songs, in this order":"in this order"}
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
@@ -453,7 +476,7 @@ function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.
 function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songview");return}
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
  page.innerHTML=`<div class="crumb"><a href="#songs">← All songs</a></div>
- <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"In favorites":"Add to favorites"}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button> <button type="button" class="ebtn" data-e="${s.i}">✎ Edit song</button></div>
+ <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"Loved · in favorites":"Love it"}${LC(s.i)?` <span class="lc">♥ ${LC(s.i)}</span>`:""}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button> <button type="button" class="ebtn" data-e="${s.i}">✎ Edit song</button></div>
  <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
  <div class="box" style="margin-top:16px"><h2>Other versions</h2><p class="later">Coming soon.</p></div>
  <div class="box"><h2>Words</h2><p class="later">Coming soon. Source: ${esc(s.txt)}.</p></div></div>
@@ -489,7 +512,7 @@ $("vAll").onclick=()=>setView("all");$("vFav").onclick=()=>setView("fav");$("vPi
 const closeTips=()=>document.querySelectorAll(".ib").forEach(b=>{b.nextElementSibling.classList.remove("open");b.setAttribute("aria-expanded",false)});
 document.querySelectorAll(".ib").forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.nextElementSibling,o=!t.classList.contains("open");closeTips();t.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});document.addEventListener("click",closeTips);
 document.addEventListener("click",e=>{const h=e.target.closest("[data-h]");if(!h)return;e.stopPropagation();const i=+h.dataset.h;
- if(!sid(i))return;if(isF(i))FAV=FAV.filter(x=>x!==sid(i));else FAV.push(sid(i));saveF();toast(isF(i)?"Saved to Favorites":"Removed from Favorites");
+ if(!sid(i))return;if(isF(i))FAV=FAV.filter(x=>x!==sid(i));else FAV.push(sid(i));saveF();toast(isF(i)?"Loved · saved to Favorites":"Removed from Favorites");
  if(document.body.classList.contains("songview"))songPage(i);else{draw();const n=list.querySelector(`[data-h="${i}"]`);if(n&&isF(i)){n.classList.add("pop");setTimeout(()=>n.classList.remove("pop"),180)}}},true);
 document.addEventListener("click",e=>{const h=e.target.closest("[data-l]");if(!h)return;e.stopPropagation();const i=+h.dataset.l;
  if(!sid(i))return;if(isL(i))LRN=LRN.filter(x=>x!==sid(i));else LRN.push(sid(i));saveL();toast(isL(i)?"Added to Learn":"Removed from Learn");

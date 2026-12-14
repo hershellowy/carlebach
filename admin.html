@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shlomo Chai · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4efe6;color:#120c06;font:16px/1.5 Assistant,system-ui,sans-serif;padding:16px}
+.c{background:#fff;border-radius:18px;padding:30px 26px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.1)}
+h1{font:700 26px "Frank Ruhl Libre",serif;margin:0 0 6px}
+p{color:#43351f;margin:0 0 18px}
+#gbtn{display:flex;justify-content:center;min-height:44px}
+.msg{margin-top:16px;font-weight:600}
+.msg.err{color:#8a1c1c}.msg.ok{color:#1f5f3a}
+a{color:#7a4e08}
+.btn{display:inline-block;margin-top:12px;font:700 15px Assistant,sans-serif;background:#1f5f3a;color:#fff;border:0;border-radius:12px;padding:11px 18px;text-decoration:none;cursor:pointer}
+.ghost{background:#fff;color:#120c06;border:1px solid #cdbb98}
+</style>
+</head>
+<body>
+<main class="c">
+<h1>Shlomo Chai admin</h1>
+<p id="lead">Only the site owner can edit.</p>
+<div id="gbtn"></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="after" hidden><a class="btn" href="/">Go to Songs</a> <a class="btn" href="/stories">Go to Stories</a><br><button type="button" class="btn ghost" id="out">Sign out</button></div>
+<p style="margin:22px 0 0;font-size:14px"><a href="/">← Back to the site</a></p>
+</main>
+<script src="admin-config.js"></script>
+<script>
+{
+const K="shlomochai.admin",C=window.SC_ADMIN||{};
+const $=id=>document.getElementById(id);
+const say=(t,c)=>{$("msg").textContent=t;$("msg").className="msg "+(c||"")};
+const cur=()=>{try{const a=JSON.parse(localStorage.getItem(K)||"null");return a&&a.exp>Date.now()?a:null}catch(e){return null}};
+const signedIn=a=>{$("lead").textContent="Signed in"+(a.name?" as "+a.name:"")+". Open any song or story and tap Edit.";$("gbtn").hidden=true;$("after").hidden=false;say("")};
+$("out").onclick=()=>{try{localStorage.removeItem(K)}catch(e){}location.reload()};
+const a=cur();
+if(a)signedIn(a);
+else if(!C.clientId||!C.scriptUrl)say("Admin isn't set up yet (missing Google key or script link).","err");
+else{
+ const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.async=true;
+ s.onload=()=>{google.accounts.id.initialize({client_id:C.clientId,callback:async r=>{
+   say("Checking…");
+   try{const res=await fetch(C.scriptUrl,{method:"POST",body:JSON.stringify({action:"login",credential:r.credential})});const j=await res.json();
+    if(j.ok){localStorage.setItem(K,JSON.stringify({session:j.session,exp:j.exp,name:j.name}));signedIn(j);say("Signed in ✓","ok")}
+    else say(j.notAllowed?"Not allowed. This Google account can't edit the site.":"Sign-in failed: "+j.error,"err")}
+   catch(e){say("Couldn't reach the sheet script. Try again.","err")}}});
+  google.accounts.id.renderButton($("gbtn"),{theme:"outline",size:"large",shape:"pill",text:"signin_with"})};
+ s.onerror=()=>say("Google sign-in didn't load. Check your connection.","err");
+ document.head.append(s)}
+}
+</script>
+</body>
+</html>

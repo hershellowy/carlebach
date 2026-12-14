@@ -272,6 +272,17 @@ body.contact #contactPage{display:block}
 @media(min-width:601px){.song>button.heart{top:3px}}
 @media(max-width:600px){.tip{left:-30px;width:250px}.tip::before{left:80px}.song>button:not(.heart){padding-inline-end:40px!important}.lbtn{font-size:13px;padding:5px 12px}.song>button.heart{right:4px;top:0;width:32px;height:30px}.heart svg{width:17px;height:17px}
 .views{gap:4px;margin-bottom:6px}.vt,.share{min-height:32px;padding:4px 8px;font-size:12.5px;gap:4px}.vt svg{width:13px;height:13px}#nAll{display:none}.vt .n{font-size:11.5px}.fbar{padding:8px 10px;gap:6px}.fbar b{font-size:15px}.fbar .sp{margin-inline-start:0;width:100%}.fbar .sp button{flex:1}}
+
+/* fixes 2026-12-14 */
+#q,select,#ftog,#sort{background-color:#fff!important}
+.views{margin-top:2px}
+@media(max-width:600px){
+.top{padding-block:5px!important;margin-bottom:0!important}
+.views{margin:4px 0 4px!important}.lhead{padding-block:2px!important}.fnote{margin:0 0 4px}
+.song>button:not(.heart){grid-template-columns:24px minmax(0,1fr) auto!important;padding-inline-end:38px!important}
+.song>button.heart{right:2px!important}
+.lhead{padding-inline-end:32px!important}
+}
 </style>
 </head>
 <body class="modern sep">
@@ -396,7 +407,7 @@ function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){c
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
- ui();list.innerHTML=vis.length?vis.map(row).join(""):(st.view==='learn'&&!LRN.length?`<li class="fempty">${BM}<b>Nothing to learn yet.</b><br>Open any song and tap <b>Add to To learn</b>.</li>`:st.view==='fav'&&!FAV.length?`<li class="fempty">${HEART}<b>No favorites yet.</b><br>Tap the heart on any song to save it here.</li>`:`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`);
+ ui();list.innerHTML=vis.length?vis.map(row).join(""):(st.view==='pick'&&!PICKS.length?`<li class="fempty"><b>Our picks are coming soon.</b></li>`:st.view==='learn'&&!LRN.length?`<li class="fempty">${BM}<b>Nothing to learn yet.</b><br>Open any song and tap <b>Add to To learn</b>.</li>`:st.view==='fav'&&!FAV.length?`<li class="fempty">${HEART}<b>No favorites yet.</b><br>Tap the heart on any song to save it here.</li>`:`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`);
  more.innerHTML=r.length>vis.length?`<span>Showing <b>${vis.length}</b> of ${r.length} songs${r.length<S.length?` (${S.length} total)`:""}</span><button type="button" class="btn" id="mbtn">Show ${Math.min(PAGE,r.length-vis.length)} more</button>`:(r.length?`<span><b>${r.length}</b> of ${S.length} songs</span>`:"")}
 function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songview");return}
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
@@ -453,7 +464,7 @@ $("shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(link());to
 const closeSh=()=>$("sheet").classList.remove("open");$("shClose").onclick=closeSh;$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSh()};addEventListener("keydown",e=>{if(e.key==="Escape")closeSh()});
 const openShared=(ids,by,kind)=>{st.shared={ids,by,kind};st.view="shared";st.shown=PAGE;st.open=null;draw();$("list").scrollIntoView({behavior:"smooth",block:"start"})};
 {const p=new URLSearchParams(location.search);const k=p.get("learn")?"learn":"fav";if(p.get(k)){openShared(p.get(k).split(".").map(x=>S.findIndex(s=>String(s.id)===x)).filter(n=>n>=0),p.get("by")||"",k)}}
-if(!PICKS.length){$("vPick").style.display="none";document.querySelector(".vsep").style.display="none"}
+
 draw();route();
 function setHH(){const t=document.querySelector(".top"),side=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==side)side.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",document.getElementById("sbox").offsetHeight+"px");d.setProperty("--th",(t.parentElement===side?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
 }

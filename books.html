@@ -243,7 +243,7 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 .ba{font-size:12.5px;color:var(--dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .bf{margin-top:auto;display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
 .bf .lg{border:1px solid var(--soft);border-radius:999px;padding:1px 7px}
-.bf .by{margin-inline-start:auto;font-weight:700;color:var(--gold)}
+.bf .by{margin-inline-start:auto;white-space:nowrap;font-weight:700;color:var(--gold)}
 .gh{grid-column:1/-1;font:800 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:10px 2px -6px;display:flex;gap:8px;align-items:center}
 .gh::after{content:"";flex:1;height:1px;background:var(--soft)}
 .gh span{font-weight:600;letter-spacing:0;text-transform:none}
@@ -288,7 +288,7 @@ dialog#bd::backdrop{background:rgba(26,16,9,.55)}
 <div class="fhd"><h2 class="fh">Filter</h2><button id="fclose" type="button" aria-label="Close filters">✕</button></div>
 <details open><summary>Kind</summary><div id="knd"></div></details>
 <details open><summary>Language</summary><div id="lng"></div></details>
-<details open><summary>By or about him</summary><div id="typ"></div></details>
+<details open><summary>By or about Rabbi Shlomo</summary><div id="typ"></div></details>
 <div class="fbtns"><button id="clear" type="button">Clear filters</button><button id="fdone" type="button">Show books</button></div>
 </aside></div>
 <main>
@@ -321,14 +321,14 @@ const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
 const KO=["Torah","Stories","Teachings","Haggadah","Songbook","Biography","Memoir","Children","Audiobook"];
 const KL={Torah:"Torah",Stories:"Stories",Teachings:"Teachings",Haggadah:"Haggadah",Songbook:"Songbooks",Biography:"Biography",Memoir:"Memoirs",Children:"Children's books",Audiobook:"Audio"};
-const KN={Torah:"his talks on the weekly parsha",Stories:"stories he told, or told about him",Teachings:"his talks on life, prayer and the holidays",Songbook:"his songs with notes and chords",Children:"for young readers"};
+const KN={Torah:"Rabbi Shlomo’s talks on the weekly parsha",Stories:"stories by and about Rabbi Shlomo",Teachings:"Rabbi Shlomo’s talks on life, prayer and the holidays",Songbook:"Rabbi Shlomo’s songs with notes and chords",Children:"for young readers"};
 const lngOf=b=>b.lng.includes("+")?"English + Hebrew":b.lng||"";
-B.forEach((b,i)=>{b.i=i;const all=[b.t,b.au,b.kind,b.lng,b.pub,b.ds,b.yr].join(" ");b.raw=all.toLowerCase();b.tk=all.split(/[\s,/()&+;:–-]+/).map(sk).filter(Boolean)});
+B.forEach((b,i)=>{b.i=i;b.typ=/about/i.test(b.typ)?"About Rabbi Shlomo":"By Rabbi Shlomo";const all=[b.t,b.au,b.kind,b.lng,b.pub,b.ds,b.yr].join(" ");b.raw=all.toLowerCase();b.tk=all.split(/[\s,/()&+;:–-]+/).map(sk).filter(Boolean)});
 const st={q:"",knd:new Set(),lng:new Set(),typ:new Set(),sort:"kind"};
 const G=["knd","lng","typ"];
 const getters={knd:b=>[b.kind],lng:b=>[lngOf(b)],typ:b=>[b.typ]};
 const uniq=(get,order)=>{const all=[...new Set(B.flatMap(get))].filter(Boolean);return order.filter(x=>all.includes(x)).concat(all.filter(x=>!order.includes(x)).sort())};
-const lists={knd:uniq(getters.knd,KO),lng:uniq(getters.lng,["English","Hebrew","English + Hebrew"]),typ:uniq(getters.typ,["By him","About him"])};
+const lists={knd:uniq(getters.knd,KO),lng:uniq(getters.lng,["English","Hebrew","English + Hebrew"]),typ:uniq(getters.typ,["By Rabbi Shlomo","About Rabbi Shlomo"])};
 const label=(g,v)=>g==="knd"?(KL[v]||v):v;
 for(const g of G){const el=document.getElementById(g);
  el.innerHTML=lists[g].map((v,i)=>{const n=B.filter(b=>getters[g](b).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}">${esc(label(g,v))}<span>${n}</span></label>`}).join("");
@@ -340,7 +340,7 @@ const ki=k=>{const i=KO.indexOf(k);return i<0?99:i};
 const sorters={kind:(a,b)=>ki(a.kind)-ki(b.kind)||(isHe(a.t)-isHe(b.t))||a.n-b.n,en:(a,b)=>a.t.localeCompare(b.t),new:(a,b)=>(b.yr||0)-(a.yr||0)||a.n-b.n,old:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.n-b.n};
 const ph=b=>`<div class="cv ph"><span${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><small>${esc(KL[b.kind]||b.kind||"Book")}</small></div>`;
 const cover=(b,tag)=>b.cv?`<div class="cv"><img src="${esc(b.cv)}" alt="Cover of ${esc(b.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.ph" >${tag?`<span class="kind">${esc(KL[b.kind]||b.kind)}</span>`:""}</div>`.replace('<div class="cv">',`<div class="cv" data-ph="${esc(ph(b))}">`):ph(b);
-const card=b=>`<li class="book"><button type="button" data-i="${b.i}">${cover(b,true)}<span class="bt"${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><span class="ba">${esc(b.au)}</span><span class="bf">${b.lng?`<span class="lg">${b.lng==="Hebrew"?"עברית":b.lng==="English"?"English":"EN + HE"}</span>`:""}${b.yr?`<span>${b.yr}</span>`:""}<span class="by">${esc(b.typ)}</span></span></button></li>`;
+const card=b=>`<li class="book"><button type="button" data-i="${b.i}">${cover(b,true)}<span class="bt"${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><span class="ba">${esc(b.au)}</span><span class="bf">${b.lng?`<span class="lg">${b.lng==="Hebrew"?"עברית":b.lng==="English"?"English":"EN + HE"}</span>`:""}${b.yr?`<span>${b.yr}</span>`:""}<span class="by">${b.typ.startsWith("By")?"By R’ Shlomo":"About R’ Shlomo"}</span></span></button></li>`;
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more");
 function draw(){const r=B.filter(match).sort(sorters[st.sort]);
  const act=G.flatMap(g=>[...st[g]].map(v=>[g,v]));
@@ -354,7 +354,7 @@ function draw(){const r=B.filter(match).sort(sorters[st.sort]);
  more.innerHTML=`<span><b>${r.length}</b> of ${B.length} books</span>`}
 const dlg=document.getElementById("bd");
 function openB(i){const b=B[i];const he=isHe(b.t);
- const facts=[["Author",b.au],["Kind",KL[b.kind]||b.kind],["Language",b.lng],["Publisher",b.pub],["Year",b.yr],["ISBN",b.isbn],["",b.typ==="By him"?"His own words":"Written about him"]].filter(x=>x[1]&&x[0]);
+ const facts=[["Author",b.au],["Kind",KL[b.kind]||b.kind],["Whose words",b.typ.startsWith("By")?"Rabbi Shlomo’s own teachings":"Written about Rabbi Shlomo"],["Language",b.lng],["Publisher",b.pub],["Year",b.yr],["ISBN",b.isbn],["",""]].filter(x=>x[1]&&x[0]);
  dlg.innerHTML=`<button class="bdx" type="button" aria-label="Close">✕</button><div class="bdw">${cover(b,false)}<div><h2${he?' dir="rtl" lang="he"':""}>${esc(b.t)}</h2><p class="au">${esc(b.au)}</p>${b.ds?`<p class="ds">${esc(b.ds)}</p>`:""}<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${b.url?`<a class="buy" href="${esc(b.url)}" target="_blank" rel="noopener">See where to buy ↗</a>`:`<span class="nobuy">Out of print. Know where to find it? <a href="contact.html">Tell us</a></span>`}<p class="rel">Wrong details or a missing book? <a href="contact.html">Let us know →</a></p></div></div>`;
  dlg.showModal()}
 list.addEventListener("click",e=>{const b=e.target.closest(".book>button");if(b)openB(+b.dataset.i)});

@@ -1,0 +1,21 @@
+<div class="wrap layout">
+<div class="lcol"><div id="sbox"></div><aside id="side" aria-label="Filters">
+<div class="fhd"><h2 class="fh">Filter</h2><button id="fclose" type="button" aria-label="Close filters">✕</button></div>
+<details open><summary>Kind</summary><div id="knd"></div></details>
+<details open><summary>Language</summary><div id="lng"></div></details>
+<details open><summary>By or about Rabbi Shlomo</summary><div id="typ"></div></details>
+<div class="fbtns"><button id="clear" type="button">Clear filters</button><button id="fdone" type="button">Show books</button></div>
+</aside></div>
+<main>
+<div class="top">
+<input id="q" type="search" placeholder="Search: Torah, Holy Brother, סיפורי נשמה…" aria-label="Search books" autocomplete="off">
+<button id="ftog" type="button" aria-expanded="false" aria-controls="side">Filters</button>
+<select id="sort" aria-label="Sort"><option value="kind">By kind</option><option value="en">A to Z</option><option value="new">Newest</option><option value="old">Oldest</option></select>
+</div>
+<div class="meta" id="meta" aria-live="polite"></div>
+<ul id="list" class="grid"></ul>
+<div class="more" id="more"></div>
+</main>
+</div>
+<dialog id="bd" aria-label="Book details"></dialog>
+

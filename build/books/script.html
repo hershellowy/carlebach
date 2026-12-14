@@ -1,0 +1,72 @@
+<script src="books.js"></script>
+<script>
+function boot(B){
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isHe=s=>/[֐-׿]/.test(s);
+const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,:]/g,"")
+ .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
+ .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
+const KO=["Torah","Stories","Teachings","Haggadah","Songbook","Biography","Memoir","Children","Audiobook"];
+const KL={Torah:"Torah",Stories:"Stories",Teachings:"Teachings",Haggadah:"Haggadah",Songbook:"Songbooks",Biography:"Biography",Memoir:"Memoirs",Children:"Children's books",Audiobook:"Audio"};
+const KN={Torah:"Rabbi Shlomo’s talks on the weekly parsha",Stories:"stories by and about Rabbi Shlomo",Teachings:"Rabbi Shlomo’s talks on life, prayer and the holidays",Songbook:"Rabbi Shlomo’s songs with notes and chords",Children:"for young readers"};
+const lngOf=b=>b.lng.includes("+")?"English + Hebrew":b.lng||"";
+B.forEach((b,i)=>{b.i=i;b.typ=/about/i.test(b.typ)?"About Rabbi Shlomo":"By Rabbi Shlomo";const all=[b.t,b.au,b.kind,b.lng,b.pub,b.ds,b.yr].join(" ");b.raw=all.toLowerCase();b.tk=all.split(/[\s,/()&+;:–-]+/).map(sk).filter(Boolean)});
+const st={q:"",knd:new Set(),lng:new Set(),typ:new Set(),sort:"kind"};
+const G=["knd","lng","typ"];
+const getters={knd:b=>[b.kind],lng:b=>[lngOf(b)],typ:b=>[b.typ]};
+const uniq=(get,order)=>{const all=[...new Set(B.flatMap(get))].filter(Boolean);return order.filter(x=>all.includes(x)).concat(all.filter(x=>!order.includes(x)).sort())};
+const lists={knd:uniq(getters.knd,KO),lng:uniq(getters.lng,["English","Hebrew","English + Hebrew"]),typ:uniq(getters.typ,["By Rabbi Shlomo","About Rabbi Shlomo"])};
+const label=(g,v)=>g==="knd"?(KL[v]||v):v;
+for(const g of G){const el=document.getElementById(g);
+ el.innerHTML=lists[g].map((v,i)=>{const n=B.filter(b=>getters[g](b).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}">${esc(label(g,v))}<span>${n}</span></label>`}).join("");
+ el.addEventListener("change",e=>{const v=e.target.value;e.target.checked?st[g].add(v):st[g].delete(v);draw()})}
+const qw=()=>st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hitW=(b,w)=>{const k=sk(w);return b.raw.includes(w)||(k.length>1&&b.tk.some(t=>t.startsWith(k)))};
+const match=b=>{const w=qw();if(w.length&&!w.every(x=>hitW(b,x)))return false;return G.every(g=>!st[g].size||getters[g](b).some(v=>st[g].has(v)))};
+const ki=k=>{const i=KO.indexOf(k);return i<0?99:i};
+const sorters={kind:(a,b)=>ki(a.kind)-ki(b.kind)||(isHe(a.t)-isHe(b.t))||a.n-b.n,en:(a,b)=>a.t.localeCompare(b.t),new:(a,b)=>(b.yr||0)-(a.yr||0)||a.n-b.n,old:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.n-b.n};
+const ph=b=>`<div class="cv ph"><span${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><small>${esc(KL[b.kind]||b.kind||"Book")}</small></div>`;
+const cover=(b,tag)=>b.cv?`<div class="cv"><img src="${esc(b.cv)}" alt="Cover of ${esc(b.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.ph" >${tag?`<span class="kind">${esc(KL[b.kind]||b.kind)}</span>`:""}</div>`.replace('<div class="cv">',`<div class="cv" data-ph="${esc(ph(b))}">`):ph(b);
+const card=b=>`<li class="book"><button type="button" data-i="${b.i}">${cover(b,true)}<span class="bt"${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><span class="ba">${esc(b.au)}</span><span class="bf">${b.lng?`<span class="lg">${b.lng==="Hebrew"?"עברית":b.lng==="English"?"English":"EN + HE"}</span>`:""}${b.yr?`<span>${b.yr}</span>`:""}<span class="by">${b.typ.startsWith("By")?"By R’ Shlomo":"About R’ Shlomo"}</span></span></button></li>`;
+const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more");
+function draw(){const r=B.filter(match).sort(sorters[st.sort]);
+ const act=G.flatMap(g=>[...st[g]].map(v=>[g,v]));
+ document.body.classList.toggle("has-q",!!qw().length);document.body.classList.toggle("has-f",!!act.length);
+ meta.innerHTML=act.map(([g,v])=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(label(g,v))} ✕</button>`).join("");
+ document.getElementById("fdone").textContent="Show "+r.length+" books";
+ if(!r.length){list.innerHTML=`<li class="empty">No books match. Try fewer filters or another spelling.</li>`;more.innerHTML="";return}
+ let h="",last=null;
+ for(const b of r){if(st.sort==="kind"&&b.kind!==last){last=b.kind;const n=r.filter(x=>x.kind===b.kind).length;h+=`<li class="gh">${esc(KL[b.kind]||b.kind||"Other")} <span>· ${n}${KN[b.kind]?" · "+KN[b.kind]:""}</span></li>`}h+=card(b)}
+ list.innerHTML=h;
+ more.innerHTML=`<span><b>${r.length}</b> of ${B.length} books</span>`}
+const dlg=document.getElementById("bd");
+function openB(i){const b=B[i];const he=isHe(b.t);
+ const facts=[["Author",b.au],["Kind",KL[b.kind]||b.kind],["Whose words",b.typ.startsWith("By")?"Rabbi Shlomo’s own teachings":"Written about Rabbi Shlomo"],["Language",b.lng],["Publisher",b.pub],["Year",b.yr],["ISBN",b.isbn],["",""]].filter(x=>x[1]&&x[0]);
+ dlg.innerHTML=`<button class="bdx" type="button" aria-label="Close">✕</button><div class="bdw">${cover(b,false)}<div><h2${he?' dir="rtl" lang="he"':""}>${esc(b.t)}</h2><p class="au">${esc(b.au)}</p>${b.ds?`<p class="ds">${esc(b.ds)}</p>`:""}<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${b.url?`<a class="buy" href="${esc(b.url)}" target="_blank" rel="noopener">See where to buy ↗</a>`:`<span class="nobuy">Out of print. Know where to find it? <a href="contact.html">Tell us</a></span>`}<p class="rel">Wrong details or a missing book? <a href="contact.html">Let us know →</a></p></div></div>`;
+ dlg.showModal()}
+list.addEventListener("click",e=>{const b=e.target.closest(".book>button");if(b)openB(+b.dataset.i)});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".bdx"))dlg.close()});
+meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const v=b.dataset.v;G.forEach(g=>st[g].delete(v));document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false});draw()});
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;draw()});
+document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
+document.getElementById("clear").addEventListener("click",()=>{G.forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);draw()});
+const side=document.getElementById("side"),ft=document.getElementById("ftog");
+const setF=o=>{side.classList.toggle("show",o);document.querySelector(".top").classList.toggle("fopen",o);ft.setAttribute("aria-expanded",o);if(!o)ft.focus()};
+ft.addEventListener("click",()=>setF(!side.classList.contains("show")));
+document.getElementById("fclose").addEventListener("click",()=>setF(false));
+document.getElementById("fdone").addEventListener("click",()=>{setF(false);list.scrollIntoView({behavior:"smooth",block:"start"})});
+const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelector(".lcol");if(innerWidth<=820){if(side.previousElementSibling!==t)t.after(side)}else if(side.parentElement!==lc){lc.append(side);setF(false)}};placeF();addEventListener("resize",placeF);
+draw();
+function setHH(){const t=document.querySelector(".top"),sb=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==sb)sb.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",sb.offsetHeight+"px");d.setProperty("--th",(t.parentElement===sb?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
+}
+{
+const CSV="https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OMCXD2GguUkK6xUc/gviz/tq?tqx=out:csv&sheet=Books";
+function parseCSV(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);R.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
+function mapRows(R){const out=[];for(const r of R){const g=k=>String(r[k]??"").trim();if(!g(1)||g(1)==="Title")continue;
+ out.push({n:parseInt(g(0))||999,t:g(1),au:g(2),typ:g(3)||"By him",pub:g(4),yr:parseInt(g(5))||0,isbn:g(6),url:/^https?:/.test(g(7))?g(7):"",kind:g(9)||"Other",lng:g(10),ds:g(11),cv:/^https?:/.test(g(12))?g(12):""})}return out}
+let booted=false;const go=d=>{if(booted)return;booted=true;boot(d)};
+const fb=()=>go(mapRows(window.BOOKS_ROWS||[]));
+setTimeout(fb,5000);
+fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));d.length>5?go(d):fb()}).catch(fb);
+}
+</script>

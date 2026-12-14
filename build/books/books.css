@@ -1,0 +1,44 @@
+/* Books page */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 16px}
+.book{display:flex}
+.book>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:100%;background:var(--card);border:1px solid #e6dbc4;border-radius:12px;padding:10px;box-shadow:0 1px 3px rgba(36,24,16,.05);transition:transform .15s,box-shadow .15s}
+.book>button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(36,24,16,.12)}
+.book>button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cv{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#f4ede0;display:flex;align-items:center;justify-content:center}
+.cv img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.06)}
+.cv.ph{background:linear-gradient(160deg,#2c1d10,#5e3d17 60%,#8a5d26);color:#f6e7c4;padding:14px;text-align:center;box-shadow:inset 6px 0 0 rgba(0,0,0,.18)}
+.cv.ph span{font:700 15px/1.25 "Frank Ruhl Libre",serif;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.cv.ph small{position:absolute;bottom:10px;left:0;right:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e2c88f}
+.cv .kind{position:absolute;top:6px;left:6px;background:rgba(255,254,250,.92);color:var(--accent);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px}
+.bt{font:700 14.5px/1.25 "Frank Ruhl Libre",serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bt[dir=rtl]{text-align:right}
+.ba{font-size:12.5px;color:var(--dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bf{margin-top:auto;display:flex;flex-wrap:wrap;row-gap:3px;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
+.bf .lg{border:1px solid var(--soft);border-radius:999px;padding:1px 7px}
+.bf .by{margin-inline-start:auto;white-space:nowrap;font-weight:700;color:var(--gold)}
+.gh{grid-column:1/-1;font:800 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:22px 2px 2px;padding-bottom:6px;display:flex;gap:8px;align-items:center}
+.gh::after{content:"";flex:1;height:1px;background:var(--soft)}
+.gh span{font-weight:600;letter-spacing:0;text-transform:none}
+/* detail */
+dialog#bd{border:0;padding:0;border-radius:16px;max-width:min(720px,94vw);width:100%;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(20,12,4,.35)}
+dialog#bd::backdrop{background:rgba(26,16,9,.55)}
+.bdw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:22px}
+.bdw .cv{border-radius:8px;box-shadow:0 4px 14px rgba(36,24,16,.18)}
+.bdw h2{font:700 22px/1.2 "Frank Ruhl Libre",serif;margin:0 0 4px}
+.bdw .au{color:var(--dim);margin:0 0 12px}
+.bdw .ds{margin:0 0 14px;font-size:15.5px}
+.bdw dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 16px;font-size:14px}
+.bdw dt{color:var(--dim);font-weight:600}.bdw dd{margin:0}
+.buy{display:inline-flex;align-items:center;gap:6px;background:var(--deep);color:#fbf3e2;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.buy:hover{background:#3a2716}
+.nobuy{display:inline-block;color:var(--dim);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 14px}
+.bdx{position:absolute;top:10px;right:12px;border:0;background:#f3ecdf;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--ink)}
+.rel{margin-top:14px;font-size:13.5px;color:var(--dim)}
+.rel a{font-weight:600}
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.book>button{padding:7px;gap:6px}.bt{font-size:13.5px}.ba{font-size:11.5px}
+.bdw{grid-template-columns:1fr;padding:18px 16px;gap:14px}.bdw .cv{width:130px;margin:0 auto}.bdw h2{font-size:19px;text-align:center}.bdw .au{text-align:center}
+}
+.gh:first-child{margin-top:2px}
+@media(max-width:600px){.gh{margin:16px 2px 0}.gh:first-child{margin-top:0}}

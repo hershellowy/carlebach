@@ -283,6 +283,7 @@ body.contact #contactPage{display:block}
 .song>button.heart{right:2px!important}
 .lhead{padding-inline-end:32px!important}
 }
+.ebtn{display:none}
 </style>
 </head>
 <body class="modern sep">
@@ -371,7 +372,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,]/g,"")
  .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
-S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"By Rabbi Shlomo":"By others";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
+const prep=(s,i)=>{s.i=i;s.cmp=s.his?"By Rabbi Shlomo":"By others";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))};S.forEach(prep);
 const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],pop:[POP,s=>[s.pop]],};
 for(const [g,[arr,get]] of Object.entries(groups)){const el=document.getElementById(g);
  el.innerHTML=arr.map((v,i)=>{const n=S.filter(s=>get(s).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}" ${n?"":"disabled"}>${esc(v)}<span>${n}</span></label>`}).join("");
@@ -402,7 +403,7 @@ document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)retu
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
 function row(s){const open=st.open===s.i;
  return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} my favorites: ${esc(s.en)}">${HEART}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
- <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
+ <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
 function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
@@ -412,7 +413,7 @@ function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){c
 function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songview");return}
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
  page.innerHTML=`<div class="crumb"><a href="#songs">← All songs</a></div>
- <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"In my favorites":"Add to favorites"}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button></div>
+ <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"In my favorites":"Add to favorites"}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button> <button type="button" class="ebtn" data-e="${s.i}">✎ Edit song</button></div>
  <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
  <div class="box" style="margin-top:16px"><h2>Other versions</h2><p class="later">Coming soon.</p></div>
  <div class="box"><h2>Words</h2><p class="later">Coming soon. Source: ${esc(s.txt)}.</p></div></div>
@@ -438,7 +439,7 @@ const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelect
 document.addEventListener("click",e=>{const v=e.target.closest(".vid");if(!v||v.querySelector("iframe"))return;v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
 
 const $=id=>document.getElementById(id),fbar=$("fbar");
-function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("vAll").setAttribute("aria-pressed",st.view==="all");$("vFav").setAttribute("aria-pressed",st.view==="fav");$("vPick").setAttribute("aria-pressed",st.view==="pick");$("nPick").textContent=PICKS.length;$("fnote").hidden=!["fav","learn"].includes(st.view);$("pnote").hidden=st.view!=="pick";$("nLrn").textContent=LRN.length;$("vLrn").setAttribute("aria-pressed",st.view==="learn");$("shareBtn").hidden=!["fav","learn"].includes(st.view);$("shareBtn").disabled=!LIST(st.view).length;$("shareBtn").title=FAV.length?"":"Save a song first";
+function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("vAll").setAttribute("aria-pressed",st.view==="all");$("vFav").setAttribute("aria-pressed",st.view==="fav");$("vPick").setAttribute("aria-pressed",st.view==="pick");$("nPick").textContent=S.filter(s=>s.pk).length;$("fnote").hidden=!["fav","learn"].includes(st.view);$("pnote").hidden=st.view!=="pick";$("nLrn").textContent=LRN.length;$("vLrn").setAttribute("aria-pressed",st.view==="learn");$("shareBtn").hidden=!["fav","learn"].includes(st.view);$("shareBtn").disabled=!LIST(st.view).length;$("shareBtn").title=FAV.length?"":"Save a song first";
  if(st.view==="shared"){const sh=st.shared,n=sh.ids.filter(i=>S[i]).length,isIn=sh.kind==="learn"?isL:isF,mine=sh.ids.filter(isIn).length;
   fbar.hidden=false;fbar.innerHTML=`<div><b>${sh.by?esc(sh.by)+"'s "+(sh.kind==="learn"?"songs to learn":"favorites"):"A shared list"}</b> · ${n} songs</div><div class="sp"><button type="button" class="pri" id="saveAll"${mine===n?" disabled":""}>${mine===n?"All saved ✓":(sh.kind==="learn"?"Save to my Learn":"Save to my favorites")}</button><button type="button" id="exitSh">See all songs</button></div>`}
  else fbar.hidden=true}
@@ -465,7 +466,19 @@ const closeSh=()=>$("sheet").classList.remove("open");$("shClose").onclick=close
 const openShared=(ids,by,kind)=>{st.shared={ids,by,kind};st.view="shared";st.shown=PAGE;st.open=null;draw();$("list").scrollIntoView({behavior:"smooth",block:"start"})};
 {const p=new URLSearchParams(location.search);const k=p.get("learn")?"learn":"fav";if(p.get(k)){openShared(p.get(k).split(".").map(x=>S.findIndex(s=>String(s.id)===x)).filter(n=>n>=0),p.get("by")||"",k)}}
 
+/* Admin editing (only for a browser signed in at /admin; see admin.js). Add a line to FIELDS to make another sheet column editable; h = the column header in the sheet. */
+window.__adm={tab:"Songs",noun:"song",S,hint:"A song shows on the site only when it has a YouTube link and Status is Verified.",
+ fields:[{g:"Names"},{h:"English",l:"English name",half:1},{h:"Hebrew",l:"Hebrew name",half:1,dir:"rtl"},{h:"Text source"},
+ {g:"Tags"},{h:"Occasion",l:"Occasions",t:"tags"},{h:"Style",t:"sel",half:1},{h:"Composer",t:"sel",half:1},{h:"Popular",l:"★ Popular",t:"sw"},{h:"Our pick",t:"sw"},
+ {g:"Video"},{h:"YouTube",l:"YouTube link"},{h:"Status",l:"Link status",t:"sel"},
+ {g:"About"},{h:"Year composed",half:1},{h:"First recorded",half:1},{h:"Story",t:"area"},{h:"Notes",t:"area"},{h:"Fact source",l:"Fact source link"}],
+ rebuild:(H,row)=>mapRows([H,row])[0]||null,
+ update:(i,o)=>{if(i==null){if(!o)return;S.push(o);prep(o,S.length-1);location.hash="#song-"+o.i;return}
+  if(!o){S.splice(i,1);S.forEach(prep);st.open=null;if(document.body.classList.contains("songview"))location.hash="#songs";draw();return}
+  for(const k of Object.keys(S[i]))delete S[i][k];Object.assign(S[i],o);prep(S[i],i);
+  if(document.body.classList.contains("songview"))songPage(i);else{st.open=i;draw()};document.querySelector("#list .song.open")?.scrollIntoView({block:"center"})}};
 draw();route();
+if(localStorage.getItem("shlomochai.admin")){for(const f of ["admin-config.js","admin.js"]){const e=document.createElement("script");e.src=f;e.async=false;document.body.append(e)}}
 function setHH(){const t=document.querySelector(".top"),side=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==side)side.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",document.getElementById("sbox").offsetHeight+"px");d.setProperty("--th",(t.parentElement===side?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
 }
 }

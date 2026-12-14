@@ -11,7 +11,8 @@
  * can save. Nobody's email is written in the site's code.
  */
 const CLIENT_ID = 'PASTE_CLIENT_ID_HERE.apps.googleusercontent.com';
-const TABS = ['Songs', 'Stories'];
+const TABS = ['Songs', 'Stories'];        // row-by-row edits
+const REPLACE_TABS = { Siddur: ['Tag', 'Section', 'Song #'] }; // whole-tab saves (row order = order)
 const SESSION_DAYS = 30;
 
 function doPost(e) {
@@ -32,6 +33,7 @@ function doGet() {
 function handle(req) {
   if (req.action === 'login') return login(req.credential);
   checkSession(req.session);
+  if (req.action === 'replaceAll') return withLock(function () { return replaceAll(req.tab, req.rows || []); });
   if (TABS.indexOf(req.tab) < 0) throw new Error('Unknown tab');
   const sh = SpreadsheetApp.getActive().getSheetByName(req.tab);
   if (req.action === 'get') return getRow(sh, req.id, req.fields || []);
@@ -42,6 +44,25 @@ function handle(req) {
     finally { lock.releaseLock(); }
   }
   throw new Error('Unknown action');
+}
+
+function withLock(fn) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+/* Replace every row under the header of a whole-tab list (e.g. Siddur). rows = [[Tag, Section, Song #], ...] */
+function replaceAll(tab, rows) {
+  const H = REPLACE_TABS[tab];
+  if (!H) throw new Error('Unknown tab');
+  const ss = SpreadsheetApp.getActive();
+  const sh = ss.getSheetByName(tab) || ss.insertSheet(tab);
+  sh.getRange(1, 1, 1, H.length).setValues([H]);
+  if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(sh.getLastColumn(), H.length)).clearContent();
+  const clean = rows.map(function (r) { return H.map(function (_, i) { return String(r[i] == null ? '' : r[i]); }); });
+  if (clean.length) sh.getRange(2, 1, clean.length, H.length).setValues(clean);
+  return { ok: true, count: clean.length };
 }
 
 /* ---------- sign-in ---------- */

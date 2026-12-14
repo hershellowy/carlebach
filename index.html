@@ -407,7 +407,7 @@ function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){c
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
- ui();list.innerHTML=vis.length?vis.map(row).join(""):(st.view==='pick'&&!PICKS.length?`<li class="fempty"><b>Our picks are coming soon.</b></li>`:st.view==='learn'&&!LRN.length?`<li class="fempty">${BM}<b>Nothing to learn yet.</b><br>Open any song and tap <b>Add to Learn</b>.</li>`:st.view==='fav'&&!FAV.length?`<li class="fempty">${HEART}<b>No favorites yet.</b><br>Tap the heart on any song to save it here.</li>`:`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`);
+ ui();list.innerHTML=vis.length?vis.map(row).join(""):(st.view==='learn'&&!LRN.length?`<li class="fempty">${BM}<b>Nothing to learn yet.</b><br>Open any song and tap <b>Add to Learn</b>.</li>`:st.view==='fav'&&!FAV.length?`<li class="fempty">${HEART}<b>No favorites yet.</b><br>Tap the heart on any song to save it here.</li>`:`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`);
  more.innerHTML=r.length>vis.length?`<span>Showing <b>${vis.length}</b> of ${r.length} songs${r.length<S.length?` (${S.length} total)`:""}</span><button type="button" class="btn" id="mbtn">Show ${Math.min(PAGE,r.length-vis.length)} more</button>`:(r.length?`<span><b>${r.length}</b> of ${S.length} songs</span>`:"")}
 function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songview");return}
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);

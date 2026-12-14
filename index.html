@@ -287,6 +287,43 @@ body.contact #contactPage{display:block}
 .mylab{display:none}.views .vsep{margin-inline-start:auto}.views .share{margin-inline:0 2px}.views .vt{white-space:nowrap}#vFav .x{display:none}#vFav .y{display:inline}#vFav,#vLrn,.views .share{padding:4px 10px;gap:4px;font-size:13px;min-height:32px}#vFav svg,#vLrn svg,.views .share svg{width:13px;height:13px}@media(max-width:600px){.views{flex-wrap:nowrap!important;gap:3px}#nLrn{display:none}#vFav .y{display:none!important}#vFav{padding:4px 13px 4px 10px}.vt.sd svg{display:none}.views .vt{padding:5px 9px;gap:4px;font-size:13px;min-height:34px}.views .vt svg{width:13px;height:13px}.views .vt .n{font-size:12px}.vt.sd small{display:none}.views .vsep{margin-inline:auto 1px}.views .share .st{display:none}.views .share{padding:4px 8px}}@media(max-width:380px){.views .vt{padding:5px 7px}.views .vt svg{display:none}.vt.sd svg,.vt.pk svg,#vFav svg{display:inline}}
 .vt.sd{opacity:.5;cursor:default}.vt.sd svg{fill:none;stroke:#5e3d17;stroke-width:1.6}.vt.sd small{font:600 11px Assistant,sans-serif;color:var(--dim);margin-inline-start:2px}
 .hp,#vLrn svg,.lbtn svg,.hbig.bm svg,.fempty svg{fill:none!important;stroke:#5e3d17!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round}#vLrn[aria-pressed=true] svg{stroke:#e9cf8e!important}
+
+body.sidv .lhead{display:none}
+#sidbar{margin:4px 0 10px}
+.otabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.otab{all:unset;cursor:pointer;padding:8px 14px;font:700 15px Assistant,sans-serif;color:var(--dim);border-bottom:3px solid transparent;white-space:nowrap}
+.otab[aria-selected=true]{color:var(--ink);border-color:var(--gold)}.otab .n{font-weight:600;font-size:12.5px;color:var(--dim);margin-inline-start:4px}
+.otab:disabled{cursor:default;opacity:.55}.otab small{font:600 11px Assistant,sans-serif;margin-inline-start:4px}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;position:sticky;top:calc(var(--hh,0px) + var(--th,0px));z-index:5;background:inherit}
+.jump a{flex:none;font:700 13px Assistant,sans-serif;color:var(--ink);text-decoration:none;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.jump a:hover{border-color:var(--gold)}
+.sidnote{font:500 13px Assistant,sans-serif;color:var(--dim);margin:4px 2px 0}
+li.sec{list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:18px 2px 4px;scroll-margin-top:150px}
+li.sec:first-child{padding-top:4px}
+li.sec h3{margin:0;font:600 21px "Frank Ruhl Libre",Georgia,serif;color:var(--ink)}
+li.sec .c{font:600 13px Assistant,sans-serif;color:var(--dim)}
+li.sec .pl{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font:700 13.5px Assistant,sans-serif;color:#fff;background:var(--deep);border-radius:999px;padding:5px 13px;text-decoration:none}
+li.sec .pl i{width:0;height:0;border-left:8px solid #e9cf8e;border-top:5px solid transparent;border-bottom:5px solid transparent}
+li.spot{list-style:none;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start}
+li.spot>.no{font:700 13px Assistant,sans-serif;color:#9a6212;text-align:right;padding-top:12px}
+li.spot>ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+li.spot.multi>ul{border-left:2px solid #e2c58a;padding-left:6px;border-radius:2px}
+.edbtn{all:unset;cursor:pointer;margin-inline-start:auto;align-self:center;font:700 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px dashed #b39462;color:#5e3d17;white-space:nowrap}.edbtn.on{background:var(--gold);color:#fff;border-style:solid}
+.otab .mv{padding:0 5px;color:#9a6212}.addtag{width:auto!important;min-height:0!important;height:32px;flex:none;align-self:center;font:700 13px Assistant,sans-serif;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin:4px;background:#fff}
+li.esec{list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.eh{display:flex;align-items:center;gap:6px;margin-bottom:6px}.sname{flex:1;font:600 18px "Frank Ruhl Libre",Georgia,serif;border:1px solid transparent;border-radius:6px;padding:3px 6px;background:#faf6ee}.sname:focus{border-color:var(--gold);outline:0}
+.mv{cursor:pointer;user-select:none;font:700 14px Assistant,sans-serif;color:#9a6212;padding:2px 6px;border-radius:6px}.mv:hover{background:#f6ead0}
+.x{all:unset;cursor:pointer;color:#a08a6a;padding:2px 7px;border-radius:6px}.x:hover{background:#f3e6e0;color:#5e3d17}
+.elist{list-style:none;margin:0;padding:0;min-height:30px;border-radius:8px}.elist.ov{background:#fbf1d8}
+.eit{display:flex;align-items:center;gap:8px;padding:6px 6px;border-bottom:1px solid var(--soft);background:#fff;cursor:grab}.eit.ov{box-shadow:inset 0 2px 0 var(--gold)}.eit.dg{opacity:.4}
+.eit .hd{color:#b39462;letter-spacing:-2px}.eit .en{flex:1;font:600 15px Assistant,sans-serif}.eit .he{font:600 15px "Frank Ruhl Libre",serif;color:var(--dim)}
+.eadd input{width:100%;box-sizing:border-box;margin-top:6px;font:500 14px Assistant,sans-serif;border:1px dashed var(--line);border-radius:8px;padding:7px 10px}
+.btn.pri{background:var(--deep);color:#fff}
+@media(max-width:600px){.eit .he{display:none}}
+li.spot .vn{font:600 11.5px Assistant,sans-serif;color:var(--dim);margin:-1px 0 2px 2px}
+@media(max-width:600px){li.spot{grid-template-columns:20px 1fr;gap:4px}li.sec h3{font-size:18px}li.sec .pl{padding:4px 11px;font-size:12.5px}}
+
+body.admin .vt.sd{opacity:1;cursor:pointer}body.admin .vt.sd small{display:none}body.sidv .lhead{display:none}
 </style>
 </head>
 <body class="modern sep">
@@ -319,7 +356,7 @@ body.contact #contactPage{display:block}
 <div class="meta" id="meta" aria-live="polite"></div>
 <div class="views"><button type="button" class="vt" id="vAll" aria-pressed="true">All<span class="x"> songs</span> <span class="n" id="nAll"></span></button><button type="button" class="vt sd" id="vSid" disabled aria-disabled="true" title="Coming soon: songs in siddur order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5c2.5-.8 5.5-.6 8 1.2 2.5-1.8 5.5-2 8-1.2V19c-2.5-.8-5.5-.6-8 1.2-2.5-1.8-5.5-2-8-1.2z"/><path d="M12 5.7v14.5"/></svg>Siddur<small>soon</small></button><button type="button" class="vt pk" id="vPick" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>Our picks <span class="n" id="nPick"></span></button><span class="vsep" aria-hidden="true"></span><button type="button" class="share" id="shareBtn" hidden><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span class="st">Share</span></button><span class="mylab">My lists</span><span class="tipw"><button type="button" class="vt" id="vFav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="x">Favorites</span><span class="y">Favorites</span> <span class="n" id="nFav">0</span></button><button type="button" class="ib" id="fInfo" aria-label="About Favorites" aria-expanded="false">i</button><span class="tip" id="fTip" role="tooltip"><b>Saved in this browser only</b>Your favorites stay on this device and this browser. Clearing your browser data (cache, cookies) erases them. To keep them, tap <i>Share list</i> and save the link.</span></span><span class="tipw"><button type="button" class="vt lr" id="vLrn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Learn <span class="n" id="nLrn">0</span></button><button type="button" class="ib" aria-label="About Learn" aria-expanded="false">i</button><span class="tip" role="tooltip"><b>Saved in this browser only</b>Songs you want to learn stay on this device and this browser. Clearing your browser data (cache, cookies) erases them. To keep them, tap <i>Share list</i> and save the link.</span></span></div>
 <div class="fnote" id="fnote" hidden>Saved in this browser only. Clearing browser data erases it. Use <b>Share list</b> to keep a copy.</div>
-<div class="fnote" id="pnote" hidden>Songs we love most. Tap ♡ on any of them to add it to your own favorites.</div>
+<div id="sidbar" hidden></div><div class="fnote" id="pnote" hidden>Songs we love most. Tap ♡ on any of them to add it to your own favorites.</div>
 <div class="fbar" id="fbar" hidden></div>
 <div class="lhead" aria-hidden="true"><span></span><span>Song</span><span class="h2">שם השיר</span><span class="h3">Occasion</span><span></span></div>
 <ul id="list"></ul>
@@ -407,7 +444,7 @@ const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="back
 function row(s){const open=st.open===s.i;
  return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
  <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
-function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
+function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.view==="siddur"){ui();drawSid();return}$("sidbar").hidden=true;const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
  const vis=r.slice(0,st.shown);
@@ -442,7 +479,7 @@ const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelect
 document.addEventListener("click",e=>{const v=e.target.closest(".vid");if(!v||v.querySelector("iframe"))return;v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
 
 const $=id=>document.getElementById(id),fbar=$("fbar");
-function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("vAll").setAttribute("aria-pressed",st.view==="all");$("vFav").setAttribute("aria-pressed",st.view==="fav");$("vPick").setAttribute("aria-pressed",st.view==="pick");$("nPick").textContent=S.filter(s=>s.pk).length;$("fnote").hidden=!["fav","learn"].includes(st.view);$("pnote").hidden=st.view!=="pick";$("nLrn").textContent=LRN.length;$("vLrn").setAttribute("aria-pressed",st.view==="learn");$("shareBtn").hidden=!["fav","learn"].includes(st.view);$("shareBtn").disabled=!LIST(st.view).length;$("shareBtn").title=FAV.length?"":"Save a song first";
+function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("vAll").setAttribute("aria-pressed",st.view==="all");$("vFav").setAttribute("aria-pressed",st.view==="fav");$("vPick").setAttribute("aria-pressed",st.view==="pick");$("vSid").setAttribute("aria-pressed",st.view==="siddur");$("nPick").textContent=S.filter(s=>s.pk).length;$("fnote").hidden=!["fav","learn"].includes(st.view);$("pnote").hidden=st.view!=="pick";$("nLrn").textContent=LRN.length;$("vLrn").setAttribute("aria-pressed",st.view==="learn");$("shareBtn").hidden=!["fav","learn"].includes(st.view);$("shareBtn").disabled=!LIST(st.view).length;$("shareBtn").title=FAV.length?"":"Save a song first";
  if(st.view==="shared"){const sh=st.shared,n=sh.ids.filter(i=>S[i]).length,isIn=sh.kind==="learn"?isL:isF,mine=sh.ids.filter(isIn).length;
   fbar.hidden=false;fbar.innerHTML=`<div><b>${sh.by?esc(sh.by)+"'s "+(sh.kind==="learn"?"songs to learn":"favorites"):"A shared list"}</b> · ${n} songs</div><div class="sp"><button type="button" class="pri" id="saveAll"${mine===n?" disabled":""}>${mine===n?"All saved ✓":(sh.kind==="learn"?"Save to my Learn":"Save to favorites")}</button><button type="button" id="exitSh">See all songs</button></div>`}
  else fbar.hidden=true}
@@ -480,6 +517,74 @@ window.__adm={tab:"Songs",noun:"song",S,hint:"A song shows on the site only when
   if(!o){S.splice(i,1);S.forEach(prep);st.open=null;if(document.body.classList.contains("songview"))location.hash="#songs";draw();return}
   for(const k of Object.keys(S[i]))delete S[i][k];Object.assign(S[i],o);prep(S[i],i);
   if(document.body.classList.contains("songview"))songPage(i);else{st.open=i;draw()};document.querySelector("#list .song.open")?.scrollIntoView({block:"center"})}};
+
+/* SIDDUR VIEW. Data = sheet tab "Siddur": one row per song placement: Tag | Section | Song #. Row order = order.
+   Tags (Occasion) still only filter; tabs here are the same tags, sections sit under them. */
+let SID={};const SOON=[];
+const byId=new Map(S.map(s=>[String(s.id),s]));
+let TAGS=[];st.sid="";st.ed=false;st.sidOk=false;
+const base=s=>s.en.replace(/\s*\((\d+|[A-C]|Hartman|Modzitz.*|Bobov|Folk|Shlomo|Vizhnitz)\)\s*$/,"").trim();
+const ytList=ids=>"https://www.youtube.com/watch_videos?video_ids="+ids.slice(0,50).join(",");
+const spots=ids=>{const out=[];for(const id of ids){const s=byId.get(String(id));if(!s)continue;const l=out[out.length-1];if(l&&base(l[0])===base(s))l.push(s);else out.push([s])}return out};
+function drawSid(){if(!st.sidOk){$("sidbar").hidden=false;$("sidbar").innerHTML=`<p class="sidnote">Loading the Siddur order…</p>`;list.innerHTML="";more.innerHTML="";return}const secs=SID[st.sid]||[];let shown=0,total=0,html="",no=0;const jump=[];
+ if(st.ed){drawEd(secs);return}
+ secs.forEach(([name,ids],k)=>{const rows=[];spots(ids).forEach(sp=>{no++;total++;const vis=sp.filter(match);if(!vis.length)return;shown++;rows.push([no,vis])});
+  if(!rows.length)return;jump.push([k,name]);
+  html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3><span class="c">${rows.length} songs</span><a class="pl" href="${ytList(rows.map(r=>r[1][0].yt))}" target="_blank" rel="noopener" title="Plays the first version of each song, in order, on YouTube"><i></i>Play section</a></li>`;
+  html+=rows.map(([n,vis])=>`<li class="spot${vis.length>1?" multi":""}"><span class="no">${n}</span><ul>${vis.map(row).join("")}${vis.length>1?`<li class="vn">${vis.length} versions</li>`:""}</ul></li>`).join("")});
+ bar(jump,shown<total?`Showing ${shown} of ${total} songs (search or filters on).`:`In the order you sing them. Versions of the same words are grouped.`);
+ list.innerHTML=html||`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`;more.innerHTML=""}
+function bar(jump,note){$("sidbar").hidden=false;
+ $("sidbar").innerHTML=`<div class="otabs" role="tablist">${TAGS.map((o,i)=>`<button type="button" class="otab" role="tab" data-o="${esc(o)}" aria-selected="${o===st.sid}">${st.ed?`<span class="mv" data-tm="${i},-1" title="Move left">‹</span>`:""}${esc(o)}${st.ed?`<span class="mv" data-tm="${i},1" title="Move right">›</span>`:""}</button>`).join("")}${st.ed?`<select class="addtag" aria-label="Add a tag"><option value="">+ Tag</option>${OCC.filter(o=>!TAGS.includes(o)).map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:SOON.map(o=>`<button type="button" class="otab" disabled>${esc(o)}<small>soon</small></button>`).join("")}<button type="button" class="edbtn${st.ed?" on":""}" id="sidEd">${st.ed?"Done":"✎ Edit order"}</button></div>
+ ${jump?`<nav class="jump" aria-label="Sections">${jump.map(([k,n])=>`<a href="#sec-${k}" data-j="${k}">${esc(n)}</a>`).join("")}</nav>`:""}<p class="sidnote">${note}</p>`}
+/* ADMIN editor (real site: only when signed in as admin; saves to the Siddur tab) */
+const H='<span class="hd" aria-hidden="true">⋮⋮</span>';
+function drawEd(secs){bar(null,`<b>Admin.</b> Drag songs (or use ↑ ↓) to reorder or move between sections. Tabs: ‹ › to reorder tags. Changes save to the sheet's Siddur tab.`);
+ list.innerHTML=secs.map(([name,ids],k)=>`<li class="esec" data-k="${k}"><div class="eh"><span class="mv" data-sm="${k},-1" title="Section up">↑</span><span class="mv" data-sm="${k},1" title="Section down">↓</span><input class="sname" data-k="${k}" value="${esc(name)}" aria-label="Section name"><span class="c">${ids.length}</span><button type="button" class="x" data-sx="${k}" title="Delete section">✕</button></div>
+ <ol class="elist" data-k="${k}">${ids.map((id,j)=>{const s=byId.get(String(id));return `<li class="eit" draggable="true" data-k="${k}" data-j="${j}">${H}<span class="en">${s?esc(s.en):"#"+id+" (no link yet, hidden on site)"}</span><span class="he" lang="he">${s?esc(s.he):""}</span><span class="mv" data-im="${k},${j},-1">↑</span><span class="mv" data-im="${k},${j},1">↓</span><button type="button" class="x" data-ix="${k},${j}" title="Remove">✕</button></li>`}).join("")}</ol>
+ <div class="eadd"><input list="sidAll" placeholder="+ Add song to ${esc(name)}…" data-add="${k}"></div></li>`).join("")+`<li class="esec"><button type="button" class="btn" id="addSec">+ Add section to ${esc(st.sid)}</button> <button type="button" class="btn pri" id="sidSave">Save to sheet</button></li><datalist id="sidAll">${S.map(s=>`<option value="${esc(s.en)} · ${esc(s.he)} · #${esc(s.id)}">`).join("")}</datalist>`;
+ more.innerHTML=""}
+const secs=()=>SID[st.sid];
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+$("sidbar").addEventListener("click",e=>{if(e.target.id==="sidEd"){st.ed=!st.ed;draw();return}
+ const tm=e.target.closest("[data-tm]");if(tm){e.stopPropagation();const [i,d]=tm.dataset.tm.split(",").map(Number);mv(TAGS,i,d);draw();return}
+ const t=e.target.closest(".otab[data-o]");if(t){st.sid=t.dataset.o;st.open=null;draw();return}
+ const j=e.target.closest("[data-j]");if(j){e.preventDefault();document.getElementById("sec-"+j.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})}});
+$("sidbar").addEventListener("change",e=>{if(e.target.classList.contains("addtag")&&e.target.value){const o=e.target.value;TAGS.push(o);SID[o]=[["New section",[]]];st.sid=o;draw()}});
+list.addEventListener("click",e=>{if(!st.ed||st.view!=="siddur")return;const d=e.target.dataset;
+ if(d.sm){const [k,x]=d.sm.split(",").map(Number);mv(secs(),k,x)}
+ else if(d.sx){if(secs()[+d.sx][1].length&&!confirmDel(+d.sx))return;secs().splice(+d.sx,1)}
+ else if(d.im){const [k,j,x]=d.im.split(",").map(Number);mv(secs()[k][1],j,x)}
+ else if(d.ix){const [k,j]=d.ix.split(",").map(Number);secs()[k][1].splice(j,1)}
+ else if(e.target.id==="addSec"){secs().push(["New section",[]])}
+ else if(e.target.id==="sidSave"){saveSid(e.target);return}
+ else return;draw()});
+const confirmDel=k=>{toast("Move or remove its songs first");return false};
+list.addEventListener("change",e=>{if(!st.ed)return;if(e.target.classList.contains("sname")){secs()[+e.target.dataset.k][0]=e.target.value.trim()||"Section";draw()}
+ if(e.target.dataset.add!==undefined){const m=e.target.value.match(/#(\d+)$/);if(m){secs()[+e.target.dataset.add][1].push(m[1]);draw()}}});
+let drag=null;
+list.addEventListener("dragstart",e=>{const it=e.target.closest(".eit");if(!it)return;drag=[+it.dataset.k,+it.dataset.j];it.classList.add("dg");e.dataTransfer.effectAllowed="move"});
+list.addEventListener("dragover",e=>{if(!drag)return;const t=e.target.closest(".eit,.elist");if(!t)return;e.preventDefault();list.querySelectorAll(".ov").forEach(x=>x.classList.remove("ov"));t.classList.add("ov")});
+list.addEventListener("drop",e=>{if(!drag)return;e.preventDefault();const t=e.target.closest(".eit,.elist");if(!t)return;const [k,j]=drag,id=secs()[k][1].splice(j,1)[0];
+ let tk=+t.dataset.k,tj=t.classList.contains("eit")?+t.dataset.j:secs()[tk][1].length;if(tk===k&&t.classList.contains("eit")&&j<tj)tj--;secs()[tk][1].splice(tj,0,id);drag=null;draw()});
+list.addEventListener("dragend",()=>{drag=null;list.querySelectorAll(".ov,.dg").forEach(x=>x.classList.remove("ov","dg"))});
+
+/* load the Siddur tab (Tag | Section | Song #), row order = order */
+fetch(SIDCSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const R=parseCSV(t).slice(1);SID={};TAGS=[];
+ for(const r of R){const tg=(r[0]||"").trim(),sc=(r[1]||"").trim(),id=(r[2]||"").trim();if(!tg||!sc||!id)continue;if(!SID[tg]){SID[tg]=[];TAGS.push(tg)}let x=SID[tg].find(z=>z[0]===sc);if(!x){x=[sc,[]];SID[tg].push(x)}x[1].push(id)}
+ st.sid=TAGS[0]||"";st.sidOk=true;if(st.view==="siddur")draw()}).catch(()=>{st.sidOk=true;if(st.view==="siddur")draw()});
+async function saveSid(b){const C=window.SC_ADMIN||{};let ses;try{ses=JSON.parse(localStorage.getItem("shlomochai.admin")).session}catch(e){}
+ if(!C.scriptUrl||!ses){toast("Sign in at /admin first");return}
+ const rows=[];for(const t of TAGS)for(const [sc,ids] of (SID[t]||[]))for(const id of ids)rows.push([t,sc,String(id)]);
+ b.disabled=true;b.textContent="Saving…";
+ try{const r=await fetch(C.scriptUrl,{method:"POST",body:JSON.stringify({action:"replaceAll",tab:"Siddur",session:ses,rows})});const j=await r.json();
+  if(!j.ok){if(j.error==="SIGNED_OUT"){location.href="admin.html";return}throw new Error(j.error||"error")}toast("Saved "+rows.length+" rows to the sheet")}
+ catch(e){toast("Not saved: "+e.message)}b.disabled=false;b.textContent="Save to sheet"}
+/* Siddur is for admins only for now: others see the greyed-out chip */
+const sidOn=()=>{const on=document.body.classList.contains("admin");$("vSid").disabled=!on;$("vSid").setAttribute("aria-disabled",!on)};
+new MutationObserver(sidOn).observe(document.body,{attributes:true,attributeFilter:["class"]});sidOn();
+$("vSid").onclick=()=>{if(document.body.classList.contains("admin"))setView("siddur")};
+
 draw();route();
 if(localStorage.getItem("shlomochai.admin")){for(const f of ["admin-config.js","admin.js"]){const e=document.createElement("script");e.src=f;e.async=false;document.body.append(e)}}
 function setHH(){const t=document.querySelector(".top"),side=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==side)side.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",document.getElementById("sbox").offsetHeight+"px");d.setProperty("--th",(t.parentElement===side?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
@@ -487,6 +592,7 @@ function setHH(){const t=document.querySelector(".top"),side=document.getElement
 }
 
 const CSV="https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OMCXD2GguUkK6xUc/gviz/tq?tqx=out:csv&sheet=Songs";
+const SIDCSV=CSV.replace("sheet=Songs","sheet=Siddur");
 function parseCSV(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);R.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||"").trim();if(!g(1))continue;
  const s={en:g(1),he:g(2),txt:g(3),occ:g(4).split(",").map(x=>x.trim()).filter(Boolean),sty:g(5),his:g(6)=="Not his"?0:1};

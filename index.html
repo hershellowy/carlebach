@@ -388,7 +388,7 @@ const ex=(t,x)=>t.startsWith(x);
 const rankW=(tw,w,m)=>{if(!tw.length)return 9;if(w.every((x,i)=>tw[i]&&m(tw[i],x)))return 0;if(m(tw[0],w[0])&&w.every(x=>tw.some(t=>m(t,x))))return 1;if(w.every(x=>tw.some(t=>m(t,x))))return 2;return 9};
 const rankT=(tw,w)=>{const a=rankW(tw,w,ex);return a<9?a:rankW(tw,w,pw)+3};
 const rank=s=>{const w=qw();if(!w.length)return 0;const r=Math.min(rankT(s.enw,w),rankT(s.hew,w));if(r<9)return r;return (s.en+" "+s.he).toLowerCase().includes(w.join(" "))?6:7};
-const match=s=>{if(st.view==='fav'&&!isF(s.i))return false;if(st.view==='shared'&&!st.shared.ids.includes(s.i))return false;if(st.view==='learn'&&!isL(s.i))return false;if(st.view==='pick'&&!PICKS.includes(s.i))return false;const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
+const match=s=>{if(st.view==='fav'&&!isF(s.i))return false;if(st.view==='shared'&&!st.shared.ids.includes(s.i))return false;if(st.view==='learn'&&!isL(s.i))return false;if(st.view==='pick'&&!s.pk)return false;const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
  if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");

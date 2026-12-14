@@ -241,10 +241,10 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 .bt{font:700 14.5px/1.25 "Frank Ruhl Libre",serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bt[dir=rtl]{text-align:right}
 .ba{font-size:12.5px;color:var(--dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bf{margin-top:auto;display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
+.bf{margin-top:auto;display:flex;flex-wrap:wrap;row-gap:3px;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
 .bf .lg{border:1px solid var(--soft);border-radius:999px;padding:1px 7px}
 .bf .by{margin-inline-start:auto;white-space:nowrap;font-weight:700;color:var(--gold)}
-.gh{grid-column:1/-1;font:800 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:10px 2px -6px;display:flex;gap:8px;align-items:center}
+.gh{grid-column:1/-1;font:800 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:22px 2px 2px;padding-bottom:6px;display:flex;gap:8px;align-items:center}
 .gh::after{content:"";flex:1;height:1px;background:var(--soft)}
 .gh span{font-weight:600;letter-spacing:0;text-transform:none}
 /* detail */
@@ -268,6 +268,8 @@ dialog#bd::backdrop{background:rgba(26,16,9,.55)}
 .book>button{padding:7px;gap:6px}.bt{font-size:13.5px}.ba{font-size:11.5px}
 .bdw{grid-template-columns:1fr;padding:18px 16px;gap:14px}.bdw .cv{width:130px;margin:0 auto}.bdw h2{font-size:19px;text-align:center}.bdw .au{text-align:center}
 }
+.gh:first-child{margin-top:2px}
+@media(max-width:600px){.gh{margin:16px 2px 0}.gh:first-child{margin-top:0}}
 </style>
 </head>
 <body class="modern sep">

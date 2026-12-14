@@ -234,9 +234,14 @@ body.contact #contactPage{display:block}
 .heart:hover{color:var(--gold);background:#f6efe1}
 .heart.on{color:#b3741a}.heart.on svg{fill:#d39a2c;stroke:#9a6212}
 .heart.pop svg{transform:scale(1.3)}
+.song .play{background:linear-gradient(145deg,#e2b85c,#c08a2c);box-shadow:0 1px 3px rgba(36,24,16,.3);cursor:pointer;transition:transform .12s,background .12s}
+.song .play::after{border-left-color:#fff!important}
+.song .play:hover{transform:scale(1.12);background:linear-gradient(145deg,#c08a2c,#8a5d26)}
+.song.open .play{background:#241810}.song.open .play::after{border-left-color:#e8c77a!important}
+.views+.top{margin-top:0!important}
 .pac{display:grid;place-items:center}
-.pa{width:26px;height:26px;border-radius:50%;background:#241810;display:grid;place-items:center;text-decoration:none;box-shadow:0 0 0 2px #e8c77a}
-.pa svg{width:13px;height:13px;fill:#e8c77a;margin-left:2px}.pa:hover{background:#5e3d17}.pa:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pa[hidden]{display:none}
+.pa{width:32px;height:32px;border-radius:50%;background:#241810;display:grid;place-items:center;text-decoration:none;box-shadow:0 0 0 2px #e8c77a}
+.pa svg{width:17px;height:17px;fill:#e8c77a;margin-left:2px}.pa:hover{background:#5e3d17}.pa:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pa[hidden]{display:none}
 .pa::after{content:attr(data-t);position:absolute;left:0;top:calc(100% + 4px);white-space:nowrap;background:#241810;color:#f6e7c4;font:700 12px Assistant,sans-serif;padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s}.pac{position:relative}.pa:hover::after,.pa:focus-visible::after{opacity:1}
 .song>button.heart{width:62px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-start;gap:4px}
 .heart .lc{font:700 13px Assistant,sans-serif;color:#8a6a3a}.heart.on .lc{color:#9a6212}.heart .lc:empty{display:none}
@@ -488,7 +493,10 @@ window.addEventListener("hashchange",route);
 more.addEventListener("click",e=>{if(e.target.id==="mbtn"){st.shown+=PAGE;draw()}});
 const uncheck=v=>{for(const g of ["occ","sty","cmp","pop","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
 meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;uncheck(b.dataset.v);draw()});
-list.addEventListener("click",e=>{const b=e.target.closest(".song>button");if(!b)return;const i=+b.parentElement.dataset.i;st.open=st.open===i?null:i;draw()});
+list.addEventListener("click",e=>{const b=e.target.closest(".song>button");if(!b)return;const i=+b.parentElement.dataset.i,pl=e.target.closest(".play");
+ /* the round ▶ really plays: open the row (if closed) and start its video */
+ if(pl){if(st.open!==i){st.open=i;draw()}const v=list.querySelector(`.song[data-i="${i}"] .vid`);if(v&&!v.querySelector("iframe"))v.click();if(v)v.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+ st.open=st.open===i?null:i;draw()});
 document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;st.shown=PAGE;draw()});
 document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
 document.getElementById("clear").addEventListener("click",()=>{["occ","sty","cmp","pop","rel"].forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);st.shown=PAGE;draw()});

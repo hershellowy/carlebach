@@ -10,7 +10,7 @@
  * Only the Google account that owns this script (the one that deployed it)
  * can save. Nobody's email is written in the site's code.
  */
-const CLIENT_ID = 'PASTE_CLIENT_ID_HERE.apps.googleusercontent.com';
+const CLIENT_ID = '418550189756-t1l9l00hcnli7r530rpdg5plnoffs6fa.apps.googleusercontent.com';
 const TABS = ['Songs', 'Stories'];        // row-by-row edits
 const REPLACE_TABS = { Siddur: ['Tag', 'Section', 'Song #'] }; // whole-tab saves (row order = order)
 const SESSION_DAYS = 30;

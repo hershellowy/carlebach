@@ -146,7 +146,7 @@ body.modern .song.open>button,body.modern .song.open>button:hover{background:#ff
 @media(max-width:600px){
 aside{padding:2px 10px 6px}aside .fh{font-size:16px;margin:4px 0 0}
 aside details{padding:1px 0}aside summary{padding:4px 0;font-size:13.5px}
-#occ,#sty,#cmp,#pop{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+#occ,#sty,#pop{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
 .opt{font-size:13.5px;padding:1px 0}
 
 .sample{font-size:12px;padding:4px 10px}
@@ -211,7 +211,7 @@ body.contact #contactPage{display:block}
 <div class="sample"><b>SAMPLE</b> · New: small round button, bottom right. Tap it: it asks "See a mistake?" and links to the Contact page.</div>
 <header><div class="wrap">
 <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3e2bd"/><path d="M15 27V12l12-3v15" stroke="#a8741f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="27" r="3.5" fill="#a8741f"/><circle cx="24.5" cy="24" r="3.5" fill="#a8741f"/></svg>Shlomo Chai</a>
-<nav aria-label="Main"><a class="on" href="#">Songs</a><a href="stories.html">Stories</a><a href="bio.html">Bio</a><a class="soon">Books<small>soon</small></a><a class="soon">Minyanim<small>soon</small></a><a class="soon">Contact<small>soon</small></a></nav>
+<nav aria-label="Main"><a class="on" href="#">Songs</a><a href="stories.html">Stories</a><a href="bio.html">Bio</a><a href="books.html">Books</a><a class="soon">Minyanim<small>soon</small></a><a class="soon">Contact<small>soon</small></a></nav>
 </div></header>
 
 <section class="hero"><div class="memo"><b>Please note:</b> This is a new site, and we're still adding and sorting songs.</div><div class="wrap">
@@ -291,7 +291,7 @@ const S=[
 ];
 const OCC=["Shabbos","Kabbalas Shabbos","Motzaei Shabbos","Tehillim","Yerushalayim / Eretz Yisrael","Chasuna","Kumzitz","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
 const STY=["Waltz","Ballad","Disco","Hora","Upbeat","Niggun"];
-const CMP=["His","Not his"];
+const CMP=["By Rabbi Shlomo","By others"];
 const POP=["Popular","Lesser known"];
 const POPN=new Set(["Esa Einai","Pischu Li","Lema'an Achai","Mimkomcha","Od Yishama","Am Yisrael Chai","Ki Va Moed","Barchi Nafshi","Vehaer Eineinu","Nachamu","Asher Bara","David Melech Yisrael","Lechu Neranena","Shalom Aleichem","Haneshama Lach","Uvau Haovdim","Hashem Oz","Mizmor LeDavid","Hinei Ma Tov","Return Again (Vehasheiv)","Return Again","Niggun Neshama","Lecha Dodi","Ki Mitzion","Hashiveinu","Moshe Ve'Aharon","Im Eshkachech","Shomer Yisrael","Yibaneh Hamikdash","Yibaneh Hamikdash (1)","Yehi Shalom","Gam Ki Elech","Krakow Niggun","Happiness Niggun","Yismechu","Ad Heina","Ve'eineinu Sirena","Ve'eineinu Sirena (1)","Uvnei Yerushalayim","Vetaher Libenu","Shema Koleinu","Va'ani Sefilasi","Ani Maamin"]);
 const ALB=[...new Set(S.map(s=>s.alb).filter(Boolean))].sort((a,b)=>a.slice(-5).localeCompare(b.slice(-5)));
@@ -303,7 +303,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,]/g,"")
  .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
-S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"His":"Not his";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
+S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"By Rabbi Shlomo":"By others";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
 const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],pop:[POP,s=>[s.pop]],};
 for(const [g,[arr,get]] of Object.entries(groups)){const el=document.getElementById(g);
  el.innerHTML=arr.map((v,i)=>{const n=S.filter(s=>get(s).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}" ${n?"":"disabled"}>${esc(v)}<span>${n}</span></label>`}).join("");
@@ -327,13 +327,13 @@ const list=document.getElementById("list"),meta=document.getElementById("meta"),
 const TG={"Yerushalayim / Eretz Yisrael":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Kumzitz":"simcha","Tehillim":"t"};
 const tag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt);
-const facts=s=>[["Composer",s.his?"Shlomo Carlebach":"Not his"],["Style",s.sty],["Text",s.txt],["Composed",s.year],["First recorded",s.first],["Studio album",s.alb],["Live concert",s.con],["Story",s.story],["Notes",s.notes]].filter(x=>x[1]);
+const facts=s=>[["Composer",s.his?"Rabbi Shlomo Carlebach":"Another composer"],["Style",s.sty],["Text",s.txt],["Composed",s.year],["First recorded",s.first],["Studio album",s.alb],["Live concert",s.con],["Story",s.story],["Notes",s.notes]].filter(x=>x[1]);
 const dl=s=>`<dl>${facts(s).map(([k,v])=>`<div class="f${/Story|Notes/.test(k)?" wide":""}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${s.src?`<div class="f"><dt>Source</dt><dd><a href="${esc(s.src)}">Wikipedia</a></dd></div>`:""}</dl>`;
 const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"],...m];return `<div class="recs" role="group" aria-label="Recordings"><span>Recordings</span>${all.map(([id,l],k)=>`<button type="button" class="rb${k?"":" on"}" data-yt="${esc(id)}" data-i="${s.i}">${k+1}${l?` · ${esc(l)}`:""}</button>`).join("")}</div>`};
 document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
 const player=s=>`<a class="player" href="${yurl(s)}"><div><i></i>Video plays here on the live site.<br>In this sample, tap to open YouTube.</div></a>`;
 function row(s){const open=st.open===s.i;
- return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Not his</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
+ return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
  <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a></div></div></li>`}
 function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shlomo Chai · Books by and about Reb Shlomo Carlebach</title>
+<meta name="description" content="Books by and about Rabbi Shlomo Carlebach: Torah, stories, songbooks, biographies and children's books, in English and Hebrew.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ece0c6;--card:#fffefa;--side:#e6d6b4;--line:#c4a878;--ink:#120c06;--dim:#43351f;--gold:#7a4e08;--goldbg:#ecd29a;--accent:#4a2e08;--deep:#241810;--soft:rgba(140,108,58,.28)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,3vw)}
+.sample{background:var(--deep);color:#f8f1e4;font-size:14px;text-align:center;padding:6px 16px}
+.sample b{color:#f3c86b}
+header{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-inline-end:auto;font:700 20px/1 "Frank Ruhl Libre",serif}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav a.on{background:var(--goldbg)}
+nav a.soon{color:var(--dim);opacity:.65;pointer-events:none}
+nav a.soon small{font-weight:400;font-size:12px;margin-inline-start:3px}
+.hero{background:linear-gradient(100deg,#1a1009 0%,#2c1d10 40%,#5e3d17 75%,#8a5d26 100%);color:#fbf3e2}
+.hero .lede{color:#e9dcc2}.hero .lede b{color:#fff}.hero h1+.he{color:#f0c96a}
+.hero .wrap{display:flex;align-items:center;gap:clamp(18px,4vw,40px);padding-block:clamp(22px,4vw,40px)}
+.portrait{flex:none;width:clamp(150px,24vw,250px);aspect-ratio:1;border-radius:50%;border:3px solid var(--gold);object-fit:cover;object-position:30% 20%;box-shadow:0 0 0 6px var(--goldbg)}
+h1{font:900 clamp(30px,4.4vw,48px)/1.05 "Frank Ruhl Libre",serif;margin:0}
+h1+.he{font:500 clamp(19px,2.4vw,26px)/1.2 "Frank Ruhl Libre",serif;color:var(--accent);margin:6px 0 10px;direction:rtl;text-align:start}
+.lede{margin:0;color:var(--dim);max-width:56ch;font-size:17px}
+.lede b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding-block:24px 56px;align-items:start}
+aside{position:sticky;top:66px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 14px 12px;}
+aside details>div{max-height:200px;overflow-y:auto;padding-inline-end:4px;scrollbar-width:thin}
+aside details>div#occ,aside details>div#sty{max-height:none;overflow:visible}
+aside .sub{font-size:12.5px;font-weight:700;color:var(--dim);margin:6px 0 2px}
+aside .fh{font:800 17px Assistant,sans-serif;letter-spacing:.01em;margin:8px 0 4px;color:var(--ink)}
+aside details{border-bottom:1px solid var(--soft);padding:6px 0}
+aside summary{font:700 14px Assistant,sans-serif;color:var(--ink);cursor:pointer;padding:6px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+aside summary::-webkit-details-marker{display:none}
+aside summary::after{content:"+";color:var(--gold);font-size:18px;line-height:1}
+aside details[open] summary::after{content:"–"}
+aside summary:focus-visible{outline:2px solid var(--gold)}
+.opt{display:flex;align-items:center;gap:7px;padding:1px 2px;font-size:14px;line-height:1.35;cursor:pointer;border-radius:6px}
+.opt input{accent-color:var(--gold);width:15px;height:15px;margin:0}
+.opt:has(input:disabled){opacity:.5}
+.opt span{margin-inline-start:auto;color:var(--dim);font-size:12.5px}
+.opt:hover{color:var(--gold)}
+#clear{margin-top:10px;width:100%;background:none;border:1px solid var(--line);border-radius:10px;color:var(--gold);font:600 14px Assistant,sans-serif;padding:8px;min-height:40px;cursor:pointer}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+#q{flex:1 1 260px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px 11px 42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23a8741f' stroke-width='2.2'%3E%3Ccircle cx='7.5' cy='7.5' r='5.8'/%3E%3Cpath d='m12 12 4.5 4.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+#ftog{display:none;font:600 15px Assistant,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:44px;color:var(--ink);cursor:pointer}
+#q:focus,button:focus-visible,select:focus-visible,a:focus-visible,.opt input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--dim);margin-bottom:8px;min-height:28px}
+.meta b{color:var(--ink)}
+.pill{background:var(--goldbg);color:var(--ink);border:0;border-radius:999px;padding:3px 10px;font:600 13px Assistant,sans-serif;cursor:pointer}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.song+.song{border-top:1px solid var(--soft)}
+.song>button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) 200px 190px 18px;gap:12px;align-items:center;padding:9px 14px;cursor:pointer;min-height:48px}
+.song>button:hover{background:#f1e4c8}
+#list{background:#fbf6ec;border:1px solid #b39462;box-shadow:0 2px 12px rgba(36,24,16,.10)}
+.song.open>button:hover{background:#fff}
+.song>button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.play{width:30px;height:30px;border-radius:50%;background:var(--goldbg);display:grid;place-items:center}
+.play::after{content:"";border-left:10px solid var(--gold);border-block:6px solid transparent;margin-left:3px}
+.en{font:700 17px/1.2 "Frank Ruhl Libre",serif}
+.song .he{width:100%;font:600 19px/1.2 "Frank Ruhl Libre",serif;color:var(--accent);direction:rtl;text-align:end}
+.tags{display:flex;gap:4px;justify-content:flex-start;flex-wrap:wrap}
+.tag{font-size:12.5px;color:var(--ink);background:var(--side);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.tag[data-g=yr]{background:#f3e3b0;color:#5c3d00}.tag[data-g=shabbos]{background:#dce4f5;color:#1f3566}.tag[data-g=yt]{background:#dcefd9;color:#1f4d22}.tag[data-g=yn]{background:#e3e0ec;color:#3a2f5c}.tag[data-g=simcha]{background:#f6e0c4;color:#6a3d06}.tag[data-g=sad]{background:#e2e2e2;color:#333}.tag[data-g=t]{background:#efe6cf;color:#4a3a14}
+.tag.not{color:var(--accent);background:#8c2f2b14}
+.arrow{color:var(--gold);transition:transform .2s;font-size:13px}
+.song.open{background:#fff;box-shadow:inset 4px 0 0 var(--gold),0 4px 16px rgba(36,24,16,.14);position:relative;z-index:1}
+.song.open .arrow{transform:rotate(180deg)}
+.det{display:none;padding:2px 14px 16px 56px;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px}
+.song.open .det{display:grid}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px;align-content:start}
+dt{color:var(--dim);font-weight:600}dd{margin:0}
+.player{aspect-ratio:16/9;border-radius:10px;background:var(--deep);display:grid;place-items:center;text-align:center;padding:10px;color:#f3e6cf;font-size:13px;text-decoration:none}
+.player i{display:grid;place-items:center;width:54px;height:38px;border-radius:10px;background:#d4382f;margin:0 auto 8px}
+.player i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
+.yt{display:inline-block;margin-top:6px;font-weight:700;font-size:15px}
+.empty{padding:32px 8px;color:var(--dim);text-align:center}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .wrap{padding-block:22px;display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
+footer p{margin:0;max-width:62ch}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}aside{display:none;position:static;max-height:none}aside.show{display:block}#ftog{display:block}.song>button{grid-template-columns:30px minmax(0,1fr) 18px;row-gap:2px}.song .he{grid-column:2;text-align:start;justify-self:start}.tags{grid-column:2;justify-content:flex-start}.arrow{grid-column:3;grid-row:1}.det{grid-template-columns:minmax(0,1fr);padding-left:14px}}
+.top{position:sticky;top:var(--hh,60px);z-index:5;background:var(--bg);padding-block:8px;margin-top:-8px;box-shadow:0 8px 8px -8px rgba(36,24,16,.12)}
+.lhead{position:sticky;top:calc(var(--hh,60px) + var(--th,60px));z-index:4}
+aside{top:calc(var(--hh,60px) + 12px)}
+body.modern{--bg:#f6f2ea;--card:#fffdf9;--side:#efe7d6;--line:#d8c7a3;--soft:rgba(140,108,58,.16);--goldbg:#f1dfb5}
+body.modern #list{background:#fcfaf6;border:1px solid var(--line);box-shadow:0 1px 3px rgba(36,24,16,.06),0 8px 24px rgba(36,24,16,.06)}
+body.modern .song>button:hover{background:#f6efe1}
+body.modern aside{border-color:#e6dbc4;box-shadow:0 1px 3px rgba(36,24,16,.05)}
+body.modern .lhead{background:var(--bg);border-bottom:1px solid var(--line)}
+body.modern header{background:rgba(246,242,234,.92);backdrop-filter:blur(8px)}
+body.modern .tag:not([data-g]){background:#f1ebde}
+.look{display:inline-flex;margin-inline-start:12px;border:1px solid #f0c96a;border-radius:999px;overflow:hidden;vertical-align:middle}
+.look button{all:unset;cursor:pointer;padding:1px 10px;font-size:12px;color:#f0c96a}.look button[aria-pressed=true]{background:#f0c96a;color:#241810;font-weight:700}
+body.sep #list{background:transparent;border:0;box-shadow:none;border-radius:0;overflow:visible;display:grid;gap:4px}
+body.sep .song{background:#fbf6ec;border:1px solid var(--soft);border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(36,24,16,.06)}
+body.modern.sep .song{background:#fff}
+body.sep .song+.song{border-top:1px solid var(--soft)}
+body.sep .song.open{background:#fff;box-shadow:inset 4px 0 0 var(--gold),0 6px 18px rgba(36,24,16,.14)}
+body.sep .lhead{border-radius:10px;margin-bottom:4px;border-bottom:0}
+@media(min-width:601px){
+.layout{grid-template-columns:210px minmax(0,1fr);gap:20px;padding-block:14px 48px}
+#q{padding-block:7px;font-size:15px}#sort,#ftog{min-height:36px;padding-block:5px}
+.top{padding-block:6px}
+.meta{min-height:0;margin-bottom:4px;font-size:13px}.meta:empty{display:none}
+.song>button{padding:5px 14px;min-height:40px}
+.play{width:26px;height:26px}
+.hero .wrap{padding-block:18px}.portrait{width:clamp(110px,14vw,160px)}
+h1{font-size:clamp(28px,3.4vw,40px)}
+}
+body.sep #list{gap:3px}
+.lhead{padding-block:4px!important}
+.f{display:contents}
+body.modern .song.open{box-shadow:0 0 0 1px #e3cf9f,0 10px 28px rgba(36,24,16,.13);border-radius:12px;margin-block:4px}
+body.modern .det{padding:6px 18px 18px 54px;gap:24px;align-items:start}
+body.modern .det dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px 20px}
+body.modern .f{display:block}body.modern .f.wide{grid-column:1/-1}
+body.modern .det dt{font:700 11px/1.2 Assistant,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#8a7350;margin-bottom:2px}
+body.modern .det dd{font-size:14.5px;line-height:1.35;color:var(--ink)}
+body.modern .det .player{border-radius:12px}
+body.modern .det .yt,body.modern .det .full{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0!important;padding:6px 14px;border-radius:999px;font:700 13.5px Assistant,sans-serif;text-decoration:none}
+body.modern .det .full{background:var(--deep);color:#fbf3e2}
+body.modern .det .yt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+body.modern .det .full:hover{background:#3d2a17}body.modern .det .yt:hover{border-color:var(--gold)}
+body.modern .song.open>button,body.modern .song.open>button:hover{background:#fff}
+#sbox:empty{display:none}#sbox{position:sticky;top:calc(var(--hh,60px) + 8px);z-index:3;background:var(--card);border:1px solid #e6dbc4;border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(36,24,16,.05)}
+.lcol aside{top:calc(var(--hh,60px) + var(--sb,110px) + 18px)!important}
+#sbox .top{position:static;display:grid!important;grid-template-columns:1fr;gap:6px;padding:0;margin:0;background:none;box-shadow:none}
+#sbox .top #q{flex:none;width:100%;box-sizing:border-box;font-size:14px}#sbox .top #sort{width:100%;min-height:34px}
+@media(min-width:821px){.layout{grid-template-columns:240px minmax(0,1fr)!important}}
+@media(min-width:821px){
+.song>button,.lhead{grid-template-columns:30px minmax(0,1fr) 210px 190px 18px!important}
+.song .tags{grid-column:3;grid-row:1}.song .he{grid-column:4;grid-row:1;text-align:start}
+.lhead .h2{grid-column:4;grid-row:1;text-align:start!important;width:100%}.lhead .h3{grid-column:3;grid-row:1}
+}
+@media(max-width:600px){
+aside{padding:2px 10px 6px}aside .fh{font-size:16px;margin:4px 0 0}
+aside details{padding:1px 0}aside summary{padding:4px 0;font-size:13.5px}
+#occ,#sty,#cmp{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.opt{font-size:13.5px;padding:1px 0}
+
+.sample{font-size:12px;padding:4px 10px}
+header .wrap{flex-wrap:nowrap;gap:6px;padding-block:6px;padding-inline:10px}
+.logo{font-size:15px;margin-inline-end:0;flex:none}.logo svg{width:24px;height:24px}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:5px 5px;font-size:12px;white-space:nowrap}nav a.soon small{display:none}nav{gap:0;margin-inline-end:-5px;flex:1;justify-content:space-between;margin-inline-start:8px}@media(max-width:375px){nav a{padding:4px 3px;font-size:11.5px}.logo{font-size:14px}}
+.hero .wrap{gap:12px;padding-block:10px}
+.portrait{width:72px;border-width:2px;box-shadow:0 0 0 3px var(--goldbg)}
+h1{font-size:22px}
+h1+.he{font-size:16px;margin:3px 0 4px}
+.lede{font-size:14px;line-height:1.35}.lede br,.lede .lmore{display:none}
+.top{display:grid!important;grid-template-columns:1fr auto auto;gap:6px}
+#q{min-width:0;padding-block:7px;font-size:16px}
+#ftog,#sort{min-height:38px;padding:6px 10px;font-size:14px}
+.song>button{grid-template-columns:24px minmax(0,1fr) auto 14px;gap:0 8px;padding:4px 10px;min-height:0}
+.play{width:22px;height:22px}.layout{padding-block:10px 40px;gap:0}.top{margin-bottom:4px}.meta{min-height:0;margin-bottom:4px;font-size:13px}
+.song .en{font-size:15.5px;line-height:1.15}
+.song .he{grid-column:3;grid-row:1;text-align:end;justify-self:end;font-size:16px;width:auto}
+.tags{grid-column:1/-1;grid-row:2;gap:4px;justify-content:center!important}.tags .tag{font-size:10.5px;padding:0 6px;line-height:1.4}
+.arrow{grid-column:4;grid-row:1}
+.det{padding:2px 10px 10px;gap:8px}.det>div{order:-1}.det dl{font-size:13px;line-height:1.3;gap:1px 10px}.det .player{font-size:12px;padding:6px}.det .player i{width:44px;height:30px;margin-bottom:4px}.det{padding:6px 12px 12px!important}body.modern .det dl{gap:6px 14px}body.modern .det dt{font-size:10px;margin-bottom:0}body.modern .det dd{font-size:13.5px}.det .yt,.det .full{font-size:13px;margin-top:8px!important}
+}
+@media(prefers-reduced-motion:reduce){.arrow{transition:none}}
+.lhead{display:grid;grid-template-columns:30px minmax(0,1fr) 200px 190px 18px;gap:12px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--dim);border-bottom:2px solid var(--line);background:var(--side)}
+.lhead .h2{direction:rtl;text-align:end;font:700 14px Assistant,sans-serif;color:var(--accent)}
+.more{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--dim)}
+.btn{font:700 15px Assistant,sans-serif;background:var(--ink);color:var(--card);border:0;border-radius:12px;padding:11px 18px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:none;color:var(--gold);border:1px solid var(--line)}
+.full{font-weight:700;font-size:15px;margin-inline-start:16px}
+.note{font-size:13px;color:var(--dim);margin:8px 2px 0}
+#page{display:none}
+body.songview .layout{display:none}body.songview #page{display:block}body.songview .hero{display:none}
+.sp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,32px) 36px;margin-block:22px 56px;box-shadow:0 2px 14px rgba(36,24,16,.08)}
+.sp .box{background:#fbf6ea}
+.crumb{font-size:15px;margin-bottom:14px}
+.sph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.sph h1{font-size:clamp(30px,4.4vw,46px)}
+.sph .he{font:600 clamp(26px,3.6vw,38px)/1.1 "Frank Ruhl Libre",serif;color:var(--accent);direction:rtl}
+.spg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.spg .player{font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.box h2{font:800 16px Assistant,sans-serif;margin:0 0 10px}
+.rel a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--soft);text-decoration:none;color:var(--ink);font-weight:600}
+.rel a:first-of-type{border-top:0}
+.rel a span{color:var(--accent);font-family:"Frank Ruhl Libre",serif}
+.later{color:var(--dim);font-size:15px;margin:0}
+@media(max-width:820px){.lhead{display:none}.spg{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:820px){.logo svg{display:none}}
+#q,#ftog,#sort{background-color:#fff!important}
+.fhd{display:flex;justify-content:space-between;align-items:center}#fclose,#fdone{display:none}
+.fbtns{display:flex;gap:8px;margin-top:10px;align-items:stretch}.fbtns>button{flex:1;margin:0!important}
+@media(max-width:820px){
+main>aside#side.show{display:block;position:relative;top:auto!important;margin:0 0 12px;background:#fff;border:1.5px solid var(--gold);border-radius:14px;box-shadow:0 10px 24px rgba(36,24,16,.14);animation:fdrop .18s ease-out}
+#fclose{display:block;background:none;border:0;font-size:20px;line-height:1;color:var(--ink);padding:8px 4px;cursor:pointer;min-width:40px;min-height:40px}
+#fdone{display:block;background:var(--gold);color:#fff;border:1px solid var(--gold);border-radius:12px;font:700 14px Assistant,sans-serif;min-height:40px;cursor:pointer}
+.top.fopen{padding-bottom:0!important;margin-bottom:0!important;box-shadow:none!important}
+#ftog[aria-expanded="true"]{position:relative;background:#fff!important;border:1.5px solid var(--gold);border-bottom:0;border-radius:12px 12px 0 0;color:var(--gold);font-weight:700;padding-bottom:12px;margin-bottom:-1px;align-self:stretch}
+#ftog[aria-expanded="true"]::before{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;background:#fff}
+#ftog::after{content:" ▾"}#ftog[aria-expanded="true"]::after{content:" ▴"}
+@keyframes fdrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
+.player.vid{position:relative;background:#000 center/cover no-repeat;padding:0;overflow:hidden;cursor:pointer}
+.player.vid button{all:unset;position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(transparent,rgba(0,0,0,.25))}
+.player.vid button i{display:grid;place-items:center;width:62px;height:44px;border-radius:12px;background:#d4382f;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.player.vid button i::after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero{position:relative;overflow:hidden}.memo{position:absolute;top:20px;right:22px;z-index:2;background:#fff3c4;color:#4a3a10;border-radius:0;padding:12px;font-size:12px;line-height:1.35;transform:rotate(6deg);box-shadow:0 3px 8px rgba(0,0,0,.35);width:118px;min-height:118px;box-sizing:border-box}.memo b{display:block;font-size:12px}@media(max-width:820px){.hero>.wrap{padding-right:84px}.memo{top:10px;right:6px;font-size:8.5px;padding:6px;width:72px;min-height:72px;transform:rotate(5deg)}.memo b{font-size:10px}}
+.memo::before{content:"";position:absolute;top:-6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8 0 18%,#c8932e 45%,#7a5212 100%);box-shadow:1px 3px 3px rgba(0,0,0,.45)}.memo{overflow:visible}@media(max-width:820px){.memo::before{width:10px;height:10px;margin-left:-5px;top:-4px}}
+.fb-btn{position:fixed;right:18px;bottom:72px;z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:var(--deep);color:#f3d58a;box-shadow:0 3px 10px rgba(0,0,0,.35);display:grid;place-items:center;cursor:pointer;padding:0}
+.fb-btn svg{width:20px;height:20px}
+.fb-btn:hover{background:#3a2410}
+.fb-pop{position:fixed;right:18px;bottom:124px;z-index:20;width:220px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.25);padding:12px 14px;font-size:14px;line-height:1.4;display:none}
+.fb-pop.open{display:block}
+.fb-pop b{display:block;color:var(--accent);margin-bottom:2px}
+.fb-pop a{display:inline-block;margin-top:8px;background:var(--gold);color:#fff;text-decoration:none;font-weight:600;border-radius:7px;padding:6px 12px}
+.fb-pop::after{content:"";position:absolute;right:15px;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+@media(max-width:820px){.fb-btn{right:12px;bottom:64px;width:40px;height:40px}.fb-pop{right:12px;bottom:112px}}
+/* Books page */
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:18px 16px}
+.book{display:flex}
+.book>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:100%;background:var(--card);border:1px solid #e6dbc4;border-radius:12px;padding:10px;box-shadow:0 1px 3px rgba(36,24,16,.05);transition:transform .15s,box-shadow .15s}
+.book>button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(36,24,16,.12)}
+.book>button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.cv{position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:#f4ede0;display:flex;align-items:center;justify-content:center}
+.cv img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transform:scale(1.06)}
+.cv.ph{background:linear-gradient(160deg,#2c1d10,#5e3d17 60%,#8a5d26);color:#f6e7c4;padding:14px;text-align:center;box-shadow:inset 6px 0 0 rgba(0,0,0,.18)}
+.cv.ph span{font:700 15px/1.25 "Frank Ruhl Libre",serif;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.cv.ph small{position:absolute;bottom:10px;left:0;right:0;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#e2c88f}
+.cv .kind{position:absolute;top:6px;left:6px;background:rgba(255,254,250,.92);color:var(--accent);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px}
+.bt{font:700 14.5px/1.25 "Frank Ruhl Libre",serif;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bt[dir=rtl]{text-align:right}
+.ba{font-size:12.5px;color:var(--dim);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bf{margin-top:auto;display:flex;flex-wrap:wrap;row-gap:3px;gap:6px;align-items:center;font-size:11.5px;color:var(--dim)}
+.bf .lg{border:1px solid var(--soft);border-radius:999px;padding:1px 7px}
+.bf .by{margin-inline-start:auto;white-space:nowrap;font-weight:700;color:var(--gold)}
+.gh{grid-column:1/-1;font:800 13px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:22px 2px 2px;padding-bottom:6px;display:flex;gap:8px;align-items:center}
+.gh::after{content:"";flex:1;height:1px;background:var(--soft)}
+.gh span{font-weight:600;letter-spacing:0;text-transform:none}
+/* detail */
+dialog#bd{border:0;padding:0;border-radius:16px;max-width:min(720px,94vw);width:100%;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(20,12,4,.35)}
+dialog#bd::backdrop{background:rgba(26,16,9,.55)}
+.bdw{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:22px}
+.bdw .cv{border-radius:8px;box-shadow:0 4px 14px rgba(36,24,16,.18)}
+.bdw h2{font:700 22px/1.2 "Frank Ruhl Libre",serif;margin:0 0 4px}
+.bdw .au{color:var(--dim);margin:0 0 12px}
+.bdw .ds{margin:0 0 14px;font-size:15.5px}
+.bdw dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 16px;font-size:14px}
+.bdw dt{color:var(--dim);font-weight:600}.bdw dd{margin:0}
+.buy{display:inline-flex;align-items:center;gap:6px;background:var(--deep);color:#fbf3e2;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.buy:hover{background:#3a2716}
+.nobuy{display:inline-block;color:var(--dim);font-size:14px;border:1px dashed var(--line);border-radius:999px;padding:8px 14px}
+.bdx{position:absolute;top:10px;right:12px;border:0;background:#f3ecdf;width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer;color:var(--ink)}
+.rel{margin-top:14px;font-size:13.5px;color:var(--dim)}
+.rel a{font-weight:600}
+@media(max-width:600px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.book>button{padding:7px;gap:6px}.bt{font-size:13.5px}.ba{font-size:11.5px}
+.bdw{grid-template-columns:1fr;padding:18px 16px;gap:14px}.bdw .cv{width:130px;margin:0 auto}.bdw h2{font-size:19px;text-align:center}.bdw .au{text-align:center}
+}
+.gh:first-child{margin-top:2px}
+@media(max-width:600px){.gh{margin:16px 2px 0}.gh:first-child{margin-top:0}}
+</style>
+</head>
+<body class="modern sep">
+<header><div class="wrap">
+<a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f3e2bd"/><path d="M15 27V12l12-3v15" stroke="#a8741f" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="27" r="3.5" fill="#a8741f"/><circle cx="24.5" cy="24" r="3.5" fill="#a8741f"/></svg><span class="lt">Shlomo Chai</span></a>
+<nav aria-label="Main"><a href="./">Songs</a><a href="stories.html">Stories</a><a href="bio.html">Bio</a><a href="books.html">Books</a><a class="soon">Minyanim<small>soon</small></a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<section class="hero"><div class="memo"><b>Please note:</b> This is a new site, and we're still adding and sorting books.</div><div class="wrap">
+<img class="portrait" src="photo.jpg" alt="Rabbi Shlomo Carlebach singing with his guitar">
+<div><h1>Books by and about Reb Shlomo</h1><div class="he" lang="he">ספרים של ועל רבי שלמה</div>
+<p class="lede"><b>His Torah, his stories, his songs</b>, and books about his life.<br><span class="lmore">Search by title or author, or filter by kind and language.</span></p></div>
+</div></section>
+
+<div class="wrap layout">
+<div class="lcol"><div id="sbox"></div><aside id="side" aria-label="Filters">
+<div class="fhd"><h2 class="fh">Filter</h2><button id="fclose" type="button" aria-label="Close filters">✕</button></div>
+<details open><summary>Kind</summary><div id="knd"></div></details>
+<details open><summary>Language</summary><div id="lng"></div></details>
+<details open><summary>By or about Rabbi Shlomo</summary><div id="typ"></div></details>
+<div class="fbtns"><button id="clear" type="button">Clear filters</button><button id="fdone" type="button">Show books</button></div>
+</aside></div>
+<main>
+<div class="top">
+<input id="q" type="search" placeholder="Search: Torah, Holy Brother, סיפורי נשמה…" aria-label="Search books" autocomplete="off">
+<button id="ftog" type="button" aria-expanded="false" aria-controls="side">Filters</button>
+<select id="sort" aria-label="Sort"><option value="kind">By kind</option><option value="en">A to Z</option><option value="new">Newest</option><option value="old">Oldest</option></select>
+</div>
+<div class="meta" id="meta" aria-live="polite"></div>
+<ul id="list" class="grid"></ul>
+<div class="more" id="more"></div>
+</main>
+</div>
+<dialog id="bd" aria-label="Book details"></dialog>
+
+<button class="fb-btn" id="fbBtn" type="button" aria-label="See a mistake?" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+<div class="fb-pop" id="fbPop"><b>See a mistake?</b>A wrong link, a missing song, or a question? Let us know.<br><a href="contact.html">Contact us →</a></div>
+<script data-fb>(function(){const b=document.getElementById("fbBtn"),p=document.getElementById("fbPop");b.onclick=e=>{e.stopPropagation();const o=p.classList.toggle("open");b.setAttribute("aria-expanded",o)};document.addEventListener("click",e=>{if(!p.contains(e.target))p.classList.remove("open")})})();</script>
+<footer><div class="wrap">
+<p>An unofficial, non-commercial fan library. Not affiliated with the Carlebach family, the estate or the Shlomo Carlebach Foundation. Videos link to existing uploads; nothing is hosted here.</p>
+<p>Support the legacy at the <a href="https://shlomocarlebachfoundation.org/foundation-projects/">Shlomo Carlebach Foundation</a>.</p>
+</div></footer>
+<script src="books.js"></script>
+<script>
+function boot(B){
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isHe=s=>/[֐-׿]/.test(s);
+const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,:]/g,"")
+ .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
+ .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
+const KO=["Torah","Stories","Teachings","Haggadah","Songbook","Biography","Memoir","Children","Audiobook"];
+const KL={Torah:"Torah",Stories:"Stories",Teachings:"Teachings",Haggadah:"Haggadah",Songbook:"Songbooks",Biography:"Biography",Memoir:"Memoirs",Children:"Children's books",Audiobook:"Audio"};
+const KN={Torah:"Rabbi Shlomo’s talks on the weekly parsha",Stories:"stories by and about Rabbi Shlomo",Teachings:"Rabbi Shlomo’s talks on life, prayer and the holidays",Songbook:"Rabbi Shlomo’s songs with notes and chords",Children:"for young readers"};
+const lngOf=b=>b.lng.includes("+")?"English + Hebrew":b.lng||"";
+B.forEach((b,i)=>{b.i=i;b.typ=/about/i.test(b.typ)?"About Rabbi Shlomo":"By Rabbi Shlomo";const all=[b.t,b.au,b.kind,b.lng,b.pub,b.ds,b.yr].join(" ");b.raw=all.toLowerCase();b.tk=all.split(/[\s,/()&+;:–-]+/).map(sk).filter(Boolean)});
+const st={q:"",knd:new Set(),lng:new Set(),typ:new Set(),sort:"kind"};
+const G=["knd","lng","typ"];
+const getters={knd:b=>[b.kind],lng:b=>[lngOf(b)],typ:b=>[b.typ]};
+const uniq=(get,order)=>{const all=[...new Set(B.flatMap(get))].filter(Boolean);return order.filter(x=>all.includes(x)).concat(all.filter(x=>!order.includes(x)).sort())};
+const lists={knd:uniq(getters.knd,KO),lng:uniq(getters.lng,["English","Hebrew","English + Hebrew"]),typ:uniq(getters.typ,["By Rabbi Shlomo","About Rabbi Shlomo"])};
+const label=(g,v)=>g==="knd"?(KL[v]||v):v;
+for(const g of G){const el=document.getElementById(g);
+ el.innerHTML=lists[g].map((v,i)=>{const n=B.filter(b=>getters[g](b).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}">${esc(label(g,v))}<span>${n}</span></label>`}).join("");
+ el.addEventListener("change",e=>{const v=e.target.value;e.target.checked?st[g].add(v):st[g].delete(v);draw()})}
+const qw=()=>st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hitW=(b,w)=>{const k=sk(w);return b.raw.includes(w)||(k.length>1&&b.tk.some(t=>t.startsWith(k)))};
+const match=b=>{const w=qw();if(w.length&&!w.every(x=>hitW(b,x)))return false;return G.every(g=>!st[g].size||getters[g](b).some(v=>st[g].has(v)))};
+const ki=k=>{const i=KO.indexOf(k);return i<0?99:i};
+const sorters={kind:(a,b)=>ki(a.kind)-ki(b.kind)||(isHe(a.t)-isHe(b.t))||a.n-b.n,en:(a,b)=>a.t.localeCompare(b.t),new:(a,b)=>(b.yr||0)-(a.yr||0)||a.n-b.n,old:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.n-b.n};
+const ph=b=>`<div class="cv ph"><span${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><small>${esc(KL[b.kind]||b.kind||"Book")}</small></div>`;
+const cover=(b,tag)=>b.cv?`<div class="cv"><img src="${esc(b.cv)}" alt="Cover of ${esc(b.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.ph" >${tag?`<span class="kind">${esc(KL[b.kind]||b.kind)}</span>`:""}</div>`.replace('<div class="cv">',`<div class="cv" data-ph="${esc(ph(b))}">`):ph(b);
+const card=b=>`<li class="book"><button type="button" data-i="${b.i}">${cover(b,true)}<span class="bt"${isHe(b.t)?' dir="rtl" lang="he"':""}>${esc(b.t)}</span><span class="ba">${esc(b.au)}</span><span class="bf">${b.lng?`<span class="lg">${b.lng==="Hebrew"?"עברית":b.lng==="English"?"English":"EN + HE"}</span>`:""}${b.yr?`<span>${b.yr}</span>`:""}<span class="by">${b.typ.startsWith("By")?"By R’ Shlomo":"About R’ Shlomo"}</span></span></button></li>`;
+const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more");
+function draw(){const r=B.filter(match).sort(sorters[st.sort]);
+ const act=G.flatMap(g=>[...st[g]].map(v=>[g,v]));
+ document.body.classList.toggle("has-q",!!qw().length);document.body.classList.toggle("has-f",!!act.length);
+ meta.innerHTML=act.map(([g,v])=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(label(g,v))} ✕</button>`).join("");
+ document.getElementById("fdone").textContent="Show "+r.length+" books";
+ if(!r.length){list.innerHTML=`<li class="empty">No books match. Try fewer filters or another spelling.</li>`;more.innerHTML="";return}
+ let h="",last=null;
+ for(const b of r){if(st.sort==="kind"&&b.kind!==last){last=b.kind;const n=r.filter(x=>x.kind===b.kind).length;h+=`<li class="gh">${esc(KL[b.kind]||b.kind||"Other")} <span>· ${n}${KN[b.kind]?" · "+KN[b.kind]:""}</span></li>`}h+=card(b)}
+ list.innerHTML=h;
+ more.innerHTML=`<span><b>${r.length}</b> of ${B.length} books</span>`}
+const dlg=document.getElementById("bd");
+function openB(i){const b=B[i];const he=isHe(b.t);
+ const facts=[["Author",b.au],["Kind",KL[b.kind]||b.kind],["Whose words",b.typ.startsWith("By")?"Rabbi Shlomo’s own teachings":"Written about Rabbi Shlomo"],["Language",b.lng],["Publisher",b.pub],["Year",b.yr],["ISBN",b.isbn],["",""]].filter(x=>x[1]&&x[0]);
+ dlg.innerHTML=`<button class="bdx" type="button" aria-label="Close">✕</button><div class="bdw">${cover(b,false)}<div><h2${he?' dir="rtl" lang="he"':""}>${esc(b.t)}</h2><p class="au">${esc(b.au)}</p>${b.ds?`<p class="ds">${esc(b.ds)}</p>`:""}<dl>${facts.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>${b.url?`<a class="buy" href="${esc(b.url)}" target="_blank" rel="noopener">See where to buy ↗</a>`:`<span class="nobuy">Out of print. Know where to find it? <a href="contact.html">Tell us</a></span>`}<p class="rel">Wrong details or a missing book? <a href="contact.html">Let us know →</a></p></div></div>`;
+ dlg.showModal()}
+list.addEventListener("click",e=>{const b=e.target.closest(".book>button");if(b)openB(+b.dataset.i)});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".bdx"))dlg.close()});
+meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const v=b.dataset.v;G.forEach(g=>st[g].delete(v));document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false});draw()});
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;draw()});
+document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
+document.getElementById("clear").addEventListener("click",()=>{G.forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);draw()});
+const side=document.getElementById("side"),ft=document.getElementById("ftog");
+const setF=o=>{side.classList.toggle("show",o);document.querySelector(".top").classList.toggle("fopen",o);ft.setAttribute("aria-expanded",o);if(!o)ft.focus()};
+ft.addEventListener("click",()=>setF(!side.classList.contains("show")));
+document.getElementById("fclose").addEventListener("click",()=>setF(false));
+document.getElementById("fdone").addEventListener("click",()=>{setF(false);list.scrollIntoView({behavior:"smooth",block:"start"})});
+const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelector(".lcol");if(innerWidth<=820){if(side.previousElementSibling!==t)t.after(side)}else if(side.parentElement!==lc){lc.append(side);setF(false)}};placeF();addEventListener("resize",placeF);
+draw();
+function setHH(){const t=document.querySelector(".top"),sb=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==sb)sb.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",sb.offsetHeight+"px");d.setProperty("--th",(t.parentElement===sb?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
+}
+{
+const CSV="https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OMCXD2GguUkK6xUc/gviz/tq?tqx=out:csv&sheet=Books";
+function parseCSV(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);R.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
+function mapRows(R){const out=[];for(const r of R){const g=k=>String(r[k]??"").trim();if(!g(1)||g(1)==="Title")continue;
+ out.push({n:parseInt(g(0))||999,t:g(1),au:g(2),typ:g(3)||"By him",pub:g(4),yr:parseInt(g(5))||0,isbn:g(6),url:/^https?:/.test(g(7))?g(7):"",kind:g(9)||"Other",lng:g(10),ds:g(11),cv:/^https?:/.test(g(12))?g(12):""})}return out}
+let booted=false;const go=d=>{if(booted)return;booted=true;boot(d)};
+const fb=()=>go(mapRows(window.BOOKS_ROWS||[]));
+setTimeout(fb,5000);
+fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));d.length>5?go(d):fb()}).catch(fb);
+}
+</script>
+</body>
+</html>

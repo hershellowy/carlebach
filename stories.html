@@ -298,6 +298,7 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 .song>button.heart{right:2px!important}
 .lhead{padding-inline-end:32px!important}
 }
+.ebtn{display:none}
 .mylab{display:none}.views .vsep{margin-inline-start:auto}.views .share{margin-inline-start:4px}.views .vt{white-space:nowrap}@media(max-width:600px){.views{flex-wrap:nowrap!important;gap:3px}#nFav,#nLrn{display:none}.vt.sd svg{display:none}.views .vt{padding:5px 9px;gap:4px;font-size:13px;min-height:34px}.views .vt svg{width:13px;height:13px}.views .vt .n{font-size:12px}.vt.sd small{display:none}.views .vsep{margin-inline:1px}}@media(max-width:380px){.views .vt{padding:5px 7px}.views .vt svg{display:none}.vt.sd svg,.vt.pk svg{display:inline}}
 </style>
 <style>
@@ -416,7 +417,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,]/g,"")
  .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
-S.forEach((s,i)=>{s.i=i;s.len=lenB(s.min);const all=[s.en,s.he,s.sub,s.thm.join(" "),s.occ.join(" "),s.typ,s.at,s.song,s.lng].join(" ");s.raw=all.toLowerCase();s.tk=all.split(/[\s,/()&+]+/).map(sk).filter(Boolean)});
+const prep=(s,i)=>{s.i=i;s.len=lenB(s.min);const all=[s.en,s.he,s.sub,s.thm.join(" "),s.occ.join(" "),s.typ,s.at,s.song,s.lng].join(" ");s.raw=all.toLowerCase();s.tk=all.split(/[\s,/()&+]+/).map(sk).filter(Boolean)};S.forEach(prep);
 const getters={thm:s=>s.thm,len:s=>[s.len],occ:s=>s.occ,typ:s=>[s.typ],lng:s=>[s.lng]};
 const lists={thm:uniq(getters.thm),len:LEN.filter(x=>S.some(s=>s.len===x)),occ:uniq(getters.occ,OCCO),typ:uniq(getters.typ,["Story","Story + song","Teaching"]),lng:uniq(getters.lng)};
 for(const g of G){const el=document.getElementById(g),arr=lists[g];
@@ -445,7 +446,7 @@ const player=s=>`<div class="player vid" data-id="${esc(s.yt)}" style="backgroun
 const subl=s=>s.sub?esc(s.sub):s.he?`<span lang="he" dir="rtl">${esc(s.he)}</span>`:"";
 function row(s){const open=st.open===s.i;
  return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} my favorites: ${esc(s.en)}">${HEART}</button><button type="button" aria-expanded="${open}"><span class="play ${icon(s)}" aria-hidden="true"></span><span class="en">${esc(s.en)}<span class="st-sub">${subl(s)}</span></span><span class="tags">${s.thm.map(tag).join("")}</span><span class="len">${s.min?s.min+"′":""}${s.min?`<small>${esc(s.typ)}</small>`:""}</span><span class="arrow" aria-hidden="true">▼</span></button>
- <div class="det">${dl(s)}<div>${open?player(s):""}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>${s.song?`<a class="full" href="./">Hear the song →</a>`:""}</div></div></li>`}
+ <div class="det">${dl(s)}<div>${open?player(s):""}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button>${s.song?`<a class="full" href="./">Hear the song →</a>`:""}</div></div></li>`}
 const picks=S.filter(s=>s.pick).slice(0,3);
 if(!picks.length)document.getElementById("start").remove();
 else document.getElementById("picks").innerHTML=picks.map(s=>`<button type="button" class="pick" data-i="${s.i}"><span class="k">${esc(s.thm[0]||s.typ)}</span><b>${esc(s.en)}</b><span>${s.min?s.min+" min · ":""}${esc(s.typ)}</span></button>`).join("");
@@ -473,7 +474,7 @@ document.getElementById("fdone").addEventListener("click",()=>{setF(false);docum
 
 const $=id=>document.getElementById(id),fbar=$("fbar");const NP=S.filter(s=>s.pick).length;
 if(!NP){$("vPick").style.display="none";document.querySelector(".vsep").style.display="none"}
-function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("nPick").textContent=NP;["All","Fav","Pick"].forEach(k=>$("v"+k).setAttribute("aria-pressed",st.view===k.toLowerCase()));$("shareBtn").hidden=st.view!=="fav";$("shareBtn").disabled=!FAV.length;$("shareBtn").title=FAV.length?"":"Save a story first";$("fnote").hidden=st.view!=="fav";$("pnote").hidden=st.view!=="pick";
+function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("nPick").textContent=S.filter(s=>s.pick).length;["All","Fav","Pick"].forEach(k=>$("v"+k).setAttribute("aria-pressed",st.view===k.toLowerCase()));$("shareBtn").hidden=st.view!=="fav";$("shareBtn").disabled=!FAV.length;$("shareBtn").title=FAV.length?"":"Save a story first";$("fnote").hidden=st.view!=="fav";$("pnote").hidden=st.view!=="pick";
  if(st.view==="shared"){const sh=st.shared,n=sh.ids.length,mine=sh.ids.filter(isF).length;
   fbar.hidden=false;fbar.innerHTML=`<div><b>${sh.by?esc(sh.by)+"'s favorite stories":"A shared list"}</b> · ${n} stories</div><div class="sp"><button type="button" class="pri" id="saveAll"${mine===n?" disabled":""}>${mine===n?"All saved ✓":"Save to my favorites"}</button><button type="button" id="exitSh">See all stories</button></div>`}
  else fbar.hidden=true}
@@ -496,7 +497,19 @@ $("shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(link());to
 const closeSh=()=>$("sheet").classList.remove("open");$("shClose").onclick=closeSh;$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSh()};addEventListener("keydown",e=>{if(e.key==="Escape")closeSh()});
 {const p=new URLSearchParams(location.search);if(p.get("fav")){st.shared={ids:p.get("fav").split(".").map(x=>S.findIndex(s=>String(s.id)===x)).filter(n=>n>=0),by:p.get("by")||""};st.view="shared"}}
 const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelector(".lcol");if(innerWidth<=820){if(side.previousElementSibling!==t)t.after(side)}else if(side.parentElement!==lc){lc.append(side);setF(false)}};placeF();addEventListener("resize",placeF);
+/* Admin editing (only for a browser signed in at /admin; see admin.js). h = the column header in the sheet. */
+window.__adm={tab:"Stories",noun:"story",S,hint:"A story shows on the site only when it has a YouTube link and Status is Verified.",
+ fields:[{g:"Names"},{h:"English",l:"English title",half:1},{h:"Hebrew",l:"Hebrew title",half:1,dir:"rtl"},{h:"Teaser",t:"area"},
+ {g:"Tags"},{h:"Theme",l:"Themes",t:"tags"},{h:"Occasion",l:"Occasions",t:"tags"},{h:"Type",t:"sel",half:1},{h:"Language",t:"sel",half:1},{h:"Pick",l:"Our pick",t:"sw"},
+ {g:"Video"},{h:"YouTube",l:"YouTube link"},{h:"Status",l:"Link status",t:"sel"},
+ {g:"About"},{h:"Length (min)",half:1},{h:"Year",half:1},{h:"Told at"},{h:"Related song"},{h:"Notes",t:"area"}],
+ rebuild:(H,row)=>window.__storyRows([H,row])[0]||null,
+ update:(i,o)=>{if(i==null){if(!o)return;S.push(o);prep(o,S.length-1);i=o.i}
+  else if(!o){S.splice(i,1);S.forEach(prep);st.open=null;draw();return}
+  else{for(const k of Object.keys(S[i]))delete S[i][k];Object.assign(S[i],o);prep(S[i],i)}
+  st.open=i;const r=S.filter(match).sort(sorters[st.sort]);st.shown=Math.max(st.shown,r.findIndex(x=>x.i===i)+1);draw();document.querySelector("#list .song.open")?.scrollIntoView({block:"center"})}};
 draw();
+if(localStorage.getItem("shlomochai.admin")){for(const f of ["admin-config.js","admin.js"]){const e=document.createElement("script");e.src=f;e.async=false;document.body.append(e)}}
 function setHH(){const t=document.querySelector(".top"),sb=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==sb)sb.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",sb.offsetHeight+"px");d.setProperty("--th",(t.parentElement===sb?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
 }
 }
@@ -507,7 +520,7 @@ const ytid=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-
 const split=v=>String(v||"").split(",").map(x=>x.trim()).filter(Boolean);
 function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>String(r[k]??"").trim();const yt=ytid(g(12));if(!g(1)||!yt||g(13).toLowerCase()!=="verified")continue;
  out.push({en:g(1),he:g(2),sub:g(3),thm:split(g(4)),occ:split(g(5)),typ:g(6)||"Story",lng:g(7),min:parseFloat(g(8))||0,at:g(9),yr:parseInt(g(10))||0,song:g(11),yt,pick:/^y/i.test(g(15)),id:g(0)})}return out}
-let booted=false;const go=d=>{if(booted)return;booted=true;boot(d)};
+window.__storyRows=mapRows;let booted=false;const go=d=>{if(booted)return;booted=true;boot(d)};
 const fb=()=>go(mapRows(window.STORIES_CSV_ROWS||[]));
 setTimeout(fb,5000);
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));d.length?go(d):fb()}).catch(fb);

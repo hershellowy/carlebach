@@ -327,8 +327,9 @@ li.sec .pl{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6
 li.sec .pl i{width:0;height:0;border-left:8px solid #e9cf8e;border-top:5px solid transparent;border-bottom:5px solid transparent}
 li.spot{list-style:none;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start}
 li.spot>.no{font:700 13px Assistant,sans-serif;color:#9a6212;text-align:right;padding-top:12px}
-li.spot>ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
-li.spot.multi>ul{border-left:2px solid #e2c58a;padding-left:6px;border-radius:2px}
+li.spot>ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+li.spot.multi:not(.vo) .song+.song{display:none}li.spot.vo .song+.song{margin-inline-start:22px;border-top:1px solid var(--soft)}li.spot.vo .song+.song .en{font-size:14.5px;font-weight:600}
+.vtg{display:inline-block;vertical-align:1px;cursor:pointer;font:700 12px/1.5 Assistant,sans-serif;color:var(--gold);background:#f6ead0;border:1px solid #e2c58a;border-radius:999px;padding:0 9px;margin-inline-start:8px;white-space:nowrap}.vtg:after{content:" ▾"}.vo .vtg:after{content:" ▴"}.vtg:hover{background:#efdcb2}
 .edbtn{all:unset;cursor:pointer;margin-inline-start:auto;align-self:center;font:700 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px dashed #b39462;color:#5e3d17;white-space:nowrap}.edbtn.on{background:var(--gold);color:#fff;border-style:solid}
 .otab .mv{padding:0 5px;color:#9a6212}.addtag{width:auto!important;min-height:0!important;height:32px;flex:none;align-self:center;font:700 13px Assistant,sans-serif;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin:4px;background:#fff}
 li.esec{list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
@@ -341,7 +342,6 @@ li.esec{list-style:none;background:#fff;border:1px solid var(--line);border-radi
 .eadd input{width:100%;box-sizing:border-box;margin-top:6px;font:500 14px Assistant,sans-serif;border:1px dashed var(--line);border-radius:8px;padding:7px 10px}
 .btn.pri{background:var(--deep);color:#fff}
 @media(max-width:600px){.eit .he{display:none}}
-li.spot .vn{font:600 11.5px Assistant,sans-serif;color:var(--dim);margin:-1px 0 2px 2px}
 @media(max-width:600px){li.spot{grid-template-columns:20px 1fr;gap:4px}li.sec h3{font-size:18px}li.sec .pl{padding:4px 11px;font-size:12.5px}}
 
 body.admin .vt.sd{opacity:1;cursor:pointer}body.admin .vt.sd small{display:none}body.sidv .lhead{display:none}
@@ -490,8 +490,8 @@ const dl=s=>`<dl>${facts(s).map(([k,v])=>`<div class="f${/Story|Notes/.test(k)?"
 const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"],...m];return `<div class="recs" role="group" aria-label="Recordings"><span>Recordings</span>${all.map(([id,l],k)=>`<button type="button" class="rb${k?"":" on"}" data-yt="${esc(id)}" data-i="${s.i}">${k+1}${l?` · ${esc(l)}`:""}</button>`).join("")}</div>`};
 document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
-function row(s){const open=st.open===s.i;
- return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}${LCH(s.i)}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
+function row(s,vt=""){const open=st.open===s.i;
+ return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}${LCH(s.i)}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}${vt}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
  <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
 function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.view==="siddur"){ui();drawSid();return}$("sidbar").hidden=true;const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Apply ("+r.length+")"}
  {/* Play all: YouTube plays up to 50 videos as one list, in the order shown */const y=r.map(s=>s.yt).filter(Boolean),pa=$("playAll"),t=y.length>50?"Play the first 50, in this order":"Play all "+y.length+", in this order";pa.hidden=!y.length;$("lcnt").textContent=r.length===S.length?S.length+" songs":r.length+" of "+S.length;$("paL").textContent=y.length>50?"Play first 50":"Play all "+y.length;pa.href="https://www.youtube.com/watch_videos?video_ids="+y.slice(0,50).join(",");pa.setAttribute("aria-label",t)}
@@ -519,6 +519,7 @@ window.addEventListener("hashchange",route);
 more.addEventListener("click",e=>{if(e.target.id==="mbtn"){st.shown+=PAGE;draw()}});
 const uncheck=v=>{for(const g of ["occ","sty","cmp","pop","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
 meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;uncheck(b.dataset.v);draw()});
+list.addEventListener("click",e=>{const t=e.target.closest(".vtg");if(!t)return;e.stopPropagation();e.preventDefault();const k=t.closest("li.spot").dataset.vk;st.vo.has(k)?st.vo.delete(k):st.vo.add(k);draw()},true);
 list.addEventListener("click",e=>{const b=e.target.closest(".song>button");if(!b)return;const i=+b.parentElement.dataset.i,pl=e.target.closest(".play");
  /* the round ▶ really plays: open the row (if closed) and start its video */
  if(pl){if(st.open!==i){st.open=i;draw()}const v=list.querySelector(`.song[data-i="${i}"] .vid`);if(v&&!v.querySelector("iframe"))v.click();if(v)v.scrollIntoView({block:"nearest",behavior:"smooth"});return}
@@ -578,7 +579,7 @@ window.__adm={tab:"Songs",noun:"song",S,hint:"A song shows on the site only when
    Tags (Occasion) still only filter; tabs here are the same tags, sections sit under them. */
 let SID={};const SOON0=["Yom Tov","Yamim Noraim"];
 const byId=new Map(S.map(s=>[String(s.id),s]));
-let TAGS=[];st.sid="";st.ed=false;st.sidOk=false;
+let TAGS=[];st.vo=new Set();st.sid="";st.ed=false;st.sidOk=false;
 const base=s=>s.en.replace(/\s*\((\d+|[A-C]|Hartman|Modzitz.*|Bobov|Folk|Shlomo|Vizhnitz)\)\s*$/,"").trim();
 const ytList=ids=>"https://www.youtube.com/watch_videos?video_ids="+ids.slice(0,50).join(",");
 const spots=ids=>{const out=[];for(const id of ids){const s=byId.get(String(id));if(!s)continue;const l=out[out.length-1];if(l&&base(l[0])===base(s))l.push(s);else out.push([s])}return out};
@@ -587,7 +588,7 @@ function drawSid(){if(!st.sidOk){$("sidbar").hidden=false;$("sidbar").innerHTML=
  secs.forEach(([name,ids],k)=>{const ptr=ids.find(x=>/^tab:/.test(x));if(ptr){const t=ptr.slice(4);jump.push([k,name]);html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3></li><li class="ptr"><button type="button" class="ptrb" data-go="${esc(t)}">See the ${esc(t)} tab →</button></li>`;return}const rows=[];spots(ids).forEach(sp=>{no++;total++;const vis=sp.filter(match);if(!vis.length)return;shown++;rows.push([no,vis])});
   if(!rows.length)return;jump.push([k,name]);
   html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3><span class="c">${rows.length} song${rows.length>1?"s":""}</span><a class="pl" href="${ytList(rows.map(r=>r[1][0].yt))}" target="_blank" rel="noopener" title="Plays the first version of each song, in order, on YouTube"><i></i>Play section</a></li>`;
-  html+=rows.map(([n,vis])=>`<li class="spot${vis.length>1?" multi":""}"><span class="no">${n}</span><ul>${vis.map(row).join("")}${vis.length>1?`<li class="vn">${vis.length} versions</li>`:""}</ul></li>`).join("")});
+  html+=rows.map(([n,vis])=>{if(vis.length<2)return`<li class="spot"><span class="no">${n}</span><ul>${row(vis[0])}</ul></li>`;const k=String(vis[0].i),o=st.vo.has(k)||vis.slice(1).some(s=>st.open===s.i);return`<li class="spot multi${o?" vo":""}" data-vk="${k}"><span class="no">${n}</span><ul>${row(vis[0],`<span class="vtg" role="button" aria-expanded="${o}" title="${o?"Hide":"Show"} the other versions">${vis.length} versions</span>`)}${vis.slice(1).map(s=>row(s)).join("")}</ul></li>`}).join("")});
  bar(jump,shown<total?`Showing ${shown} of ${total} songs (search or filters on).`:`In the order you sing them. Versions of the same words are grouped.`);
  list.innerHTML=html||`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`;more.innerHTML=""}
 function bar(jump,note){$("sidbar").hidden=false;

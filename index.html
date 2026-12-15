@@ -89,6 +89,7 @@ dt{color:var(--dim);font-weight:600}dd{margin:0}
 .player i{display:grid;place-items:center;width:54px;height:38px;border-radius:10px;background:#d4382f;margin:0 auto 8px}
 .player i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
 .yt{display:inline-block;margin-top:6px;font-weight:700;font-size:15px}
+.spg .chd{margin-left:18px}
 .empty{padding:32px 8px;color:var(--dim);text-align:center}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{padding-block:22px;display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
@@ -489,10 +490,11 @@ const facts=s=>[["Composer",s.his?"Rabbi Shlomo Carlebach":"Another composer"],[
 const dl=s=>`<dl>${facts(s).map(([k,v])=>`<div class="f${/Story|Notes/.test(k)?" wide":""}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${s.src?`<div class="f"><dt>Source</dt><dd><a href="${esc(s.src)}">Wikipedia</a></dd></div>`:""}</dl>`;
 const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"],...m];return `<div class="recs" role="group" aria-label="Recordings"><span>Recordings</span>${all.map(([id,l],k)=>`<button type="button" class="rb${k?"":" on"}" data-yt="${esc(id)}" data-i="${s.i}">${k+1}${l?` · ${esc(l)}`:""}</button>`).join("")}</div>`};
 document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
+const chd=s=>s.ch?`<a class="yt chd" href="${esc(s.ch)}" target="_blank" rel="noopener nofollow" title="Chords on an outside site (not ours)">🎸 Chords ↗</a>`:"";
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
 function row(s,vt=""){const open=st.open===s.i;
  return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}${LCH(s.i)}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}${vt}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
- <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
+ <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>${chd(s)}<button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button><a class="full" href="#song-${s.i}">Full song page →</a><button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In Learn":"Add to Learn"}</button></div></div></li>`}
 function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.view==="siddur"){ui();drawSid();return}$("sidbar").hidden=true;const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Apply ("+r.length+")"}
  {/* Play all: YouTube plays up to 50 videos as one list, in the order shown */const y=r.map(s=>s.yt).filter(Boolean),pa=$("playAll"),t=y.length>50?"Play the first 50, in this order":"Play all "+y.length+", in this order";pa.hidden=!y.length;$("lcnt").textContent=r.length===S.length?S.length+" songs":r.length+" of "+S.length;$("paL").textContent=y.length>50?"Play first 50":"Play all "+y.length;pa.href="https://www.youtube.com/watch_videos?video_ids="+y.slice(0,50).join(",");pa.setAttribute("aria-label",t)}
  const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
@@ -507,7 +509,7 @@ function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songvie
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
  page.innerHTML=`<div class="crumb"><a href="#songs">← All songs</a></div>
  <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"Loved · in favorites":"Love it"}${LC(s.i)?` <span class="lc">♥ ${LC(s.i)}</span>`:""}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button> <button type="button" class="ebtn" data-e="${s.i}">✎ Edit song</button></div>
- <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
+ <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>${chd(s)}
  <div class="box" style="margin-top:16px"><h2>Other versions</h2><p class="later">Coming soon.</p></div>
  <div class="box"><h2>Words</h2><p class="later">Coming soon. Source: ${esc(s.txt)}.</p></div></div>
  <div><div class="box"><h2>About this song</h2>${dl(s)}</div>
@@ -568,7 +570,7 @@ window.__adm={tab:"Songs",noun:"song",S,hint:"A song shows on the site only when
  fields:[{g:"Names"},{h:"English",l:"English name",half:1},{h:"Hebrew",l:"Hebrew name",half:1,dir:"rtl"},{h:"Text source"},
  {g:"Tags"},{h:"Occasion",l:"Occasions",t:"tags"},{h:"Style",t:"sel",half:1},{h:"Composer",t:"sel",half:1},{h:"Popular",l:"★ Popular",t:"sw"},{h:"Our pick",t:"sw"},
  {g:"Video"},{h:"YouTube",l:"YouTube link"},{h:"Status",l:"Link status",t:"sel"},
- {g:"About"},{h:"Year composed",half:1},{h:"First recorded",half:1},{h:"Story",t:"area"},{h:"Notes",t:"area"},{h:"Fact source",l:"Fact source link"}],
+ {g:"About"},{h:"Year composed",half:1},{h:"First recorded",half:1},{h:"Story",t:"area"},{h:"Notes",t:"area"},{h:"Fact source",l:"Fact source link"},{h:"Chords link",l:"Chords link (outside site)"}],
  rebuild:(H,row)=>mapRows([H,row])[0]||null,
  update:(i,o)=>{if(i==null){if(!o)return;S.push(o);prep(o,S.length-1);location.hash="#song-"+o.i;return}
   if(!o){S.splice(i,1);S.forEach(prep);st.open=null;if(document.body.classList.contains("songview"))location.hash="#songs";draw();return}
@@ -658,7 +660,7 @@ function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||""
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}
- const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;s.id=g(0);if(/^(y|yes)$/i.test(g(19)))s.pk=1;
+ const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;s.id=g(0);if(/^(y|yes)$/i.test(g(19)))s.pk=1;const ci=R[0].findIndex(h=>/^chords/i.test((h||"").trim()));if(ci>=0&&/^https:\/\//.test(g(ci)))s.ch=g(ci);
  out.push(s)}return out}
 let booted=false;function go(d){if(booted)return;booted=true;window.__S=d;boot()}
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));go(d.length>=10?d:window.SONGS)}).catch(()=>go(window.SONGS));

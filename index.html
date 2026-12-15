@@ -89,8 +89,10 @@ dt{color:var(--dim);font-weight:600}dd{margin:0}
 .player i{display:grid;place-items:center;width:54px;height:38px;border-radius:10px;background:#d4382f;margin:0 auto 8px}
 .player i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
 .yt{display:inline-block;margin-top:6px;font-weight:700;font-size:15px}
-#page{display:none}
-body.songview .layout{display:none}body.songview #page{display:block}body.songview .hero{display:none}
+#ov{display:none;position:fixed;inset:0;z-index:100;background:rgba(30,20,10,.55);overflow-y:auto;overscroll-behavior:contain;padding:14px 10px}
+body.songview #ov{display:block}body.songview{overflow:hidden}
+#ov .sp{margin:0 auto 40px;max-width:1000px;position:relative}
+.spx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
 .sp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,32px) 36px;margin-block:22px 56px;box-shadow:0 2px 14px rgba(36,24,16,.08)}
 .sp .box{background:#fbf6ea}
 .crumb{font-size:15px;margin-bottom:14px}
@@ -416,7 +418,7 @@ li.ptr{list-style:none;padding:2px 0 6px 32px}.ptrb{all:unset;cursor:pointer;fon
 <div class="more" id="more"></div>
 </main>
 </div>
-<div class="wrap sp" id="page"></div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Song"><div class="wrap sp" id="page"></div></div>
 
 <button class="fb-btn" id="fbBtn" type="button" aria-label="See a mistake?" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
 <div class="fb-pop" id="fbPop"><b>See a mistake?</b>A wrong link, a missing song, or a question? Let us know.<br><a href="contact.html">Contact us →</a></div>
@@ -532,7 +534,7 @@ function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.
  more.innerHTML=tn>vn?`<span>Showing <b>${vn}</b> of ${tn} songs${r.length<S.length?` (${S.length} total)`:""}</span><button type="button" class="btn" id="mbtn">Show ${Math.min(PAGE,tn-vn)} more</button>`:(r.length?`<span><b>${r.length}</b> of ${S.length} songs</span>`:"")}
 function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songview");return}
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
- page.innerHTML=`<div class="crumb"><a href="#songs">← All songs</a></div>
+ page.innerHTML=`<button type="button" class="spx" aria-label="Close">✕</button><div class="crumb"><a href="#songs">← All songs</a></div>
  <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"Loved · in favorites":"Love it"}${LC(s.i)?` <span class="lc">♥ ${LC(s.i)}</span>`:""}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button> <button type="button" class="ebtn" data-e="${s.i}">✎ Edit song</button></div>
  <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>${chd(s)}
  <div class="box" style="margin-top:16px"><h2>Other versions</h2><p class="later">Coming soon.</p></div>
@@ -540,9 +542,10 @@ function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songvie
  <div><div class="box"><h2>About this song</h2>${dl(s)}</div>
  <div class="box rel"><h2>More for ${esc(s.occ[0])}</h2>${rel.map(x=>`<a href="#song-${x.i}">${esc(x.en)}<span lang="he">${esc(x.he)}</span></a>`).join("")||'<p class="later">None yet.</p>'}</div>
  </div></div>`;
- document.body.classList.add("songview");window.scrollTo(0,0)}
+ document.body.classList.add("songview");document.getElementById("ov").scrollTop=0}
 function route(){const m=location.hash.match(/^#song-(\d+)$/);m?songPage(+m[1]):document.body.classList.remove("songview")}
 window.addEventListener("hashchange",route);
+document.getElementById("ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.closest(".spx")){location.hash="#songs"}});addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("songview"))location.hash="#songs"});
 more.addEventListener("click",e=>{if(e.target.id==="mbtn"){st.shown+=PAGE;draw()}});
 const uncheck=v=>{for(const g of ["occ","sty","cmp","pop","chd","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
 meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;uncheck(b.dataset.v);draw()});

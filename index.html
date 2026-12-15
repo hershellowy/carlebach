@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shlomo Chai · The songs of Reb Shlomo Carlebach</title>
-<meta name="description" content="Search the songs of Rabbi Shlomo Carlebach in Hebrew or English, with official videos. Filter by occasion and style."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Shlomo Chai · The songs of Reb Shlomo Carlebach</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Search the songs of Rabbi Shlomo Carlebach in Hebrew or English, with official videos. Filter by occasion and style.">
 <meta name="claude:search" content="A sample of a searchable song library page for Rabbi Shlomo Carlebach's melodies. Visitors search in Hebrew or English, filter by occasion, style and composer in a side column, and tap a compact song row to see details and a video link. Warm parchment look with gold accents, like an elegant songbook index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
@@ -89,6 +89,32 @@ dt{color:var(--dim);font-weight:600}dd{margin:0}
 .player i{display:grid;place-items:center;width:54px;height:38px;border-radius:10px;background:#d4382f;margin:0 auto 8px}
 .player i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
 .yt{display:inline-block;margin-top:6px;font-weight:700;font-size:15px}
+#ov{display:none;position:fixed;inset:0;z-index:100;background:rgba(30,20,10,.55);overflow-y:auto;overscroll-behavior:contain;padding:14px 10px}
+body.songview #ov{display:block}body.songview{overflow:hidden}
+#ov .sp{margin:0 auto 40px;max-width:1000px;position:relative}
+.spx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;line-height:1;cursor:pointer;color:var(--ink)}
+.sp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,32px) 36px;margin-block:22px 56px;box-shadow:0 2px 14px rgba(36,24,16,.08)}
+.sp .box{background:#fbf6ea}
+.crumb{font-size:15px;margin-bottom:14px}
+.sph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.sph h1{font-size:clamp(30px,4.4vw,46px)}
+.sph .he{font:600 clamp(26px,3.6vw,38px)/1.1 "Frank Ruhl Libre",serif;color:var(--accent);direction:rtl}
+.spg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.spg .player{font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.box h2{font:800 16px Assistant,sans-serif;margin:0 0 10px}
+.rel a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--soft);text-decoration:none;color:var(--ink);font-weight:600}
+.rel a:first-of-type{border-top:0}
+.rel a span{color:var(--accent);font-family:"Frank Ruhl Libre",serif}
+.later{color:var(--dim);font-size:15px;margin:0}
+@media(max-width:820px){.spg{grid-template-columns:minmax(0,1fr)}}
+.star{color:#b8860b;font-size:.8em;margin-inline-start:5px;vertical-align:1px}
+.recs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.recs span{font:700 10.5px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-inline-end:2px}
+.rb{font:600 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:32px}
+.rb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.spg .chd{margin-left:18px}
+.chi{margin-left:6px;font-size:.85em;opacity:.85}
 .empty{padding:32px 8px;color:var(--dim);text-align:center}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .wrap{padding-block:22px;display:flex;gap:8px 24px;flex-wrap:wrap;justify-content:space-between}
@@ -209,12 +235,182 @@ body.contact #contactPage{display:block}
 .cform .sig{margin-top:16px;color:var(--dim);font-weight:400}
 @media(max-width:820px){.fb-btn{right:12px;bottom:64px;width:40px;height:40px}.fb-pop{right:12px;bottom:112px}.cform{margin:16px 12px 30px;padding:16px}.cform .row2{flex-direction:column;gap:0}}
 @media(max-width:820px){.lhead{grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr) 18px!important}.lhead>span:nth-child(2){grid-column:2;grid-row:1;text-align:left}.lhead .h3{display:block;grid-column:3;grid-row:1;text-align:center}.lhead .h2{grid-column:4;grid-row:1;text-align:right!important}}
-@media(max-width:420px){.logo{gap:6px}.logo svg{width:28px;height:28px}nav{margin-inline-start:6px}}@media(max-width:400px){nav a{padding:4px 2px;font-size:11px}.lh{font-size:13px}}@media(max-width:345px){.lh{display:none}.logo svg{display:none}nav a{font-size:10.5px}}
 .player.vid{position:relative;background:#000 center/cover no-repeat;padding:0;overflow:hidden;cursor:pointer}
 .player.vid button{all:unset;position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:linear-gradient(transparent,rgba(0,0,0,.25))}
 .player.vid button i{display:grid;place-items:center;width:62px;height:44px;border-radius:12px;background:#d4382f;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .player.vid button i::after{content:"";border-left:16px solid #fff;border-block:10px solid transparent;margin-left:4px}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* ===== Favorites ===== */
+.vt .y{display:none}@media(max-width:600px){.vt .x{display:none}.vt .y{display:inline}.views{flex-wrap:nowrap}.vsep{margin-inline:1px}#nPick{display:none}}
+.song .arrow{display:none}
+.tipw{position:relative;display:inline-flex}
+@media(max-width:600px){.views .tipw,.views .share,.views .vsep{flex-shrink:0}}@media(max-width:440px){.views .sl{display:none}.views .vt.sd svg{display:inline!important}}@media(max-width:340px){.views #vLrn,.views #vFav{padding-inline:7px!important}}@media(max-width:370px){.views{gap:2px!important}.views #vAll,.views #vSid,.views #vPick{padding-inline:6px}}
+.ib{all:unset;cursor:pointer;position:absolute;top:-5px;right:-4px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:#a08655;font:italic 700 10px/1 Georgia,serif;display:grid;place-items:center;opacity:.85}.ib:hover{opacity:1;color:var(--gold)}.ib::after{content:"";position:absolute;inset:-10px -10px 0 0}
+.ib:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tip{display:none;position:absolute;top:calc(100% + 10px);left:-60px;z-index:15;width:270px;background:var(--deep);color:#f3e6cf;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.tip b{display:block;color:#f0c96a;margin-bottom:2px}
+.tip::before{content:"";position:absolute;top:-6px;left:120px;width:12px;height:12px;background:var(--deep);transform:rotate(45deg)}
+@media(hover:hover){.tipw:hover .tip{display:block}}.tip.open{display:block}
+.vt.pk svg{fill:#c8932e;stroke:#9a6212;stroke-width:1.2}.vt.pk{background:linear-gradient(100deg,#f8e7b8,#f1d58c);border-color:#dcb867;color:#4a2e08}.vt.pk .n{color:#7a5a20}.vt.pk[aria-pressed=true]{background:linear-gradient(100deg,#241810,#5e3d17);border-color:#241810}.vsep{width:1px;height:22px;background:var(--line);margin-inline:4px}
+.fnote{font-size:12.5px;color:var(--dim);margin:-2px 0 8px}
+.fnote[hidden]{display:none}
+
+.lhead{padding-inline-end:60px!important}@media(max-width:600px){.lhead{padding-inline-end:50px!important}}
+.song{position:relative}
+.song>button:not(.heart){padding-inline-end:60px!important}.lbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 8px 0 0;padding:6px 14px;border-radius:999px;font:700 13.5px Assistant,sans-serif;background:#fff;color:var(--ink);border:1px solid var(--line);cursor:pointer;vertical-align:middle}.lbtn svg{width:14px;height:14px;fill:none;stroke:#5e3d17;stroke-width:2}.lbtn.on{background:#f3e8d2;border-color:#c9a86a}.lbtn.on svg{fill:#8a5d26}.vt.lr svg{fill:#8a5d26;stroke:#5e3d17;stroke-width:1.5}.hbig.bm.on svg{fill:#8a5d26}
+.song>button.heart{all:unset;box-sizing:border-box;position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#b09366;z-index:2}
+.heart svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s}
+.heart:hover{color:var(--gold);background:#f6efe1}
+.heart.on{color:#b3741a}.heart.on svg{fill:#d39a2c;stroke:#9a6212}
+.heart.pop svg{transform:scale(1.3)}
+.song .play{background:linear-gradient(145deg,#e2b85c,#c08a2c);box-shadow:0 1px 3px rgba(36,24,16,.3);cursor:pointer;transition:transform .12s,background .12s}
+.song .play::after{border-left-color:#fff!important}
+.song .play:hover{transform:scale(1.12);background:linear-gradient(145deg,#c08a2c,#8a5d26)}
+.song.open .play{background:#241810}.song.open .play::after{border-left-color:#e8c77a!important}
+.views+.top{margin-top:0!important}
+.lhead{align-items:center}.lhead .h3,.lhead .h2{visibility:hidden}.lcnt{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:600 12px Assistant,sans-serif;color:var(--dim);white-space:nowrap}
+.fhd{display:flex;align-items:center;gap:6px}.fhd .fh{margin-inline-end:auto!important}.fhd #fclose[hidden]{display:none}
+.fhd #clear,.fhd #fdone{all:unset;box-sizing:border-box;cursor:pointer;height:30px;padding:0 12px;border-radius:999px;font:700 13px Assistant,sans-serif;display:inline-flex;align-items:center;white-space:nowrap}
+.fhd #clear{border:1px solid var(--line);color:#8a5d26;background:#fff}.fhd #clear:hover{border-color:#c9a86a}
+.fhd #fdone{background:#241810;color:#f6e7c4}.fhd #fdone:hover{background:#5e3d17}.fhd button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.lhead .pac{grid-column:1/3;grid-row:1;display:flex;align-items:center}
+.pa{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px 0 5px;border-radius:999px;background:#241810;color:#f6e7c4;text-decoration:none;font:700 12.5px Assistant,sans-serif;white-space:nowrap}
+.pa svg{width:20px;height:20px;fill:#e8c77a;flex:none}.pa:hover{background:#5e3d17}.pa:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.pa[hidden]{display:none}
+@media(max-width:820px){.lhead .h2{display:none!important}}
+
+.song>button.heart{width:50px;padding:0 6px;border-radius:999px;display:inline-flex;align-items:center;justify-content:flex-start;gap:4px}
+.heart .lc{font:700 13px Assistant,sans-serif;color:#8a6a3a}.heart.on .lc{color:#9a6212}.heart .lc:empty{display:none}
+.hbig .lc{font-weight:800;margin-inline-start:2px}
+.heart:focus-visible{outline:2px solid var(--gold)}
+.views{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.vt{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;min-height:36px;border-radius:999px;font:700 14px Assistant,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line)}
+.vt svg{width:15px;height:15px;fill:#d39a2c;stroke:#9a6212;stroke-width:2}
+.vt .n{font-weight:600;color:var(--dim);font-size:13px}
+.vt[aria-pressed=true]{background:var(--deep);color:#fbf3e2;border-color:var(--deep)}.vt[aria-pressed=true] .n{color:#e9cf8e}
+.vt:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.share{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:0;border-radius:999px;padding:6px 14px;min-height:36px;font:700 14px Assistant,sans-serif;background:var(--gold);color:#fff}
+.share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2}
+.share[hidden]{display:none}.share:disabled{background:#e8dcc4;color:#9b8a6a;cursor:not-allowed}
+.fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff8e6;border:1px solid #e3cf9f;border-radius:12px;padding:10px 14px;margin:0 0 8px;font-size:14px;color:var(--dim)}
+.fbar b{font:700 17px "Frank Ruhl Libre",serif;color:var(--ink)}
+.fbar .sp{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
+.fbar button{cursor:pointer;border-radius:999px;padding:6px 14px;min-height:36px;font:700 13.5px Assistant,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.fbar button.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.fbar[hidden]{display:none}
+.fempty{padding:28px 16px;text-align:center;color:var(--dim);background:#fff;border:1px dashed var(--line);border-radius:12px;list-style:none}
+.fempty svg{width:28px;height:28px;fill:none;stroke:#b3741a;stroke-width:2;display:block;margin:0 auto 6px}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(20,12,6,.45);display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.open{display:flex}
+.sbox{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:18px 18px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.sbox h3{margin:0 0 2px;font:700 21px "Frank Ruhl Libre",serif}
+.sbox p{margin:0 0 12px;color:var(--dim);font-size:14px}
+.sbox label{display:block;font-size:13px;font-weight:700;color:var(--dim);margin-bottom:4px}
+.sbox input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.slink{margin:10px 0 12px;font-size:13px;background:#f6f2ea;border-radius:8px;padding:8px 10px;color:var(--dim);overflow-wrap:anywhere}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbtns a,.sbtns button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;font:700 15px Assistant,sans-serif;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.sbtns .pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.sclose{margin-top:8px;width:100%;background:none;border:0;color:var(--dim);font:600 14px Assistant,sans-serif;min-height:40px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:40;background:var(--deep);color:#fbf3e2;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.sph .hbig{display:inline-flex;align-items:center;gap:6px;margin-top:10px;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:700 14px Assistant,sans-serif;color:var(--ink)}
+.sph .hbig svg{width:16px;height:16px;fill:none;stroke:#9a6212;stroke-width:2}.sph .hbig.on svg{fill:#d39a2c}
+.sbar2 button{all:unset;cursor:pointer;margin-inline-start:10px;padding:1px 10px;border:1px solid #f0c96a;border-radius:999px;color:#f0c96a;font-size:12px}
+@media(min-width:601px){.song>button.heart{top:3px}}
+@media(max-width:600px){.tip{left:-30px;width:250px}.tip::before{left:80px}.song>button:not(.heart){padding-inline-end:50px!important}.lbtn{font-size:13px;padding:5px 12px}.song>button.heart{right:2px;top:0;width:44px;height:30px;padding:0 4px}.heart svg{width:17px;height:17px}.heart .lc{font-size:12px}
+.views{gap:4px;margin-bottom:6px}.vt,.share{min-height:32px;padding:4px 8px;font-size:12.5px;gap:4px}.vt svg{width:13px;height:13px}#nAll{display:none}.vt .n{font-size:11.5px}.fbar{padding:8px 10px;gap:6px}.fbar b{font-size:15px}.fbar .sp{margin-inline-start:0;width:100%}.fbar .sp button{flex:1}}
+
+/* fixes 2026-12-14 */
+#q,select,#ftog,#sort{background-color:#fff!important}
+.views{margin-top:2px}
+@media(max-width:600px){
+.top{padding-block:5px!important;margin-bottom:0!important}
+.views{margin:4px 0 4px!important}.lhead{padding-block:2px!important}.fnote{margin:0 0 4px}
+.song>button:not(.heart){grid-template-columns:24px minmax(0,1fr) auto!important;padding-inline-end:50px!important}
+.song>button.heart{right:2px!important}
+.lhead{padding-inline-end:50px!important}
+}
+.ebtn{display:none}
+.mylab{display:none}.views .vsep{margin-inline-start:auto}.views .share{margin-inline:0 2px}.views .vt{white-space:nowrap}#vFav .x{display:none}#vFav .y{display:inline}#vFav,#vLrn,.views .share{padding:4px 10px;gap:4px;font-size:13px;min-height:32px}#vFav svg,#vLrn svg,.views .share svg{width:13px;height:13px}@media(max-width:600px){.views{flex-wrap:nowrap!important;gap:3px}#vFav .y{display:none!important}#vFav{padding:4px 13px 4px 10px}.vt.sd svg{display:none}.views .vt{padding:5px 9px;gap:4px;font-size:13px;min-height:34px}.views .vt svg{width:13px;height:13px}.views .vt .n{font-size:12px}.vt.sd small{display:none}.views .vsep{margin-inline:auto 1px}.views .share .st{display:none}.views .share{padding:4px 8px}}@media(max-width:380px){.views .vt{padding:5px 7px}.views .vt svg{display:none}.vt.sd svg,.vt.pk svg,#vFav svg{display:inline}}
+.vt.sd{opacity:.5;cursor:default}.vt.sd svg{fill:none;stroke:#5e3d17;stroke-width:1.6}.vt.sd small{font:600 11px Assistant,sans-serif;color:var(--dim);margin-inline-start:2px}
+.hp,#vLrn svg,.lbtn svg,.hbig.bm svg,.fempty svg{fill:none!important;stroke:#5e3d17!important;stroke-width:2!important;stroke-linecap:round;stroke-linejoin:round}#vLrn[aria-pressed=true] svg{stroke:#e9cf8e!important}
+
+body.sidv .lhead{display:none}
+#sidbar{margin:4px 0 10px}
+.otabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.otab{all:unset;cursor:pointer;padding:8px 14px;font:700 15px Assistant,sans-serif;color:var(--dim);border-bottom:3px solid transparent;white-space:nowrap}
+.otab[aria-selected=true]{color:var(--ink);border-color:var(--gold)}.otab .n{font-weight:600;font-size:12.5px;color:var(--dim);margin-inline-start:4px}
+.otab:disabled{cursor:default;opacity:.55}.otab small{font:600 11px Assistant,sans-serif;margin-inline-start:4px}
+.jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;position:sticky;top:calc(var(--hh,0px) + var(--th,0px));z-index:5;background:inherit}
+.jump a{flex:none;font:700 13px Assistant,sans-serif;color:var(--ink);text-decoration:none;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.jump a:hover{border-color:var(--gold)}
+.sidnote{font:500 13px Assistant,sans-serif;color:var(--dim);margin:4px 2px 0}
+li.sec{list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:18px 2px 4px;scroll-margin-top:150px}
+li.sec:first-child{padding-top:4px}
+li.sec h3{margin:0;font:600 21px "Frank Ruhl Libre",Georgia,serif;color:var(--ink)}
+li.sec .c{font:600 13px Assistant,sans-serif;color:var(--dim)}
+li.sec .pl{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;font:700 13.5px Assistant,sans-serif;color:#fff;background:var(--deep);border-radius:999px;padding:5px 13px;text-decoration:none}
+li.sec .pl i{width:0;height:0;border-left:8px solid #e9cf8e;border-top:5px solid transparent;border-bottom:5px solid transparent}
+li.spot{list-style:none;display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:start}
+li.spot>.no{font:700 13px Assistant,sans-serif;color:#9a6212;text-align:right;padding-top:12px}
+li.spot>ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+li.spot.multi:not(.vo) .song+.song{display:none}li.spot.vo .song+.song{margin-inline-start:22px;border-top:1px solid var(--soft)}li.spot.vo .song+.song .en{font-size:14.5px;font-weight:600}
+.vtg{display:inline-block;vertical-align:1px;cursor:pointer;font:700 12px/1.5 Assistant,sans-serif;color:var(--gold);background:#f6ead0;border:1px solid #e2c58a;border-radius:999px;padding:0 9px;margin-inline-start:8px;white-space:nowrap}.vtg:after{content:" ▾"}.vo .vtg:after{content:" ▴"}.vtg:hover{background:#efdcb2}
+.edbtn{all:unset;cursor:pointer;margin-inline-start:auto;align-self:center;font:700 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px dashed #b39462;color:#5e3d17;white-space:nowrap}.edbtn.on{background:var(--gold);color:#fff;border-style:solid}
+.otab .mv{padding:0 5px;color:#9a6212}.addtag{width:auto!important;min-height:0!important;height:32px;flex:none;align-self:center;font:700 13px Assistant,sans-serif;border:1px solid var(--line);border-radius:999px;padding:4px 8px;margin:4px;background:#fff}
+li.esec{list-style:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.eh{display:flex;align-items:center;gap:6px;margin-bottom:6px}.sname{flex:1;font:600 18px "Frank Ruhl Libre",Georgia,serif;border:1px solid transparent;border-radius:6px;padding:3px 6px;background:#faf6ee}.sname:focus{border-color:var(--gold);outline:0}
+.mv{cursor:pointer;user-select:none;font:700 14px Assistant,sans-serif;color:#9a6212;padding:2px 6px;border-radius:6px}.mv:hover{background:#f6ead0}
+.x{all:unset;cursor:pointer;color:#a08a6a;padding:2px 7px;border-radius:6px}.x:hover{background:#f3e6e0;color:#5e3d17}
+.elist{list-style:none;margin:0;padding:0;min-height:30px;border-radius:8px}.elist.ov{background:#fbf1d8}
+.eit{display:flex;align-items:center;gap:8px;padding:6px 6px;border-bottom:1px solid var(--soft);background:#fff;cursor:grab}.eit.ov{box-shadow:inset 0 2px 0 var(--gold)}.eit.dg{opacity:.4}
+.eit .hd{color:#b39462;letter-spacing:-2px}.eit .en{flex:1;font:600 15px Assistant,sans-serif}.eit .he{font:600 15px "Frank Ruhl Libre",serif;color:var(--dim)}
+.eadd input{width:100%;box-sizing:border-box;margin-top:6px;font:500 14px Assistant,sans-serif;border:1px dashed var(--line);border-radius:8px;padding:7px 10px}
+.btn.pri{background:var(--deep);color:#fff}
+@media(max-width:600px){.eit .he{display:none}}
+@media(max-width:600px){li.spot{grid-template-columns:20px 1fr;gap:4px}li.sec h3{font-size:18px}li.sec .pl{padding:4px 11px;font-size:12.5px}}
+
+body.admin .vt.sd{opacity:1;cursor:pointer}body.admin .vt.sd small{display:none}body.sidv .lhead{display:none}
+.ti{flex:none;color:#8a5a14}
+.tag.io{display:inline-flex;align-items:center;padding:2px 7px;line-height:0}.tag.io .ti{width:17px;height:17px}.tags .tag.io{padding:2px 7px!important}.tags .tag.io .ti{width:16px;height:16px}
+.opt .ti{width:17px;height:17px;margin-right:4px}
+.tgh{list-style:none;display:flex;align-items:center;gap:8px;margin:18px 4px 6px;font:700 17px/1.2 "Frank Ruhl Libre",serif;color:var(--ink)}.tgh:first-child{margin-top:4px}.tgh .ti{width:22px;height:22px}.tgh small{font:600 12px system-ui;color:var(--dim)}
+.vt.sd{opacity:1!important;cursor:pointer!important}.vt.sd[aria-pressed=true] svg{stroke:#e9cf8e!important}
+li.ptr{list-style:none;padding:2px 0 6px 32px}.ptrb{all:unset;cursor:pointer;font:700 14px Assistant,sans-serif;color:#5e3d17;background:#fff;border:1px dashed #b39462;border-radius:999px;padding:6px 14px}.ptrb:hover{border-style:solid}
+@media(max-width:420px){.logo{gap:6px}.logo svg{width:28px;height:28px}nav{margin-inline-start:6px}}@media(max-width:400px){nav a{padding:4px 2px;font-size:11px}.lh{font-size:13px}}@media(max-width:345px){.lh{display:none}.logo svg{display:none}nav a{font-size:10.5px}}
+
+/* Opened song card: video + story + Full page left, facts + 2x2 buttons right */
+body .song .det.oc{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:stretch;padding:4px 16px 16px!important}
+.det.oc>div{order:0}
+.det.oc .ocv{display:flex;flex-direction:column;gap:12px}
+.det.oc .ocv .player{width:100%}
+.det.oc .recs{margin-top:-4px}
+.det.oc .oci{display:flex;flex-direction:column;gap:12px}
+body.modern .det.oc dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.det.oc .ocs{margin:0;font:500 15px/1.45 "Frank Ruhl Libre",serif;color:var(--dim);border-left:3px solid #c9a24d;padding:2px 0 2px 12px}
+.det.oc .oca{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body.modern .det.oc .yt,body.modern .det.oc .full,.det.oc .lbtn,.det.oc .osh,.det.oc .ebtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:40px;margin:0!important;padding:7px 12px;border-radius:999px;font:700 13.5px Assistant,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.det.oc .osh{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.det.oc .osh:hover,.det.oc .lbtn:hover{border-color:var(--gold)}
+.det.oc .oca svg,.det.oc .full svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.det.oc .lbtn svg{width:17px;height:17px}
+body.modern .det.oc .full{margin-top:auto!important}
+.det.oc .ebtn{display:none}body.admin .det.oc .ebtn{display:inline-flex;grid-column:1/-1}
+@media(max-width:600px){
+body .song .det.oc{grid-template-columns:46% minmax(0,1fr);gap:7px 8px;padding:0 8px 8px!important;align-items:start}
+.det.oc .ocv,.det.oc .oci{display:contents}
+.det.oc .player{grid-column:1;grid-row:1;border-radius:10px!important}
+body.modern .det.oc dl{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:3px}
+body.modern .det.oc dt{font-size:9.5px}body.modern .det.oc dd{font-size:12.5px;line-height:1.25}
+.det.oc .recs,.det.oc .ocs,.det.oc .oca,body.modern .det.oc .full{grid-column:1/-1}
+.det.oc .recs{order:1;margin-top:0}.det.oc .ocs{order:2;font-size:13.5px;padding-left:8px}
+.det.oc .oca{order:3;margin-top:0;display:flex;flex-wrap:wrap;gap:5px}
+.det.oc .oca>*{flex:1 1 0}
+body.modern .det.oc .oca .yt,.det.oc .oca .lbtn,.det.oc .oca .osh{flex-direction:column;gap:2px;min-height:44px;padding:3px 2px;border-radius:12px;font-size:11.5px}
+.det.oc .lg{display:none}
+body.admin .det.oc .ebtn{flex-basis:100%;min-height:36px}
+body.modern .det.oc .full{order:4;min-height:36px;margin-top:0!important}
+}
 </style>
 </head>
 <body class="modern sep">
@@ -231,31 +427,42 @@ body.contact #contactPage{display:block}
 
 <div class="wrap layout">
 <div class="lcol"><div id="sbox"></div><aside id="side" aria-label="Filters">
-<div class="fhd"><h2 class="fh">Filter</h2><button id="fclose" type="button" aria-label="Close filters">✕</button></div>
+<div class="fhd"><h2 class="fh">Filter</h2><button id="clear" type="button">Clear</button><button id="fdone" type="button">Apply</button><button id="fclose" type="button" aria-label="Close filters" hidden>✕</button></div>
 <details open><summary>Occasion</summary><div id="occ"></div></details>
 <details open><summary>Style</summary><div id="sty"></div></details>
 <details open><summary>Popularity</summary><div id="pop"></div></details>
+<details open><summary>Chords</summary><div id="chd"></div></details>
 <details><summary>Composer</summary><div id="cmp"></div></details>
 <details open id="albBox"><summary>Albums</summary><div id="rel"></div></details>
-<div class="fbtns"><button id="clear" type="button">Clear filters</button><button id="fdone" type="button">Show songs</button></div>
+
 </aside></div>
 <main>
+<div class="views"><button type="button" class="vt" id="vAll" aria-pressed="true">All<span class="x"> songs</span> <span class="n" id="nAll"></span></button><button type="button" class="vt sd" id="vSid" aria-pressed="false" title="Songs in siddur order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5c2.5-.8 5.5-.6 8 1.2 2.5-1.8 5.5-2 8-1.2V19c-2.5-.8-5.5-.6-8 1.2-2.5-1.8-5.5-2-8-1.2z"/><path d="M12 5.7v14.5"/></svg><span class="sl">Siddur</span></button><button type="button" class="vt pk" id="vPick" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z"/></svg>Our picks <span class="n" id="nPick"></span></button><span class="vsep" aria-hidden="true"></span><button type="button" class="share" id="shareBtn" hidden><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg><span class="st">Share</span></button><span class="mylab">My lists</span><span class="tipw"><button type="button" class="vt" id="vFav" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="x">Favorites</span><span class="y">Favorites</span> <span class="n" id="nFav">0</span></button><button type="button" class="ib" id="fInfo" aria-label="About Favorites" aria-expanded="false">i</button><span class="tip" id="fTip" role="tooltip"><b>Saved in this browser only</b>Your favorites stay on this device and this browser. Clearing your browser data (cache, cookies) erases them. To keep them, tap <i>Share list</i> and save the link.</span></span><span class="tipw"><button type="button" class="vt lr" id="vLrn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Learn <span class="n" id="nLrn">0</span></button><button type="button" class="ib" aria-label="About Learn" aria-expanded="false">i</button><span class="tip" role="tooltip"><b>Saved in this browser only</b>Songs you want to learn stay on this device and this browser. Clearing your browser data (cache, cookies) erases them. To keep them, tap <i>Share list</i> and save the link.</span></span></div>
 <div class="top">
 <input id="q" type="search" placeholder="Search: Shabbos, הנשמה, Tehillim…" aria-label="Search songs" autocomplete="off">
 <button id="ftog" type="button" aria-expanded="false" aria-controls="side">Filters</button>
-<select id="sort" aria-label="Sort"><option value="en">A to Z</option><option value="he">א–ת</option><option value="year">Earliest</option></select>
+<select id="sort" aria-label="Sort"><option value="en">A to Z</option><option value="he">א–ת</option><option value="loved">Most loved</option><option value="year">Earliest</option><option value="tag">By tag</option></select>
 </div>
 <div class="meta" id="meta" aria-live="polite"></div>
-<div class="lhead" aria-hidden="true"><span></span><span>Song</span><span class="h2">שם השיר</span><span class="h3">Occasion</span><span></span></div>
+<div class="fnote" id="fnote" hidden>Saved in this browser only. Clearing browser data erases it. Use <b>Share list</b> to keep a copy.</div>
+<div id="sidbar" hidden></div><div class="fnote" id="pnote" hidden>Songs we love most. Tap ♡ on any of them to add it to your own favorites.</div>
+<div class="fbar" id="fbar" hidden></div>
+<div class="lhead"><span class="pac"><a id="playAll" class="pa" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5v17L21 12z"/></svg><span id="paL">Play all</span></a></span><span class="h2" aria-hidden="true">שם השיר</span><span class="h3" aria-hidden="true"></span><span aria-hidden="true"></span><span class="lcnt" id="lcnt" aria-live="polite"></span></div>
 <ul id="list"></ul>
 <div class="more" id="more"></div>
 </main>
 </div>
-<div class="wrap sp" id="page"></div>
+<div id="ov" role="dialog" aria-modal="true" aria-label="Song"><div class="wrap sp" id="page"></div></div>
 
 <button class="fb-btn" id="fbBtn" type="button" aria-label="See a mistake?" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
 <div class="fb-pop" id="fbPop"><b>See a mistake?</b>A wrong link, a missing song, or a question? Let us know.<br><a href="contact.html">Contact us →</a></div>
 <script data-fb>(function(){const b=document.getElementById("fbBtn"),p=document.getElementById("fbPop");b.onclick=e=>{e.stopPropagation();const o=p.classList.toggle("open");b.setAttribute("aria-expanded",o)};document.addEventListener("click",e=>{if(!p.contains(e.target))p.classList.remove("open")})})();</script>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="sbox"><h3 id="shT">Share favorites</h3><p id="shSub"></p>
+<label for="shName">Your name (shown on the list)</label><input id="shName" placeholder="e.g. Hershel" maxlength="30" autocomplete="off">
+<div class="slink" id="shLink"></div>
+<div class="sbtns"><button type="button" class="pri" id="shCopy">Copy link</button><a id="shWa" href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+<button type="button" class="sclose" id="shClose">Close</button></div></div>
+<div class="toast" id="toast" role="status"></div>
 <footer><div class="wrap">
 <p>An unofficial, non-commercial fan library. Not affiliated with the Carlebach family, the estate or the Shlomo Carlebach Foundation. Videos link to existing uploads; nothing is hosted here.</p>
 <p>Support the legacy at the <a href="https://shlomocarlebachfoundation.org/foundation-projects/">Shlomo Carlebach Foundation</a>.</p>
@@ -268,25 +475,56 @@ function boot(){
 const W='https://en.wikipedia.org/wiki/Shlomo_Carlebach';
 const S=window.__S;
 const OCC=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Birkas Hamazon","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Geula / Moshiach","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Purim","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
+/* Tag icons (saved idea, OFF since 2026-12-15 per Hershel). To turn on: change "const ICO={}" below to "const ICO=ICO_SAVED". */
+const ICO_SAVED={"Motzaei Shabbos": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g><path d=\"M8 6.5c-1.3-1.3-1.3-2.8 0-4.4 1.3 1.6 1.3 3.1 0 4.4z M12 6.5c-1.5-1.6-1.5-3.4 0-5.2 1.5 1.8 1.5 3.6 0 5.2z M16 6.5c-1.3-1.3-1.3-2.8 0-4.4 1.3 1.6 1.3 3.1 0 4.4z\" fill=\"currentColor\"/><path d=\"M8 21c0-3 8-3 8-6s-8-3-8-6 M16 21c0-3-8-3-8-6s8-3 8-6 M12 21V9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "Yerushalayim / Eretz Yisrael": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2.5l8.2 14.2H3.8z M12 21.5L3.8 7.3h16.4z\"/></svg>", "Chasuna": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g><path d=\"M3 3.5h18v4.2c-1.5 2.4-3 2.4-4.5 0-1.5 2.4-3 2.4-4.5 0-1.5 2.4-3 2.4-4.5 0-1.5 2.4-3 2.4-4.5 0z\" fill=\"currentColor\"/><path d=\"M4.6 9v12 M19.4 9v12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>", "Rosh Chodesh": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g><path d=\"M15.5 2.5a9.5 9.5 0 1 0 6 15.2A8 8 0 0 1 15.5 2.5z\" fill=\"currentColor\"/></g></svg>", "Rosh Hashana": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><mask id=\"k7\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"><rect width=\"24\" height=\"24\" fill=\"#fff\"/><path d=\"M17.4 7.8l3.8-.6 M17.2 11.6l3.6.2 M16.2 15.6l3 1.2 M12.4 17.2l.8 2.2 M8.4 15.6l-.3 2\" stroke=\"#000\" stroke-width=\"0.7\" stroke-linecap=\"round\" fill=\"none\"/></mask><g mask=\"url(#k7)\"><path d=\"M2.6 19.6C2.4 16 4.6 14.4 7.4 14.8 10 15.2 11.6 17 14 16 16.6 14.8 17 11 16.2 4.6L22.2 3.6C22.8 11 21.2 17.6 16 19.7 12.4 21.1 10 19 7.8 18.4 5.6 17.9 4.2 19 3.8 20.6z\" fill=\"currentColor\"/></g></svg>", "Sukkos": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><mask id=\"k8\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"><rect width=\"24\" height=\"24\" fill=\"#fff\"/><path d=\"M10.7 18.4h2.6 M10.7 20.3h2.6\" stroke=\"#000\" stroke-width=\"0.8\" stroke-linecap=\"round\" fill=\"none\"/></mask><g mask=\"url(#k8)\"><path d=\"M12 .4l1.4 4.2v12h-2.8v-12z M10.5 16.2C7.4 13.8 6.6 10.6 7.2 7.4c1.5 3 2.6 5.8 3.3 8.8z M10.6 15.2c-1.6-2.4-1.8-4.6-1-6.6.5 2.2.9 4.4 1 6.6z M13.4 9.6c.8-1.9 2.4-2.6 3.8-2-.3 1.5-2 2.6-3.8 2z M13.4 12.8c.8-1.9 2.4-2.6 3.8-2-.3 1.5-2 2.6-3.8 2z M10.7 16.4h2.6v5.8h-2.6z\" fill=\"currentColor\"/></g></svg>", "Chanukah": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 4v15.5 M7.5 20.5h9\"/><path d=\"M3 4c0 5.5 4 9 9 9s9-3.5 9-9 M6.5 4c0 3.6 2.4 5.8 5.5 5.8s5.5-2.2 5.5-5.8 M9.5 4c0 1.8 1.1 2.8 2.5 2.8s2.5-1 2.5-2.8\"/></svg>", "Pesach": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><mask id=\"k9\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"><rect width=\"24\" height=\"24\" fill=\"#fff\"/><path d=\"M10.95 5.70h.1 M13.05 5.70h.1 M7.80 7.80h.1 M9.90 7.80h.1 M12.00 7.80h.1 M14.10 7.80h.1 M16.20 7.80h.1 M6.75 9.90h.1 M8.85 9.90h.1 M10.95 9.90h.1 M13.05 9.90h.1 M15.15 9.90h.1 M17.25 9.90h.1 M5.70 12.00h.1 M7.80 12.00h.1 M9.90 12.00h.1 M12.00 12.00h.1 M14.10 12.00h.1 M16.20 12.00h.1 M18.30 12.00h.1 M6.75 14.10h.1 M8.85 14.10h.1 M10.95 14.10h.1 M13.05 14.10h.1 M15.15 14.10h.1 M17.25 14.10h.1 M7.80 16.20h.1 M9.90 16.20h.1 M12.00 16.20h.1 M14.10 16.20h.1 M16.20 16.20h.1 M10.95 18.30h.1 M13.05 18.30h.1\" stroke=\"#000\" stroke-width=\"1.15\" stroke-linecap=\"round\" fill=\"none\"/></mask><g mask=\"url(#k9)\"><path d=\"M12 2.3c2.4.1 4.2.6 5.9 1.9 1.8 1.4 3.4 3.6 3.6 6.2.3 2.9-.5 5.6-2.4 7.6-1.8 1.9-4 3.4-7 3.6-3 .1-5.4-1-7.3-2.9C3 16.9 2.3 14.4 2.4 11.8c.2-2.6 1.3-4.9 3.2-6.6C7.4 3.4 9.6 2.2 12 2.3z\" fill=\"currentColor\"/></g></svg>", "Shavuos / Torah": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><mask id=\"k12\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"><rect width=\"24\" height=\"24\" fill=\"#fff\"/><path d=\"M12 4v18 M5.4 10h4 M5.4 13.2h4 M5.4 16.4h4 M14.6 10h4 M14.6 13.2h4 M14.6 16.4h4\" stroke=\"#000\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></mask><g mask=\"url(#k12)\"><path d=\"M2.8 21.5V8a4.6 4.6 0 0 1 9.2 0v13.5z M12 21.5V8a4.6 4.6 0 0 1 9.2 0v13.5z\" fill=\"currentColor\"/></g></svg>", "Tisha B'Av / Nachamu": "<svg class=\"ti\" aria-hidden=\"true\" viewBox=\"0 0 24 24\"><mask id=\"k13\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"><rect width=\"24\" height=\"24\" fill=\"#fff\"/><path d=\"M2.5 9.8h19 M2.5 15.2h19 M9 4.5v5.3 M15 4.5v5.3 M6 9.8v5.4 M12 9.8v5.4 M18 9.8v5.4 M9 15.2v5.3 M15 15.2v5.3\" stroke=\"#000\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></mask><g mask=\"url(#k13)\"><path d=\"M2.5 4.5h19v16h-19z\" fill=\"currentColor\"/></g></svg>"};
+const ICO={};
 const OCCG={"Shabbos all":["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos"]};
 const STY=["Waltz","Ballad","Disco","Hora","Upbeat","Niggun"];
 const CMP=["By Rabbi Shlomo","By others"];
-const POP=["Popular","Lesser known"];
+const POP=["Popular","Lesser known"];const CHD=["Has chords"];
 const POPN=new Set(["Esa Einai","Pischu Li","Lema'an Achai","Mimkomcha","Od Yishama","Am Yisrael Chai","Ki Va Moed","Barchi Nafshi","Vehaer Eineinu","Nachamu","Asher Bara","David Melech Yisrael","Lechu Neranena","Shalom Aleichem","Haneshama Lach","Uvau Haovdim","Hashem Oz","Mizmor LeDavid","Hinei Ma Tov","Return Again (Vehasheiv)","Return Again","Niggun Neshama","Lecha Dodi","Ki Mitzion","Hashiveinu","Moshe Ve'Aharon","Im Eshkachech","Shomer Yisrael","Yibaneh Hamikdash","Yibaneh Hamikdash (1)","Yehi Shalom","Gam Ki Elech","Krakow Niggun","Happiness Niggun","Yismechu","Ad Heina","Ve'eineinu Sirena","Ve'eineinu Sirena (1)","Uvnei Yerushalayim","Vetaher Libenu","Shema Koleinu","Va'ani Sefilasi","Ani Maamin"]);
 S.forEach(s=>{s.albs=s.albs||[]});
 const ALB=[...new Set(S.flatMap(s=>s.albs))].sort((a,b)=>a.localeCompare(b));
 const REC=["Studio","Live"];
+const CON=["At The Village Gate (1963)","Live, Let There Be Peace (1973)","New York live single (1974)","Live in Tel Aviv (1976)","Live in England (1988)","Concert for the Jews of Russia (1988)","Festival Arad (1992)"];
 const PAGE=25;
-const st={q:"",occ:new Set(),sty:new Set(),cmp:new Set(),pop:new Set(),rel:new Set(),sort:"en",open:null,shown:PAGE};
+const st={q:"",occ:new Set(),sty:new Set(),cmp:new Set(),pop:new Set(),chd:new Set(),rel:new Set(),sort:"en",open:null,shown:PAGE};
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.6 4.5c2.2 0 3.7 1.3 5.4 3.3 1.7-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.7 4.2 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const BM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>';
+const FK="shlomochai.fav";let FAV=[];try{FAV=JSON.parse(localStorage.getItem(FK)||"null")}catch(e){}
+if(!Array.isArray(FAV))FAV=[];FAV=FAV.map(String);
+const saveF=()=>{try{localStorage.setItem(FK,JSON.stringify(FAV))}catch(e){}syncLoves()};
+/* Love counts: a favorite = one love. Totals live in the sheet's Loves tab (Song # | Count), read as CSV; changes go to the Apps Script (admin/Code.gs, action "love").
+   shlomochai.loved = songs this browser has already counted, so each browser counts once per song. */
+const LOVEURL="https://script.google.com/macros/s/AKfycbwInoCu32VLRgzSiK2Dm2Ff9tq1ev-Q2N_dDpdKcp4j3Eyyovz9QlDGWkXXQW1sIbDnzw/exec";
+const LVK="shlomochai.loved";let LOVES={},LV=null,lvTouched=new Set();try{LV=JSON.parse(localStorage.getItem(LVK)||"null")}catch(e){}
+const saveLV=()=>{try{localStorage.setItem(LVK,JSON.stringify(LV))}catch(e){}};
+const LC=i=>LOVES[sid(i)]||0;const LCH=i=>`<span class="lc">${LC(i)||""}</span>`;
+function postLove(ids,d){if(!ids.length)return;ids.forEach(x=>lvTouched.add(x));
+ fetch(LOVEURL,{method:"POST",body:JSON.stringify({action:"love",ids,d})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;Object.assign(LOVES,j.counts||{});redrawLoves()})
+ .catch(()=>{/* not counted: forget so it is tried again next visit */LV=d>0?LV.filter(x=>!ids.includes(x)):LV.concat(ids);saveLV()})}
+function syncLoves(){if(!Array.isArray(LV))LV=[];const add=FAV.filter(x=>!LV.includes(x)),rem=LV.filter(x=>!FAV.includes(x));if(!add.length&&!rem.length)return;
+ for(const x of add)LOVES[x]=(LOVES[x]||0)+1;for(const x of rem)LOVES[x]=Math.max(0,(LOVES[x]||0)-1);LV=FAV.slice();saveLV();postLove(add,1);postLove(rem,-1)}
+function redrawLoves(){if(!document.body.classList.contains("songview"))draw()}
+if(LV===null)setTimeout(syncLoves,0)/* first visit: count favorites saved before love counts existed */;
+fetch("https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OMCXD2GguUkK6xUc/gviz/tq?tqx=out:csv&sheet=Loves",{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{for(const r of parseCSV(t).slice(1)){const id=(r[0]||"").trim(),n=parseInt(r[1],10)||0;if(id&&!lvTouched.has(id))LOVES[id]=n}redrawLoves()}).catch(()=>{});
+const sid=i=>String(S[i]&&S[i].id||"");const isF=i=>FAV.includes(sid(i));
+const LK="shlomochai.learn";let LRN=[];try{LRN=JSON.parse(localStorage.getItem(LK)||"null")}catch(e){}
+if(!Array.isArray(LRN))LRN=[];LRN=LRN.map(String);
+const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(LRN))}catch(e){}};
+const isL=i=>LRN.includes(sid(i));
+const LIST=v=>v==="learn"?LRN:FAV;
+st.view="all";st.shared=null;
+const PICKS=S.filter(s=>s.pk).map(s=>s.i);/* sheet column T "Our pick" = Y */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace(/['’׳״"\-.,]/g,"")
  .replace(/th/g,"s").replace(/ch|kh|h/g,"h").replace(/tz|ts|z/g,"z").replace(/w/g,"v").replace(/\Bt/g,"s").replace(/k|q/g,"c")
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
-S.forEach((s,i)=>{s.i=i;s.cmp=s.his?"By Rabbi Shlomo":"By others";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))});
-const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],pop:[POP,s=>[s.pop]],};
+const prep=(s,i)=>{s.i=i;s.cmp=s.his?"By Rabbi Shlomo":"By others";if(s.pp===undefined)s.pp=POPN.has(s.en)?1:0;s.pop=s.pp?"Popular":"Lesser known";s.chs=s.ch?"Has chords":"";const all=[s.en,s.he,s.txt,s.occ.join(" "),s.sty,s.notes,s.story,s.first,s.alb].join(" ");s.raw=all.toLowerCase();s.rw=s.raw.split(/[\s,/()\-]+/).filter(Boolean);const tw=t=>String(t??"").toLowerCase().replace(/[\u0591-\u05C7'’׳״"]/g,"").split(/[\s,/()\-]+/).filter(Boolean);s.enw=tw(s.en);s.hew=tw(s.he);const ws=t=>String(t??"").split(/[\s,/()]+/).map(sk).filter(Boolean);s.tk=ws(s.en+" "+s.he);s.mk=ws([s.txt,s.occ.join(" "),s.sty].join(" "))};S.forEach(prep);
+const groups={occ:[OCC,s=>s.occ],sty:[STY,s=>[s.sty]],cmp:[CMP,s=>[s.cmp]],pop:[POP,s=>[s.pop]],chd:[CHD,s=>[s.chs]],};
 for(const [g,[arr,get]] of Object.entries(groups)){const el=document.getElementById(g);
  const sub=g==="occ"?new Set(Object.values(OCCG).flat()):new Set();
- const one=(v,i)=>{const n=S.filter(s=>get(s).includes(v)).length;return `<label class="opt${sub.has(v)?" in":""}"><input type="checkbox" id="${g}${i}" value="${esc(v)}" ${n?"":"disabled"}>${esc(v)}<span>${n}</span></label>`};
+ const one=(v,i)=>{const n=S.filter(s=>get(s).includes(v)).length;return `<label class="opt${sub.has(v)?" in":""}"><input type="checkbox" id="${g}${i}" value="${esc(v)}" ${n?"":"disabled"}>${g==="occ"&&ICO[v]?ICO[v]:""}${g==="chd"?"🎸 ":""}${esc(v)}<span>${n}</span></label>`};
  let h="";if(g==="occ")for(const [gn,mem] of Object.entries(OCCG)){const n=S.filter(s=>s.occ.some(o=>mem.includes(o))).length;h+=`<label class="opt grp"><input type="checkbox" data-grp="${esc(gn)}" ${n?"":"disabled"}>${esc(gn)}<span>${n}</span></label>`+mem.map(v=>one(v,arr.indexOf(v))).join("")}
  el.innerHTML=h+arr.map((v,i)=>sub.has(v)?"":one(v,i)).join("");
  const sync=()=>{el.querySelectorAll("[data-grp]").forEach(c=>{const m=OCCG[c.dataset.grp].filter(v=>S.some(s=>s.occ.includes(v)));const k=m.filter(v=>st[g].has(v)).length;c.checked=k>0&&k===m.length;c.indeterminate=k>0&&k<m.length})};
@@ -303,47 +541,59 @@ const ex=(t,x)=>t.startsWith(x);
 const rankW=(tw,w,m)=>{if(!tw.length)return 9;if(w.every((x,i)=>tw[i]&&m(tw[i],x)))return 0;if(m(tw[0],w[0])&&w.every(x=>tw.some(t=>m(t,x))))return 1;if(w.every(x=>tw.some(t=>m(t,x))))return 2;return 9};
 const rankT=(tw,w)=>{const a=rankW(tw,w,ex);return a<9?a:rankW(tw,w,pw)+3};
 const rank=s=>{const w=qw();if(!w.length)return 0;const r=Math.min(rankT(s.enw,w),rankT(s.hew,w));if(r<9)return r;return (s.en+" "+s.he).toLowerCase().includes(w.join(" "))?6:7};
-const match=s=>{const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
- if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&(!st.rel.size||s.albs.some(a=>st.rel.has(a)))};
-const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
+const match=s=>{if(st.view==='fav'&&!isF(s.i))return false;if(st.view==='shared'&&!st.shared.ids.includes(s.i))return false;if(st.view==='learn'&&!isL(s.i))return false;if(st.view==='pick'&&!s.pk)return false;const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
+ if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&has(st.chd,s.chs)&&(!st.rel.size||s.albs.some(a=>st.rel.has(a)))};
+const sorters={tag:(a,b)=>a.en.localeCompare(b.en),loved:(a,b)=>LC(b.i)-LC(a.i)||a.en.localeCompare(b.en),en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
 const TG={"Yerushalayim / Eretz Yisrael":"yr","Geula / Moshiach":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Shabbos davening":"shabbos","Zmiros":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Purim":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Birkas Hamazon":"t","Tfilah":"t","Tehillim":"t"};
-const tag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
+const tag=o=>ICO[o]?`<span class="tag io" data-g="${TG[o]||""}" title="${esc(o)}" role="img" aria-label="${esc(o)}">${ICO[o]}</span>`:`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>s.yt?"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt):s.ytq;
 const facts=s=>[["Composer",s.his?"Rabbi Shlomo Carlebach":"Another composer"],["Style",s.sty],["Text",s.txt],["Composed",s.year],["First recorded",s.first],[s.albs.length>1?"Albums":"Album",s.albs.join(" · ")],["Story",s.story],["Notes",s.notes]].filter(x=>x[1]);
 const dl=s=>`<dl>${facts(s).map(([k,v])=>`<div class="f${/Story|Notes/.test(k)?" wide":""}"><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}${s.src?`<div class="f"><dt>Source</dt><dd><a href="${esc(s.src)}">Wikipedia</a></dd></div>`:""}</dl>`;
 const recs=s=>{const m=s.more||[];if(!m.length)return"";const all=[[s.yt,"Main"],...m];return `<div class="recs" role="group" aria-label="Recordings"><span>Recordings</span>${all.map(([id,l],k)=>`<button type="button" class="rb${k?"":" on"}" data-yt="${esc(id)}" data-i="${s.i}">${k+1}${l?` · ${esc(l)}`:""}</button>`).join("")}</div>`};
 document.addEventListener("click",e=>{const b=e.target.closest(".rb");if(!b)return;const box=b.closest(".det,.spg");const s=S[+b.dataset.i];const pl=box.querySelector(".player,.vid");if(pl)pl.outerHTML=player({...s,yt:b.dataset.yt});box.querySelectorAll(".rb").forEach(x=>x.classList.toggle("on",x===b));const y=box.querySelector(".yt");if(y)y.href="https://www.youtube.com/watch?v="+encodeURIComponent(b.dataset.yt)});
+const OCI={yt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M19 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></svg>',ch:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',sh:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>',fl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sh]");if(!b)return;e.stopPropagation();const s=S[+b.dataset.sh],u=location.origin+location.pathname+"#song-"+s.i;if(navigator.share){navigator.share({title:s.en+" | Shlomo Chai",url:u}).catch(()=>{});return}(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("Link copied"),()=>toast(u))});
+const chd=s=>s.ch?`<a class="yt chd" href="${esc(s.ch)}" target="_blank" rel="noopener nofollow" title="Chords on an outside site (not ours)">🎸 Chords ↗</a>`:"";
 const player=s=>s.yt?`<div class="player vid" data-id="${esc(s.yt)}" style="background-image:url(https://i.ytimg.com/vi/${esc(s.yt)}/hqdefault.jpg)"><button type="button" aria-label="Play ${esc(s.en)}"><i></i></button></div>`:`<a class="player" href="${esc(s.ytq)}" target="_blank" rel="noopener"><div><i></i>No official video linked yet.<br>Search for it on YouTube.</div></a>`;
-function row(s){const open=st.open===s.i;
- return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
- <div class="det">${dl(s)}<div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a><a class="full" href="#song-${s.i}">Full song page →</a></div></div></li>`}
-function draw(){const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Show "+r.length+" songs"}
- const act=["occ","sty","cmp","pop","rel"].flatMap(g=>[...st[g]]);
+function row(s,vt=""){const open=st.open===s.i;
+ return `<li class="song${open?" open":""}" data-i="${s.i}"><button type="button" class="heart${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}" aria-label="${isF(s.i)?"Remove from":"Add to"} favorites: ${esc(s.en)}">${HEART}${LCH(s.i)}</button><button type="button" aria-expanded="${open}"><span class="play" aria-hidden="true"></span><span class="en">${esc(s.en)}${s.pp?'<span class="star" title="Popular">★</span>':""}${vt}${s.ch?'<span class="chi" title="Has chords" aria-label="Has chords">🎸</span>':""}</span><span class="he" lang="he">${esc(s.he)}</span><span class="tags">${s.occ.map(tag).join("")}${s.his?"":'<span class="tag not">Other composer</span>'}${s.con?'<span class="tag">Live</span>':""}</span><span class="arrow" aria-hidden="true">▼</span></button>
+ <div class="det oc"><div class="ocv">${player(s)}${recs(s)}${s.story?`<p class="ocs">${esc(s.story)}</p>`:""}<a class="full" href="#song-${s.i}">Full song page ${OCI.fl}</a></div><div class="oci">${dl({...s,story:""})}<div class="oca"><a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">${OCI.yt}<span><span class="lg">Open in </span>YouTube</span></a>${s.ch?`<a class="yt chd" href="${esc(s.ch)}" target="_blank" rel="noopener nofollow" title="Chords on an outside site (not ours)"><span class="gtr" aria-hidden="true">🎸</span>Chords</a>`:""}<button type="button" class="lbtn${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}<span><span class="lg">${isL(s.i)?"In ":"Add to "}</span>Learn</span></button><button type="button" class="osh" data-sh="${s.i}">${OCI.sh}Share</button><button type="button" class="ebtn" data-e="${s.i}">✎ Edit</button></div></div></div></li>`}
+function draw(){document.body.classList.toggle("sidv",st.view==="siddur");if(st.view==="siddur"){ui();drawSid();return}$("sidbar").hidden=true;const r=S.filter(match).sort(sorters[st.sort]);if(qw().length){const rk=new Map(r.map(x=>[x,rank(x)]));r.sort((a,b)=>rk.get(a)-rk.get(b))}{const fd=document.getElementById("fdone");if(fd)fd.textContent="Apply ("+r.length+")"}
+ {/* Play all: YouTube plays up to 50 videos as one list, in the order shown */const y=r.map(s=>s.yt).filter(Boolean),pa=$("playAll"),t=y.length>50?"Play the first 50, in this order":"Play all "+y.length+", in this order";pa.hidden=!y.length;$("lcnt").textContent=r.length===S.length?S.length+" songs":r.length+" of "+S.length;$("paL").textContent=y.length>50?"Play first 50":"Play all "+y.length;pa.href="https://www.youtube.com/watch_videos?video_ids="+y.slice(0,50).join(",");pa.setAttribute("aria-label",t)}
+ const act=["occ","sty","cmp","pop","chd","rel"].flatMap(g=>[...st[g]]);
  meta.innerHTML=act.map(v=>`<button type="button" class="pill" data-v="${esc(v)}">${esc(v)} ✕</button>`).join("");
- const vis=r.slice(0,st.shown);
- list.innerHTML=vis.length?vis.map(row).join(""):`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`;
- more.innerHTML=r.length>vis.length?`<span>Showing <b>${vis.length}</b> of ${r.length} songs${r.length<S.length?` (${S.length} total)`:""}</span><button type="button" class="btn" id="mbtn">Show ${Math.min(PAGE,r.length-vis.length)} more</button>`:(r.length?`<span><b>${r.length}</b> of ${S.length} songs</span>`:"")}
+ /* By tag: songs grouped under tag headings (filter order); a song with several tags shows under each */
+ let it=r.map(s=>({s}));
+ if(st.sort==="tag"&&!qw().length){const sel=st.occ.size?OCC.filter(o=>st.occ.has(o)):OCC;it=[];for(const o of sel){const g=r.filter(s=>s.occ.includes(o));if(g.length)it.push({h:o,n:g.length},...g.map(s=>({s})))}const nt=r.filter(s=>!s.occ.length);if(nt.length&&!st.occ.size)it.push({h:"Other",n:nt.length},...nt.map(s=>({s})))}
+ const tn=it.filter(x=>x.s).length;let vn=0;const vis=it.filter(x=>x.s?vn++<st.shown:vn<st.shown);vn=Math.min(vn,st.shown);
+ ui();list.innerHTML=vis.length?vis.map(x=>x.s?row(x.s):`<li class="tgh">${ICO[x.h]||""}<span>${esc(x.h)}</span><small>${x.n}</small></li>`).join(""):(st.view==='learn'&&!LRN.length?`<li class="fempty">${BM}<b>Nothing to learn yet.</b><br>Open any song and tap <b>Add to Learn</b>.</li>`:st.view==='fav'&&!FAV.length?`<li class="fempty">${HEART}<b>No favorites yet.</b><br>Tap the heart on any song to save it here.</li>`:`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`);
+ more.innerHTML=tn>vn?`<span>Showing <b>${vn}</b> of ${tn} songs${r.length<S.length?` (${S.length} total)`:""}</span><button type="button" class="btn" id="mbtn">Show ${Math.min(PAGE,tn-vn)} more</button>`:(r.length?`<span><b>${r.length}</b> of ${S.length} songs</span>`:"")}
 function songPage(i){const s=S[i];if(!s){document.body.classList.remove("songview");return}
  const rel=S.filter(x=>x!==s&&x.occ.some(o=>s.occ.includes(o))).slice(0,5);
- page.innerHTML=`<div class="crumb"><a href="#songs">← All songs</a></div>
- <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div></div>
- <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>
+ page.innerHTML=`<button type="button" class="spx" aria-label="Close">✕</button><div class="crumb"><a href="#songs">← All songs</a></div>
+ <div class="sph"><div><h1>${esc(s.en)}</h1><div class="tags" style="margin-top:8px">${s.occ.map(tag).join("")}<span class="tag">${esc(s.sty)}</span></div></div><div class="he" lang="he">${esc(s.he)}</div><button type="button" class="hbig${isF(s.i)?" on":""}" data-h="${s.i}" aria-pressed="${isF(s.i)}">${HEART}${isF(s.i)?"Loved · in favorites":"Love it"}${LC(s.i)?` <span class="lc">♥ ${LC(s.i)}</span>`:""}</button> <button type="button" class="hbig bm${isL(s.i)?" on":""}" data-l="${s.i}" aria-pressed="${isL(s.i)}">${BM}${isL(s.i)?"In my Learn list":"Add to Learn"}</button> <button type="button" class="ebtn" data-e="${s.i}">✎ Edit song</button></div>
+ <div class="spg"><div>${player(s)}${recs(s)}<a class="yt" href="${yurl(s)}" target="_blank" rel="noopener">Open in YouTube ↗</a>${chd(s)}
  <div class="box" style="margin-top:16px"><h2>Other versions</h2><p class="later">Coming soon.</p></div>
  <div class="box"><h2>Words</h2><p class="later">Coming soon. Source: ${esc(s.txt)}.</p></div></div>
  <div><div class="box"><h2>About this song</h2>${dl(s)}</div>
  <div class="box rel"><h2>More for ${esc(s.occ[0])}</h2>${rel.map(x=>`<a href="#song-${x.i}">${esc(x.en)}<span lang="he">${esc(x.he)}</span></a>`).join("")||'<p class="later">None yet.</p>'}</div>
  </div></div>`;
- document.body.classList.add("songview");window.scrollTo(0,0)}
+ document.body.classList.add("songview");document.getElementById("ov").scrollTop=0}
 function route(){const m=location.hash.match(/^#song-(\d+)$/);m?songPage(+m[1]):document.body.classList.remove("songview")}
 window.addEventListener("hashchange",route);
+document.getElementById("ov").addEventListener("click",e=>{if(e.target.id==="ov"||e.target.closest(".spx")){location.hash="#songs"}});addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("songview"))location.hash="#songs"});
 more.addEventListener("click",e=>{if(e.target.id==="mbtn"){st.shown+=PAGE;draw()}});
-const uncheck=v=>{for(const g of ["occ","sty","cmp","pop","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
+const uncheck=v=>{for(const g of ["occ","sty","cmp","pop","chd","rel"])st[g].delete(v);document.querySelectorAll("aside input").forEach(i=>{if(i.value===v)i.checked=false})};
 meta.addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;uncheck(b.dataset.v);draw()});
-list.addEventListener("click",e=>{const b=e.target.closest(".song>button");if(!b)return;const i=+b.parentElement.dataset.i;st.open=st.open===i?null:i;draw()});
+list.addEventListener("click",e=>{const t=e.target.closest(".vtg");if(!t)return;e.stopPropagation();e.preventDefault();const k=t.closest("li.spot").dataset.vk;st.vo.has(k)?st.vo.delete(k):st.vo.add(k);draw()},true);
+list.addEventListener("click",e=>{const b=e.target.closest(".song>button");if(!b)return;const i=+b.parentElement.dataset.i,pl=e.target.closest(".play");
+ /* the round ▶ really plays: open the row (if closed) and start its video */
+ if(pl){if(st.open!==i){st.open=i;draw()}const v=list.querySelector(`.song[data-i="${i}"] .vid`);if(v&&!v.querySelector("iframe"))v.click();if(v)v.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+ st.open=st.open===i?null:i;draw()});
 document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;st.shown=PAGE;draw()});
 document.getElementById("sort").addEventListener("change",e=>{st.sort=e.target.value;draw()});
-document.getElementById("clear").addEventListener("click",()=>{["occ","sty","cmp","pop","rel"].forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);st.shown=PAGE;draw()});
+document.getElementById("clear").addEventListener("click",()=>{["occ","sty","cmp","pop","chd","rel"].forEach(g=>st[g].clear());document.querySelectorAll("aside input").forEach(i=>i.checked=false);st.shown=PAGE;draw()});
 const side=document.getElementById("side"),ft=document.getElementById("ftog");
 const setF=o=>{side.classList.toggle("show",o);document.querySelector(".top").classList.toggle("fopen",o);ft.setAttribute("aria-expanded",o);if(o){const r=ft.getBoundingClientRect(),m=document.querySelector("main").getBoundingClientRect();side.style.setProperty("--fx",(m.right-r.right+r.width/2-7)+"px")}else ft.focus()};
 ft.addEventListener("click",()=>setF(!side.classList.contains("show")));
@@ -351,12 +601,123 @@ document.getElementById("fclose").addEventListener("click",()=>setF(false));
 document.getElementById("fdone").addEventListener("click",()=>{setF(false);document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"})});
 const placeF=()=>{const t=document.querySelector(".top"),lc=document.querySelector(".lcol");if(innerWidth<=820){if(side.previousElementSibling!==t)t.after(side)}else if(side.parentElement!==lc){lc.append(side);setF(false)}};placeF();addEventListener("resize",placeF);
 document.addEventListener("click",e=>{const v=e.target.closest(".vid");if(!v||v.querySelector("iframe"))return;v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`});
+
+const $=id=>document.getElementById(id),fbar=$("fbar");
+function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("vAll").setAttribute("aria-pressed",st.view==="all");$("vFav").setAttribute("aria-pressed",st.view==="fav");$("vPick").setAttribute("aria-pressed",st.view==="pick");$("vSid").setAttribute("aria-pressed",st.view==="siddur");$("nPick").textContent=S.filter(s=>s.pk).length;$("fnote").hidden=!["fav","learn"].includes(st.view);$("pnote").hidden=st.view!=="pick";$("nLrn").textContent=LRN.length;$("vLrn").setAttribute("aria-pressed",st.view==="learn");$("shareBtn").hidden=!["fav","learn"].includes(st.view);$("shareBtn").disabled=!LIST(st.view).length;$("shareBtn").title=FAV.length?"":"Save a song first";
+ if(st.view==="shared"){const sh=st.shared,n=sh.ids.filter(i=>S[i]).length,isIn=sh.kind==="learn"?isL:isF,mine=sh.ids.filter(isIn).length;
+  fbar.hidden=false;fbar.innerHTML=`<div><b>${sh.by?esc(sh.by)+"'s "+(sh.kind==="learn"?"songs to learn":"favorites"):"A shared list"}</b> · ${n} songs</div><div class="sp"><button type="button" class="pri" id="saveAll"${mine===n?" disabled":""}>${mine===n?"All saved ✓":(sh.kind==="learn"?"Save to my Learn":"Save to favorites")}</button><button type="button" id="exitSh">See all songs</button></div>`}
+ else fbar.hidden=true}
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)};
+const setView=v=>{st.view=v;st.shown=PAGE;st.open=null;draw()};
+$("vAll").onclick=()=>setView("all");$("vFav").onclick=()=>setView("fav");$("vPick").onclick=()=>setView("pick");$("vLrn").onclick=()=>setView("learn");
+const closeTips=()=>document.querySelectorAll(".ib").forEach(b=>{b.nextElementSibling.classList.remove("open");b.setAttribute("aria-expanded",false)});
+document.querySelectorAll(".ib").forEach(b=>b.onclick=e=>{e.stopPropagation();const t=b.nextElementSibling,o=!t.classList.contains("open");closeTips();t.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});document.addEventListener("click",closeTips);
+document.addEventListener("click",e=>{const h=e.target.closest("[data-h]");if(!h)return;e.stopPropagation();const i=+h.dataset.h;
+ if(!sid(i))return;if(isF(i))FAV=FAV.filter(x=>x!==sid(i));else FAV.push(sid(i));saveF();toast(isF(i)?"Loved · saved to Favorites":"Removed from Favorites");
+ if(document.body.classList.contains("songview"))songPage(i);else{draw();const n=list.querySelector(`[data-h="${i}"]`);if(n&&isF(i)){n.classList.add("pop");setTimeout(()=>n.classList.remove("pop"),180)}}},true);
+document.addEventListener("click",e=>{const h=e.target.closest("[data-l]");if(!h)return;e.stopPropagation();const i=+h.dataset.l;
+ if(!sid(i))return;if(isL(i))LRN=LRN.filter(x=>x!==sid(i));else LRN.push(sid(i));saveL();toast(isL(i)?"Added to Learn":"Removed from Learn");
+ if(document.body.classList.contains("songview"))songPage(i);else draw()},true);
+fbar.addEventListener("click",e=>{if(e.target.id==="saveAll"){const L=st.shared.kind==="learn";const add=st.shared.ids.filter(i=>S[i]&&!(L?isL:isF)(i));(L?LRN:FAV).push(...add.map(sid));L?saveL():saveF();toast(add.length+" songs added to "+(L?"Learn":"Favorites"));draw()}
+ if(e.target.id==="exitSh"){st.shared=null;setView("all")}});
+/* share link: ?fav=<sheet #s joined by dots>&by=<name> */
+const link=()=>{const by=$("shName").value.trim();return "https://shlomochai.com/?"+(st.view==="learn"?"learn=":"fav=")+LIST(st.view).join(".")+(by?"&by="+encodeURIComponent(by):"")};
+const upd=()=>{const l=link(),by=$("shName").value.trim();$("shLink").textContent=l;$("shWa").href="https://wa.me/?text="+encodeURIComponent((by?by+"'s":"My")+(st.view==="learn"?" Carlebach songs to learn: ":" favorite Carlebach songs: ")+l)};
+$("shareBtn").onclick=()=>{$("shT").textContent=st.view==="learn"?"Share my Learn list":"Share favorites";$("shSub").textContent=LIST(st.view).length+" songs. Anyone with the link sees your list and can save it.";try{$("shName").value=localStorage.getItem(FK+".by")||""}catch(e){}upd();$("sheet").classList.add("open");$("shName").focus()};
+$("shName").oninput=()=>{upd();try{localStorage.setItem(FK+".by",$("shName").value.trim())}catch(e){}};
+$("shCopy").onclick=async()=>{try{await navigator.clipboard.writeText(link());toast("Link copied")}catch(e){toast("Copy the link above")}};
+const closeSh=()=>$("sheet").classList.remove("open");$("shClose").onclick=closeSh;$("sheet").onclick=e=>{if(e.target.id==="sheet")closeSh()};addEventListener("keydown",e=>{if(e.key==="Escape")closeSh()});
+const openShared=(ids,by,kind)=>{st.shared={ids,by,kind};st.view="shared";st.shown=PAGE;st.open=null;draw();$("list").scrollIntoView({behavior:"smooth",block:"start"})};
+{const p=new URLSearchParams(location.search);const k=p.get("learn")?"learn":"fav";if(p.get(k)){openShared(p.get(k).split(".").map(x=>S.findIndex(s=>String(s.id)===x)).filter(n=>n>=0),p.get("by")||"",k)}}
+
+/* Admin editing (only for a browser signed in at /admin; see admin.js). Add a line to FIELDS to make another sheet column editable; h = the column header in the sheet. */
+window.__adm={tab:"Songs",noun:"song",S,hint:"A song shows on the site only when it has a YouTube link and Status is Verified.",
+ fields:[{g:"Names"},{h:"English",l:"English name",half:1},{h:"Hebrew",l:"Hebrew name",half:1,dir:"rtl"},{h:"Text source"},
+ {g:"Tags"},{h:"Occasion",l:"Occasions",t:"tags"},{h:"Style",t:"sel",half:1},{h:"Composer",t:"sel",half:1},{h:"Popular",l:"★ Popular",t:"sw"},{h:"Our pick",t:"sw"},
+ {g:"Video"},{h:"YouTube",l:"YouTube link"},{h:"Status",l:"Link status",t:"sel"},
+ {g:"About"},{h:"Year composed",half:1},{h:"First recorded",half:1},{h:"Story",t:"area"},{h:"Notes",t:"area"},{h:"Fact source",l:"Fact source link"},{h:"Chords link",l:"Chords link (outside site)"}],
+ rebuild:(H,row)=>mapRows([H,row])[0]||null,
+ update:(i,o)=>{if(i==null){if(!o)return;S.push(o);prep(o,S.length-1);location.hash="#song-"+o.i;return}
+  if(!o){S.splice(i,1);S.forEach(prep);st.open=null;if(document.body.classList.contains("songview"))location.hash="#songs";draw();return}
+  for(const k of Object.keys(S[i]))delete S[i][k];Object.assign(S[i],o);prep(S[i],i);
+  if(document.body.classList.contains("songview"))songPage(i);else{st.open=i;draw()};document.querySelector("#list .song.open")?.scrollIntoView({block:"center"})}};
+
+/* SIDDUR VIEW. Data = sheet tab "Siddur": one row per song placement: Tag | Section | Song #. Row order = order.
+   Tags (Occasion) still only filter; tabs here are the same tags, sections sit under them. */
+let SID={};const SOON0=["Yom Tov","Yamim Noraim"];
+const byId=new Map(S.map(s=>[String(s.id),s]));
+let TAGS=[];st.vo=new Set();st.sid="";st.ed=false;st.sidOk=false;
+const base=s=>s.en.replace(/\s*\((\d+|[A-C]|Hartman|Modzitz.*|Bobov|Folk|Shlomo|Vizhnitz)\)\s*$/,"").trim();
+const ytList=ids=>"https://www.youtube.com/watch_videos?video_ids="+ids.slice(0,50).join(",");
+const spots=ids=>{const out=[];for(const id of ids){const s=byId.get(String(id));if(!s)continue;const l=out[out.length-1];if(l&&base(l[0])===base(s))l.push(s);else out.push([s])}return out};
+function drawSid(){if(!st.sidOk){$("sidbar").hidden=false;$("sidbar").innerHTML=`<p class="sidnote">Loading the Siddur order…</p>`;list.innerHTML="";more.innerHTML="";return}const secs=SID[st.sid]||[];let shown=0,total=0,html="",no=0;const jump=[];
+ if(st.ed){drawEd(secs);return}
+ secs.forEach(([name,ids],k)=>{const ptr=ids.find(x=>/^tab:/.test(x));if(ptr){const t=ptr.slice(4);jump.push([k,name]);html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3></li><li class="ptr"><button type="button" class="ptrb" data-go="${esc(t)}">See the ${esc(t)} tab →</button></li>`;return}const rows=[];spots(ids).forEach(sp=>{no++;total++;const vis=sp.filter(match);if(!vis.length)return;shown++;rows.push([no,vis])});
+  if(!rows.length)return;jump.push([k,name]);
+  html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3><span class="c">${rows.length} song${rows.length>1?"s":""}</span><a class="pl" href="${ytList(rows.map(r=>r[1][0].yt))}" target="_blank" rel="noopener" title="Plays the first version of each song, in order, on YouTube"><i></i>Play section</a></li>`;
+  html+=rows.map(([n,vis])=>{if(vis.length<2)return`<li class="spot"><span class="no">${n}</span><ul>${row(vis[0])}</ul></li>`;const k=String(vis[0].i),o=st.vo.has(k)||vis.slice(1).some(s=>st.open===s.i);return`<li class="spot multi${o?" vo":""}" data-vk="${k}"><span class="no">${n}</span><ul>${row(vis[0],`<span class="vtg" role="button" aria-expanded="${o}" title="${o?"Hide":"Show"} the other versions">${vis.length} versions</span>`)}${vis.slice(1).map(s=>row(s)).join("")}</ul></li>`}).join("")});
+ bar(jump,shown<total?`Showing ${shown} of ${total} songs (search or filters on).`:`In the order you sing them. Versions of the same words are grouped.`);
+ list.innerHTML=html||`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`;more.innerHTML=""}
+function bar(jump,note){$("sidbar").hidden=false;
+ $("sidbar").innerHTML=`<div class="otabs" role="tablist">${TAGS.map((o,i)=>`<button type="button" class="otab" role="tab" data-o="${esc(o)}" aria-selected="${o===st.sid}">${st.ed?`<span class="mv" data-tm="${i},-1" title="Move left">‹</span>`:""}${esc(o)}${st.ed?`<span class="mv" data-tm="${i},1" title="Move right">›</span>`:""}</button>`).join("")}${st.ed?`<select class="addtag" aria-label="Add a tag"><option value="">+ Tag</option>${OCC.filter(o=>!TAGS.includes(o)).map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:SOON0.filter(o=>!TAGS.includes(o)).map(o=>`<button type="button" class="otab" disabled>${esc(o)}<small>soon</small></button>`).join("")}${document.body.classList.contains("admin")?`<button type="button" class="edbtn${st.ed?" on":""}" id="sidEd">${st.ed?"Done":"✎ Edit order"}</button>`:""}</div>
+ ${jump?`<nav class="jump" aria-label="Sections">${jump.map(([k,n])=>`<a href="#sec-${k}" data-j="${k}">${esc(n)}</a>`).join("")}</nav>`:""}<p class="sidnote">${note}</p>`}
+/* ADMIN editor (real site: only when signed in as admin; saves to the Siddur tab) */
+const H='<span class="hd" aria-hidden="true">⋮⋮</span>';
+function drawEd(secs){bar(null,`<b>Admin.</b> Drag songs (or use ↑ ↓) to reorder or move between sections. Tabs: ‹ › to reorder tags. Changes save to the sheet's Siddur tab.`);
+ list.innerHTML=secs.map(([name,ids],k)=>`<li class="esec" data-k="${k}"><div class="eh"><span class="mv" data-sm="${k},-1" title="Section up">↑</span><span class="mv" data-sm="${k},1" title="Section down">↓</span><input class="sname" data-k="${k}" value="${esc(name)}" aria-label="Section name"><span class="c">${ids.length}</span><button type="button" class="x" data-sx="${k}" title="Delete section">✕</button></div>
+ <ol class="elist" data-k="${k}">${ids.map((id,j)=>{const s=byId.get(String(id));return `<li class="eit" draggable="true" data-k="${k}" data-j="${j}">${H}<span class="en">${s?esc(s.en):"#"+id+" (no link yet, hidden on site)"}</span><span class="he" lang="he">${s?esc(s.he):""}</span><span class="mv" data-im="${k},${j},-1">↑</span><span class="mv" data-im="${k},${j},1">↓</span><button type="button" class="x" data-ix="${k},${j}" title="Remove">✕</button></li>`}).join("")}</ol>
+ <div class="eadd"><input list="sidAll" placeholder="+ Add song to ${esc(name)}…" data-add="${k}"></div></li>`).join("")+`<li class="esec"><button type="button" class="btn" id="addSec">+ Add section to ${esc(st.sid)}</button> <button type="button" class="btn pri" id="sidSave">Save to sheet</button></li><datalist id="sidAll">${S.map(s=>`<option value="${esc(s.en)} · ${esc(s.he)} · #${esc(s.id)}">`).join("")}</datalist>`;
+ more.innerHTML=""}
+const secs=()=>SID[st.sid];
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+$("sidbar").addEventListener("click",e=>{if(e.target.id==="sidEd"){st.ed=!st.ed&&document.body.classList.contains("admin");draw();return}
+ const tm=e.target.closest("[data-tm]");if(tm){e.stopPropagation();const [i,d]=tm.dataset.tm.split(",").map(Number);mv(TAGS,i,d);draw();return}
+ const t=e.target.closest(".otab[data-o]");if(t){st.sid=t.dataset.o;st.open=null;draw();return}
+ const j=e.target.closest("[data-j]");if(j){e.preventDefault();document.getElementById("sec-"+j.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})}});
+$("sidbar").addEventListener("change",e=>{if(e.target.classList.contains("addtag")&&e.target.value){const o=e.target.value;TAGS.push(o);SID[o]=[["New section",[]]];st.sid=o;draw()}});
+list.addEventListener("click",e=>{const g=e.target.closest(".ptrb");if(g&&st.view==="siddur"){st.sid=g.dataset.go;st.open=null;draw();$("sidbar").scrollIntoView({behavior:"smooth",block:"start"});return}});
+list.addEventListener("click",e=>{if(!st.ed||st.view!=="siddur")return;const d=e.target.dataset;
+ if(d.sm){const [k,x]=d.sm.split(",").map(Number);mv(secs(),k,x)}
+ else if(d.sx){if(secs()[+d.sx][1].length&&!confirmDel(+d.sx))return;secs().splice(+d.sx,1)}
+ else if(d.im){const [k,j,x]=d.im.split(",").map(Number);mv(secs()[k][1],j,x)}
+ else if(d.ix){const [k,j]=d.ix.split(",").map(Number);secs()[k][1].splice(j,1)}
+ else if(e.target.id==="addSec"){secs().push(["New section",[]])}
+ else if(e.target.id==="sidSave"){saveSid(e.target);return}
+ else return;draw()});
+const confirmDel=k=>{toast("Move or remove its songs first");return false};
+list.addEventListener("change",e=>{if(!st.ed)return;if(e.target.classList.contains("sname")){secs()[+e.target.dataset.k][0]=e.target.value.trim()||"Section";draw()}
+ if(e.target.dataset.add!==undefined){const m=e.target.value.match(/#(\d+)$/);if(m){secs()[+e.target.dataset.add][1].push(m[1]);draw()}}});
+let drag=null;
+list.addEventListener("dragstart",e=>{const it=e.target.closest(".eit");if(!it)return;drag=[+it.dataset.k,+it.dataset.j];it.classList.add("dg");e.dataTransfer.effectAllowed="move"});
+list.addEventListener("dragover",e=>{if(!drag)return;const t=e.target.closest(".eit,.elist");if(!t)return;e.preventDefault();list.querySelectorAll(".ov").forEach(x=>x.classList.remove("ov"));t.classList.add("ov")});
+list.addEventListener("drop",e=>{if(!drag)return;e.preventDefault();const t=e.target.closest(".eit,.elist");if(!t)return;const [k,j]=drag,id=secs()[k][1].splice(j,1)[0];
+ let tk=+t.dataset.k,tj=t.classList.contains("eit")?+t.dataset.j:secs()[tk][1].length;if(tk===k&&t.classList.contains("eit")&&j<tj)tj--;secs()[tk][1].splice(tj,0,id);drag=null;draw()});
+list.addEventListener("dragend",()=>{drag=null;list.querySelectorAll(".ov,.dg").forEach(x=>x.classList.remove("ov","dg"))});
+
+/* load the Siddur tab (Tag | Section | Song #), row order = order */
+fetch(SIDCSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const R=parseCSV(t).slice(1);SID={};TAGS=[];
+ for(const r of R){const tg=(r[0]||"").trim(),sc=(r[1]||"").trim(),id=(r[2]||"").trim();if(!tg||!sc||!id)continue;if(!SID[tg]){SID[tg]=[];TAGS.push(tg)}let x=SID[tg].find(z=>z[0]===sc);if(!x){x=[sc,[]];SID[tg].push(x)}x[1].push(id)}
+ st.sid=TAGS[0]||"";st.sidOk=true;if(st.view==="siddur")draw()}).catch(()=>{st.sidOk=true;if(st.view==="siddur")draw()});
+async function saveSid(b){const C=window.SC_ADMIN||{};let ses;try{ses=JSON.parse(localStorage.getItem("shlomochai.admin")).session}catch(e){}
+ if(!C.scriptUrl||!ses){toast("Sign in at /admin first");return}
+ const rows=[];for(const t of TAGS)for(const [sc,ids] of (SID[t]||[]))for(const id of ids)rows.push([t,sc,String(id)]);
+ b.disabled=true;b.textContent="Saving…";
+ try{const r=await fetch(C.scriptUrl,{method:"POST",body:JSON.stringify({action:"replaceAll",tab:"Siddur",session:ses,rows})});const j=await r.json();
+  if(!j.ok){if(j.error==="SIGNED_OUT"){location.href="admin.html";return}throw new Error(j.error||"error")}toast("Saved "+rows.length+" rows to the sheet")}
+ catch(e){toast("Not saved: "+e.message)}b.disabled=false;b.textContent="Save to sheet"}
+/* Siddur is for admins only for now: others see the greyed-out chip */
+const sidOn=()=>{if(!document.body.classList.contains("admin")&&st.ed){st.ed=false;if(st.view==="siddur")draw()}};
+new MutationObserver(sidOn).observe(document.body,{attributes:true,attributeFilter:["class"]});sidOn();
+$("vSid").onclick=()=>setView("siddur");
+
 draw();route();
+if(localStorage.getItem("shlomochai.admin")){for(const f of ["admin-config.js","admin.js"]){const e=document.createElement("script");e.src=f;e.async=false;document.body.append(e)}}
 function setHH(){const t=document.querySelector(".top"),side=document.getElementById("sbox"),m=document.querySelector("main");if(innerWidth>820){if(t.parentElement!==side)side.prepend(t)}else if(t.parentElement!==m)m.prepend(t);const d=document.documentElement.style;d.setProperty("--hh",document.querySelector("header").offsetHeight+"px");d.setProperty("--sb",document.getElementById("sbox").offsetHeight+"px");d.setProperty("--th",(t.parentElement===side?0:t.offsetHeight-8)+"px")}setHH();addEventListener("resize",setHH);
 }
 }
 
 const CSV="https://docs.google.com/spreadsheets/d/1KPHr7P9d_sNimkh2f0f626SUUS2OMCXD2GguUkK6xUc/gviz/tq?tqx=out:csv&sheet=Songs";
+const SIDCSV=CSV.replace("sheet=Songs","sheet=Siddur");
 function parseCSV(t){const R=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=""}else if(c=='\n'){row.push(f);R.push(row);row=[];f=""}else if(c!='\r')f+=c}if(f||row.length){row.push(f);R.push(row)}return R}
 function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||"").trim();if(!g(1))continue;
  const s={en:g(1),he:g(2),txt:g(3),occ:g(4).split(",").map(x=>x.trim()).filter(Boolean),sty:g(5),his:g(6)=="Not his"?0:1};
@@ -364,7 +725,7 @@ function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||""
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}
- const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(g(22))s.albs=g(22).split(",").map(x=>x.trim()).filter(Boolean);if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;
+ const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(g(22))s.albs=g(22).split(",").map(x=>x.trim()).filter(Boolean);if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;s.id=g(0);if(/^(y|yes)$/i.test(g(19)))s.pk=1;const ci=R[0].findIndex(h=>/^chords/i.test((h||"").trim()));if(ci>=0&&/^https:\/\//.test(g(ci)))s.ch=g(ci);
  out.push(s)}return out}
 let booted=false;function go(d){if(booted)return;booted=true;window.__S=d;boot()}
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));go(d.length>=10?d:window.SONGS)}).catch(()=>go(window.SONGS));

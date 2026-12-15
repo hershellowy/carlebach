@@ -302,6 +302,7 @@ main>aside#side.show{display:block;position:relative;top:auto!important;margin:0
 }
 .ebtn{display:none}
 .mylab{display:none}.views .vsep{margin-inline-start:auto}.views .share{margin-inline:0 2px}.views .vt{white-space:nowrap}#vFav .x{display:none}#vFav .y{display:inline}#vFav,#vLrn,.views .share{padding:4px 10px;gap:4px;font-size:13px;min-height:32px}#vFav svg,#vLrn svg,.views .share svg{width:13px;height:13px}@media(max-width:600px){.views{flex-wrap:nowrap!important;gap:3px}#nLrn{display:none}#vFav .y{display:none!important}#vFav{padding:4px 13px 4px 10px}.vt.sd svg{display:none}.views .vt{padding:5px 9px;gap:4px;font-size:13px;min-height:34px}.views .vt svg{width:13px;height:13px}.views .vt .n{font-size:12px}.vt.sd small{display:none}.views .vsep{margin-inline:auto 1px}.views .share .st{display:none}.views .share{padding:4px 8px}}@media(max-width:380px){.views .vt{padding:5px 7px}.views .vt svg{display:none}.vt.sd svg,.vt.pk svg,#vFav svg{display:inline}}
+@media(max-width:420px){.logo{gap:6px}.logo svg{width:28px;height:28px}nav{margin-inline-start:6px}}@media(max-width:400px){nav a{padding:4px 2px;font-size:11px}.lh{font-size:13px}}@media(max-width:345px){.lh{display:none}.logo svg{display:none}nav a{font-size:10.5px}}
 </style>
 <style>
 .st-sub:empty{display:none}.len:empty{visibility:hidden}aside details.none{display:none}
@@ -475,7 +476,7 @@ document.getElementById("fclose").addEventListener("click",()=>setF(false));
 document.getElementById("fdone").addEventListener("click",()=>{setF(false);document.getElementById("list").scrollIntoView({behavior:"smooth",block:"start"})});
 
 const $=id=>document.getElementById(id),fbar=$("fbar");const NP=S.filter(s=>s.pick).length;
-if(!NP){$("vPick").style.display="none";document.querySelector(".vsep").style.display="none"}
+$("vPick").style.display="none";
 function ui(){$("nAll").textContent=S.length;$("nFav").textContent=FAV.length;$("nPick").textContent=S.filter(s=>s.pick).length;["All","Fav","Pick"].forEach(k=>$("v"+k).setAttribute("aria-pressed",st.view===k.toLowerCase()));$("shareBtn").hidden=st.view!=="fav";$("shareBtn").disabled=!FAV.length;$("shareBtn").title=FAV.length?"":"Save a story first";$("fnote").hidden=st.view!=="fav";$("pnote").hidden=st.view!=="pick";
  if(st.view==="shared"){const sh=st.shared,n=sh.ids.length,mine=sh.ids.filter(isF).length;
   fbar.hidden=false;fbar.innerHTML=`<div><b>${sh.by?esc(sh.by)+"'s favorite stories":"A shared list"}</b> · ${n} stories</div><div class="sp"><button type="button" class="pri" id="saveAll"${mine===n?" disabled":""}>${mine===n?"All saved ✓":"Save to favorites"}</button><button type="button" id="exitSh">See all stories</button></div>`}

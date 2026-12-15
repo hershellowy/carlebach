@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact · Shlomo Chai</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Search the songs of Rabbi Shlomo Carlebach in Hebrew or English, with official videos. Filter by occasion and style.">
+<title>Contact · Shlomo Chai</title>
+<meta name="description" content="Search the songs of Rabbi Shlomo Carlebach in Hebrew or English, with official videos. Filter by occasion and style."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="A sample of a searchable song library page for Rabbi Shlomo Carlebach's melodies. Visitors search in Hebrew or English, filter by occasion, style and composer in a side column, and tap a compact song row to see details and a video link. Warm parchment look with gold accents, like an elegant songbook index.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
@@ -49,6 +49,7 @@ aside summary::after{content:"+";color:var(--gold);font-size:18px;line-height:1}
 aside details[open] summary::after{content:"–"}
 aside summary:focus-visible{outline:2px solid var(--gold)}
 .opt{display:flex;align-items:center;gap:7px;padding:1px 2px;font-size:14px;line-height:1.35;cursor:pointer;border-radius:6px}
+.opt.in{padding-inline-start:20px}.opt.grp{font-weight:600}
 .opt input{accent-color:var(--gold);width:15px;height:15px;margin:0}
 .opt:has(input:disabled){opacity:.5}
 .opt span{margin-inline-start:auto;color:var(--dim);font-size:12.5px}
@@ -149,7 +150,7 @@ body.modern .song.open>button,body.modern .song.open>button:hover{background:#ff
 @media(max-width:600px){
 aside{padding:2px 10px 6px}aside .fh{font-size:16px;margin:4px 0 0}
 aside details{padding:1px 0}aside summary{padding:4px 0;font-size:13.5px}
-#occ,#sty,#cmp,#pop{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+#occ,#sty,#pop{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
 .opt{font-size:13.5px;padding:1px 0}
 
 .sample{font-size:12px;padding:4px 10px}
@@ -208,6 +209,7 @@ body.contact #contactPage{display:block}
 .cform .sig{margin-top:16px;color:var(--dim);font-weight:400}
 @media(max-width:820px){.fb-btn{right:12px;bottom:64px;width:40px;height:40px}.fb-pop{right:12px;bottom:112px}.cform{margin:16px 12px 30px;padding:16px}.cform .row2{flex-direction:column;gap:0}}
 @media(max-width:820px){.lhead{grid-template-columns:30px minmax(0,1fr) auto minmax(0,1fr) 18px!important}.lhead>span:nth-child(2){grid-column:2;grid-row:1;text-align:left}.lhead .h3{display:block;grid-column:3;grid-row:1;text-align:center}.lhead .h2{grid-column:4;grid-row:1;text-align:right!important}}
+@media(max-width:420px){.logo{gap:6px}.logo svg{width:28px;height:28px}nav{margin-inline-start:6px}}@media(max-width:400px){nav a{padding:4px 2px;font-size:11px}.lh{font-size:13px}}@media(max-width:345px){.lh{display:none}.logo svg{display:none}nav a{font-size:10.5px}}
 </style>
 </head>
 <body class="modern sep contact">

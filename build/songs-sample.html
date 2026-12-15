@@ -292,7 +292,7 @@ const S=[
 {en:"Krakow Niggun",he:"ניגון קרקוב",txt:"Niggun",occ:["General"],sty:"Niggun",his:1,yt:"uPbNv4g-kRM"},
 {en:"Mizmor LeDavid",he:"מזמור לדוד",txt:"Tehillim 23",occ:["Shabbos","Tehillim"],sty:"Ballad",his:1,yt:"fqYoFMxaOx8"}
 ];
-const OCC=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu","General"];
+const OCC=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Purim","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu","General"];
 const OCCG={"Shabbos all":["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos"]};
 const STY=["Waltz","Ballad","Disco","Hora","Upbeat","Niggun"];
 const CMP=["By Rabbi Shlomo","By others"];
@@ -332,7 +332,7 @@ const match=s=>{const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
  if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&(!st.rel.size||st.rel.has(s.alb)||st.rel.has(s.con))};
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
-const TG={"Yerushalayim / Eretz Yisrael":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Shabbos davening":"shabbos","Zmiros":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Tfilah":"t","Tehillim":"t"};
+const TG={"Yerushalayim / Eretz Yisrael":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Shabbos davening":"shabbos","Zmiros":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Purim":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Tfilah":"t","Tehillim":"t"};
 const tag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt);
 const facts=s=>[["Composer",s.his?"Rabbi Shlomo Carlebach":"Another composer"],["Style",s.sty],["Text",s.txt],["Composed",s.year],["First recorded",s.first],["Studio album",s.alb],["Live concert",s.con],["Story",s.story],["Notes",s.notes]].filter(x=>x[1]);

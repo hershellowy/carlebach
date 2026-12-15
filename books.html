@@ -387,5 +387,7 @@ setTimeout(fb,5000);
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));d.length>5?go(d):fb()}).catch(fb);
 }
 </script>
+<!-- Visitor counter (GoatCounter, no cookies) -->
+<script data-goatcounter="https://shlomochai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

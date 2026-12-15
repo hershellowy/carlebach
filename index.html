@@ -476,7 +476,7 @@ body.admin .det.oc .ebtn{flex-basis:100%}
 <div class="top">
 <input id="q" type="search" placeholder="Search: Shabbos, הנשמה, Tehillim…" aria-label="Search songs" autocomplete="off">
 <button id="ftog" type="button" aria-expanded="false" aria-controls="side">Filters</button>
-<select id="sort" aria-label="Sort"><option value="en">A to Z</option><option value="he">א–ת</option><option value="loved">Most loved</option><option value="year">Earliest</option><option value="tag">By tag</option></select>
+<select id="sort" aria-label="Sort"><option value="en">A to Z</option><option value="new">Newest</option><option value="he">א–ת</option><option value="loved">Most loved</option><option value="year">Earliest</option><option value="tag">By tag</option></select>
 </div>
 <div class="meta" id="meta" aria-live="polite"></div>
 <div class="fnote" id="fnote" hidden>Saved in this browser only. Clearing browser data erases it. Use <b>Share list</b> to keep a copy.</div>
@@ -578,7 +578,7 @@ const rankT=(tw,w)=>{const a=rankW(tw,w,ex);return a<9?a:rankW(tw,w,pw)+3};
 const rank=s=>{const w=qw();if(!w.length)return 0;const r=Math.min(rankT(s.enw,w),rankT(s.hew,w));if(r<9)return r;return (s.en+" "+s.he).toLowerCase().includes(w.join(" "))?6:7};
 const match=s=>{if(st.view==='fav'&&!isF(s.i))return false;if(st.view==='shared'&&!st.shared.ids.includes(s.i))return false;if(st.view==='learn'&&!isL(s.i))return false;if(st.view==='pick'&&!s.pk)return false;const w=qw();if(w.length&&!w.every(x=>hitW(s,x)))return false
  if(st.occ.size&&!s.occ.some(o=>st.occ.has(o)))return false;return has(st.sty,s.sty)&&has(st.cmp,s.cmp)&&has(st.pop,s.pop)&&has(st.chd,s.chs)&&(!st.rel.size||s.albs.some(a=>st.rel.has(a)))};
-const sorters={tag:(a,b)=>a.en.localeCompare(b.en),loved:(a,b)=>LC(b.i)-LC(a.i)||a.en.localeCompare(b.en),en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
+const sorters={new:(a,b)=>(b.add||0)-(a.add||0)||(+b.id||0)-(+a.id||0)||a.en.localeCompare(b.en),tag:(a,b)=>a.en.localeCompare(b.en),loved:(a,b)=>LC(b.i)-LC(a.i)||a.en.localeCompare(b.en),en:(a,b)=>a.en.localeCompare(b.en),he:(a,b)=>a.he.localeCompare(b.he,"he"),year:(a,b)=>(a.yr||9999)-(b.yr||9999)||a.en.localeCompare(b.en)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more"),page=document.getElementById("page");
 const TG={"Yerushalayim / Eretz Yisrael":"yr","Geula / Moshiach":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Shabbos davening":"shabbos","Zmiros":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Purim":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Birkas Hamazon":"t","Tfilah":"t","Tehillim":"t"};
 const tag=o=>ICO[o]?`<span class="tag io" data-g="${TG[o]||""}" title="${esc(o)}" role="img" aria-label="${esc(o)}">${ICO[o]}</span>`:`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
@@ -758,7 +758,7 @@ function mapRows(R){const out=[];for(const r of R.slice(1)){const g=k=>(r[k]||""
  if(g(12)){s.year=g(12);const y=g(12).match(/(1[89]\d\d|20\d\d)/);if(y)s.yr=+y[1]}
  if(g(13))s.first=g(13);if(g(14))s.story=g(14);const n=g(15);if(n&&!/^(Check composer|Link is a fan)/.test(n))s.notes=n;if(g(16))s.src=g(16);
  if(!s.yr){const y=(g(13)+" "+n).match(/\((1[89]\d\d)\)|, (1[89]\d\d)/);if(y)s.yr=+(y[1]||y[2])}
- const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(g(22))s.albs=g(22).split(",").map(x=>x.trim()).filter(Boolean);if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;s.id=g(0);if(/^(y|yes)$/i.test(g(19)))s.pk=1;const ci=R[0].findIndex(h=>/^chords/i.test((h||"").trim()));if(ci>=0&&/^https:\/\//.test(g(ci)))s.ch=g(ci);
+ const mo=[];for(const p of g(17).split(/[;\n]/)){const mm=p.match(/(?:v=|youtu\.be\/)([\w-]{11})/);if(mm&&s.yt)mo.push([mm[1],p.includes("|")?p.split("|").slice(1).join("|").trim():""])}if(mo.length)s.more=mo;if(g(22))s.albs=g(22).split(",").map(x=>x.trim()).filter(Boolean);if(R[0].length>18)s.pp=/^(y|yes)$/i.test(g(18))?1:0;s.id=g(0);if(/^(y|yes)$/i.test(g(19)))s.pk=1;const ai=R[0].findIndex(h=>/^added/i.test((h||"").trim()));if(ai>=0&&g(ai)){const t=Date.parse(g(ai));if(t)s.add=t}const ci=R[0].findIndex(h=>/^chords/i.test((h||"").trim()));if(ci>=0&&/^https:\/\//.test(g(ci)))s.ch=g(ci);
  out.push(s)}return out}
 let booted=false;function go(d){if(booted)return;booted=true;window.__S=d;boot()}
 fetch(CSV,{cache:"no-store"}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(t=>{const d=mapRows(parseCSV(t));go(d.length>=10?d:window.SONGS)}).catch(()=>go(window.SONGS));

@@ -350,6 +350,7 @@ body.admin .vt.sd{opacity:1;cursor:pointer}body.admin .vt.sd small{display:none}
 .opt .ti{width:17px;height:17px;margin-right:4px}
 .tgh{list-style:none;display:flex;align-items:center;gap:8px;margin:18px 4px 6px;font:700 17px/1.2 "Frank Ruhl Libre",serif;color:var(--ink)}.tgh:first-child{margin-top:4px}.tgh .ti{width:22px;height:22px}.tgh small{font:600 12px system-ui;color:var(--dim)}
 .vt.sd{opacity:1!important;cursor:pointer!important}.vt.sd[aria-pressed=true] svg{stroke:#e9cf8e!important}
+li.ptr{list-style:none;padding:2px 0 6px 32px}.ptrb{all:unset;cursor:pointer;font:700 14px Assistant,sans-serif;color:#5e3d17;background:#fff;border:1px dashed #b39462;border-radius:999px;padding:6px 14px}.ptrb:hover{border-style:solid}
 </style>
 </head>
 <body class="modern sep">
@@ -583,9 +584,9 @@ const ytList=ids=>"https://www.youtube.com/watch_videos?video_ids="+ids.slice(0,
 const spots=ids=>{const out=[];for(const id of ids){const s=byId.get(String(id));if(!s)continue;const l=out[out.length-1];if(l&&base(l[0])===base(s))l.push(s);else out.push([s])}return out};
 function drawSid(){if(!st.sidOk){$("sidbar").hidden=false;$("sidbar").innerHTML=`<p class="sidnote">Loading the Siddur order…</p>`;list.innerHTML="";more.innerHTML="";return}const secs=SID[st.sid]||[];let shown=0,total=0,html="",no=0;const jump=[];
  if(st.ed){drawEd(secs);return}
- secs.forEach(([name,ids],k)=>{const rows=[];spots(ids).forEach(sp=>{no++;total++;const vis=sp.filter(match);if(!vis.length)return;shown++;rows.push([no,vis])});
+ secs.forEach(([name,ids],k)=>{const ptr=ids.find(x=>/^tab:/.test(x));if(ptr){const t=ptr.slice(4);jump.push([k,name]);html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3></li><li class="ptr"><button type="button" class="ptrb" data-go="${esc(t)}">See the ${esc(t)} tab →</button></li>`;return}const rows=[];spots(ids).forEach(sp=>{no++;total++;const vis=sp.filter(match);if(!vis.length)return;shown++;rows.push([no,vis])});
   if(!rows.length)return;jump.push([k,name]);
-  html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3><span class="c">${rows.length} songs</span><a class="pl" href="${ytList(rows.map(r=>r[1][0].yt))}" target="_blank" rel="noopener" title="Plays the first version of each song, in order, on YouTube"><i></i>Play section</a></li>`;
+  html+=`<li class="sec" id="sec-${k}"><h3>${esc(name)}</h3><span class="c">${rows.length} song${rows.length>1?"s":""}</span><a class="pl" href="${ytList(rows.map(r=>r[1][0].yt))}" target="_blank" rel="noopener" title="Plays the first version of each song, in order, on YouTube"><i></i>Play section</a></li>`;
   html+=rows.map(([n,vis])=>`<li class="spot${vis.length>1?" multi":""}"><span class="no">${n}</span><ul>${vis.map(row).join("")}${vis.length>1?`<li class="vn">${vis.length} versions</li>`:""}</ul></li>`).join("")});
  bar(jump,shown<total?`Showing ${shown} of ${total} songs (search or filters on).`:`In the order you sing them. Versions of the same words are grouped.`);
  list.innerHTML=html||`<li class="empty">No songs match. Try fewer filters or another spelling.</li>`;more.innerHTML=""}
@@ -606,6 +607,7 @@ $("sidbar").addEventListener("click",e=>{if(e.target.id==="sidEd"){st.ed=!st.ed&
  const t=e.target.closest(".otab[data-o]");if(t){st.sid=t.dataset.o;st.open=null;draw();return}
  const j=e.target.closest("[data-j]");if(j){e.preventDefault();document.getElementById("sec-"+j.dataset.j).scrollIntoView({behavior:"smooth",block:"start"})}});
 $("sidbar").addEventListener("change",e=>{if(e.target.classList.contains("addtag")&&e.target.value){const o=e.target.value;TAGS.push(o);SID[o]=[["New section",[]]];st.sid=o;draw()}});
+list.addEventListener("click",e=>{const g=e.target.closest(".ptrb");if(g&&st.view==="siddur"){st.sid=g.dataset.go;st.open=null;draw();$("sidbar").scrollIntoView({behavior:"smooth",block:"start"});return}});
 list.addEventListener("click",e=>{if(!st.ed||st.view!=="siddur")return;const d=e.target.dataset;
  if(d.sm){const [k,x]=d.sm.split(",").map(Number);mv(secs(),k,x)}
  else if(d.sx){if(secs()[+d.sx][1].length&&!confirmDel(+d.sx))return;secs().splice(+d.sx,1)}

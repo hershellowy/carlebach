@@ -404,7 +404,7 @@ function boot(S){
 {
 const uniq=(get,order)=>{const all=[...new Set(S.flatMap(get))].filter(Boolean);return order?order.filter(x=>all.includes(x)).concat(all.filter(x=>!order.includes(x)).sort()):all.sort()};
 const LEN=["Under 10 min","10 to 20 min","Over 20 min"];
-const OCCO=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Geula / Moshiach","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Purim","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu","General"];
+const OCCO=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Geula / Moshiach","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Purim","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
 const lenB=m=>!m?"":m<10?LEN[0]:m<=20?LEN[1]:LEN[2];
 const PAGE=25;
 const st={q:"",thm:new Set(),len:new Set(),occ:new Set(),typ:new Set(),lng:new Set(),sort:"en",open:null,shown:PAGE};

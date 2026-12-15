@@ -89,6 +89,28 @@ dt{color:var(--dim);font-weight:600}dd{margin:0}
 .player i{display:grid;place-items:center;width:54px;height:38px;border-radius:10px;background:#d4382f;margin:0 auto 8px}
 .player i::after{content:"";border-left:14px solid #fff;border-block:9px solid transparent;margin-left:4px}
 .yt{display:inline-block;margin-top:6px;font-weight:700;font-size:15px}
+#page{display:none}
+body.songview .layout{display:none}body.songview #page{display:block}body.songview .hero{display:none}
+.sp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px clamp(16px,3vw,32px) 36px;margin-block:22px 56px;box-shadow:0 2px 14px rgba(36,24,16,.08)}
+.sp .box{background:#fbf6ea}
+.crumb{font-size:15px;margin-bottom:14px}
+.sph{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.sph h1{font-size:clamp(30px,4.4vw,46px)}
+.sph .he{font:600 clamp(26px,3.6vw,38px)/1.1 "Frank Ruhl Libre",serif;color:var(--accent);direction:rtl}
+.spg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px}
+.spg .player{font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.box h2{font:800 16px Assistant,sans-serif;margin:0 0 10px}
+.rel a{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--soft);text-decoration:none;color:var(--ink);font-weight:600}
+.rel a:first-of-type{border-top:0}
+.rel a span{color:var(--accent);font-family:"Frank Ruhl Libre",serif}
+.later{color:var(--dim);font-size:15px;margin:0}
+@media(max-width:820px){.spg{grid-template-columns:minmax(0,1fr)}}
+.star{color:#b8860b;font-size:.8em;margin-inline-start:5px;vertical-align:1px}
+.recs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.recs span{font:700 10.5px Assistant,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-inline-end:2px}
+.rb{font:600 13px Assistant,sans-serif;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:32px}
+.rb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .spg .chd{margin-left:18px}
 .chi{margin-left:6px;font-size:.85em;opacity:.85}
 .empty{padding:32px 8px;color:var(--dim);text-align:center}

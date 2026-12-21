@@ -406,7 +406,7 @@ function boot(S){
 {
 const uniq=(get,order)=>{const all=[...new Set(S.flatMap(get))].filter(Boolean);return order?order.filter(x=>all.includes(x)).concat(all.filter(x=>!order.includes(x)).sort()):all.sort()};
 const LEN=["Under 10 min","10 to 20 min","Over 20 min"];
-const OCCO=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Birkas Hamazon","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Geula / Moshiach","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Purim","Pesach","Shavuos / Torah","Tisha B'Av / Nachamu"];
+const OCCO=["Kabbalas Shabbos","Shabbos davening","Zmiros","Motzaei Shabbos","Shabbos","Birkas Hamazon","Tfilah","Tehillim","Yerushalayim / Eretz Yisrael","Geula / Moshiach","Chasuna","Rosh Chodesh","Hallel","Yom Tov","Rosh Hashana","Yamim Noraim","Yom Kippur","Sukkos","Chanukah","Tu BiShvat","Purim","Pesach","Sefira / Lag BaOmer","Shavuos / Torah","Tisha B'Av / Nachamu"];
 const lenB=m=>!m?"":m<10?LEN[0]:m<=20?LEN[1]:LEN[2];
 const PAGE=25;
 const st={q:"",thm:new Set(),len:new Set(),occ:new Set(),typ:new Set(),lng:new Set(),sort:"en",open:null,shown:PAGE};
@@ -423,7 +423,7 @@ const sk=s=>s.toLowerCase().normalize("NFD").replace(/[֑-ׇ̀-ͯ]/g,"").replace
  .replace(/[aeiouy]/g,"").replace(/(.)\1+/g,"$1").replace(/\s+/g," ").trim();
 const prep=(s,i)=>{s.i=i;s.len=lenB(s.min);const all=[s.en,s.he,s.sub,s.thm.join(" "),s.occ.join(" "),s.typ,s.at,s.song,s.lng].join(" ");s.raw=all.toLowerCase();s.tk=all.split(/[\s,/()&+]+/).map(sk).filter(Boolean)};S.forEach(prep);
 const getters={thm:s=>s.thm,len:s=>[s.len],occ:s=>s.occ,typ:s=>[s.typ],lng:s=>[s.lng]};
-const lists={thm:uniq(getters.thm),len:LEN.filter(x=>S.some(s=>s.len===x)),occ:uniq(getters.occ,OCCO),typ:uniq(getters.typ,["Story","Story + song","Teaching"]),lng:uniq(getters.lng)};
+const lists={thm:uniq(getters.thm),len:LEN.filter(x=>S.some(s=>s.len===x)),occ:uniq(getters.occ,OCCO),typ:uniq(getters.typ,["Story","Story + song","Teaching","Interview"]),lng:uniq(getters.lng)};
 for(const g of G){const el=document.getElementById(g),arr=lists[g];
  if(arr.length<2&&g!=="thm"){el.closest("details").classList.add("none");continue}
  el.innerHTML=arr.map((v,i)=>{const n=S.filter(s=>getters[g](s).includes(v)).length;return `<label class="opt"><input type="checkbox" id="${g}${i}" value="${esc(v)}">${esc(v)}<span>${n}</span></label>`}).join("");
@@ -440,7 +440,7 @@ const match=s=>{if(st.view==='fav'&&!isF(s.i))return false;if(st.view==='shared'
 const sorters={en:(a,b)=>a.en.localeCompare(b.en),short:(a,b)=>(a.min||999)-(b.min||999),long:(a,b)=>(b.min||0)-(a.min||0),year:(a,b)=>(a.yr||9999)-(b.yr||9999)};
 const list=document.getElementById("list"),meta=document.getElementById("meta"),more=document.getElementById("more");
 const tag=t=>`<span class="tag" data-g="th">${esc(t)}</span>`;
-const TG={"Yerushalayim / Eretz Yisrael":"yr","Geula / Moshiach":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Shabbos davening":"shabbos","Zmiros":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Purim":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Birkas Hamazon":"t","Tfilah":"t","Tehillim":"t"};
+const TG={"Yerushalayim / Eretz Yisrael":"yr","Geula / Moshiach":"yr","Shabbos":"shabbos","Kabbalas Shabbos":"shabbos","Shabbos davening":"shabbos","Zmiros":"shabbos","Motzaei Shabbos":"shabbos","Yom Tov":"yt","Sukkos":"yt","Pesach":"yt","Shavuos / Torah":"yt","Chanukah":"yt","Purim":"yt","Tu BiShvat":"yt","Sefira / Lag BaOmer":"yt","Hallel":"yt","Rosh Chodesh":"yt","Rosh Hashana":"yn","Yamim Noraim":"yn","Yom Kippur":"yn","Tisha B'Av / Nachamu":"sad","Chasuna":"simcha","Birkas Hamazon":"t","Tfilah":"t","Tehillim":"t"};
 const otag=o=>`<span class="tag" data-g="${TG[o]||""}">${esc(o)}</span>`;
 const yurl=s=>"https://www.youtube.com/watch?v="+encodeURIComponent(s.yt);
 const icon=s=>s.typ==="Teaching"?"teach":s.typ==="Story + song"?"song":"";

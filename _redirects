@@ -1,0 +1,5 @@
+# Send old domain to the main one (shlomochai.com)
+https://carlebachsongs.com/*      https://shlomochai.com/:splat  301!
+http://carlebachsongs.com/*       https://shlomochai.com/:splat  301!
+https://www.carlebachsongs.com/*  https://shlomochai.com/:splat  301!
+http://www.carlebachsongs.com/*   https://shlomochai.com/:splat  301!
